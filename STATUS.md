@@ -2,37 +2,61 @@
 
 Rewrite this file at the end of every milestone; do not append.
 
-**As of:** 2026-11-28 | **Milestone:** M0, planning only | **Last commit:** none (not a git repository yet)
+**As of:** 2026-11-28, end of the overnight build | **Milestone:** three-episode playtest (PLAN M2 to M5 in
+one push) | **Live:** https://dragoonant.github.io/grand-sortie/
 
-## What exists now
+## What works now
 | Area | State | Evidence |
 |---|---|---|
-| Plan | Decisions D1 to D18, questions Q1 to Q7, milestones | `PLAN.md` |
-| Design | Pillars, systems, carriers, wings, setting structure | `docs/GAME-DESIGN.md` |
-| Battle scenes | The bar, laws, shot grammar, rig, effects, two worked storyboards, process | `docs/BATTLE-DIRECTION.md` |
-| Look | One-line concept and tokens, waiting for the owner's yes | `docs/presentation-concept.md` |
-| Engine, client, save, AI | Nothing built | |
-| Art | Nothing generated. No GPU job has run for this project | |
-| Audio | Nothing generated | |
+| Engine | Every rule in `docs/spec/10-rules.md` (movement, phases, attack and response, hit and damage, support, cover, combination and area attacks, Fervor, eleven Resolve commands, abilities, carrier docking and launch, experience, intermission), 46 rulings recorded | `npm test`: 179 tests named by rule id; `sim`: 200 games per stage with no invariant failure; `action-fuzz` clean |
+| AI | Enemy policy by stance, a player stand-in for the sim and `?auto` | `bench:ai`: beats random 96 to 100% |
+| Balance | Episode 1 100%, episode 2 about 80%, episode 3 about 60% wins for the stand-in player, 8 to 10 turns | `BALANCE.md` (200 games a stage, two seeds) |
+| Map view and HUD | Isometric textured map with a mood per stage, unit card, action menu, forecast, response prompt, command menu, area aim, threat overlay, hints, phone layout | `npm run e2e`: 10 cases; `docs/screenshots/polish/` |
+| Battle scenes | 2D multiplane scenes: 10 template sequences and 9 bespoke ones (Pendulum Break, Crucible Fall, Thousand-Volt Rush, Constellation Rend, Full Burst, Anchor Lash, Anvil Cross, Keel Cannon, Eclipse Waltz), each with full and short cuts and five outcomes; cutting room | 46 scene tests; keyframe strips in `docs/screenshots/scene/strips/`; 60 fps measured on this PC |
+| Screens | Title, episode card, story player, deploy, eyecatch, results, next-episode preview, intermission (hangar, pilots, briefing, library), ending, settings | `docs/screenshots/screens/` |
+| Save and Continue (rule 22) | Autosave after every action, Continue names what it reopens, discard asks, corrupt saves say why | e2e save round trip; intermission purchase survives a reload |
+| Whole campaign | Episode 1 through the ending and back to the title, upgrades bought through the hangar | `node tools/playthrough.mjs --seed=2` and `--seed=5`: complete, no console errors |
+| Art | 13 machines with battle poses (7 from the owner's sheets, 6 new designs), 14 portraits with expressions, 3 layered backdrops, 5 story backgrounds, title art, 10 tile textures | `public/assets/manifest.json`; `tools/art/` |
+| Audio | 19 music tracks, 71 effect sets, 172 voiced battle lines, all from the local Audio Studio. **Not verified by ear** | `sounds.html` |
+| Style LoRA | `gsf1_v1` trained on the owner's sheets; the playtest's art used the step-750 checkpoint | `lora/RUNS.md`, `lora/runs/v1-compare.jpg` |
 
 ## Gates
-None yet. They arrive with the scaffold.
-
-## Open
-| Item | Owner of the decision | Default in use |
-|---|---|---|
-| The go to start building (rule 5) | owner | Wait |
-| Q1 machine look | owner | Audition four ways on one sheet |
-| Q2 studio use on this PC | owner | Single announced jobs yes; ask before overnight batches |
-| Q3 hosting | owner | Private Artifact only |
-| Q4 to Q7 | owner | See `PLAN.md` section 2; second batch not yet asked |
+`npm run typecheck` | `npm test` | `npm run validate:data` | `npm run sim -- --games 100` |
+`npm run action-fuzz` | `npm run bench:ai` | `npm run e2e`. Push to `main` runs typecheck, tests and the
+build, then deploys to Pages.
 
 ## Not verified
-- The studios' image and audio services answered a status call on 2026-11-28. The mesh service did not
-  answer at the address the KB lists; not investigated.
-- The rig extension from 17 to about 30 bones, IK and pose-as-data are designed, not tried.
+- **Nothing has been heard.** Music, effects, voices, the theme takeover and the beat-locked finishers
+  are wired and fire without errors, but no person has listened. The sound desk lists every file.
+- **No person has played it.** Every flow was driven through the real interface by scripts and judged
+  from screenshots. Feel, pacing and difficulty for a human are open.
+- Frame rate was measured only on this PC's high-end GPU. Phones were checked for layout, not speed.
+- Battle scenes on a phone, touch pinch and pan on the map.
+- The presentation concept's side-by-side check against sibling games (rule 21 section 5).
+
+## Known weak spots
+- Episode 3 is hard without upgrades: the stand-in player loses it on some seeds, and Retry replays the
+  same seed, so the same plan loses the same way.
+- Paired units sharing a tile are not built (PLAN D22). Support, cover and combination attacks are.
+- The enemy AI never asks an ally to cover, and ignores a carrier that has used Slip.
+- Pendulum Break's barrier outcome barely shows the field; the Keel Cannon's miss and barrier frames
+  have the title card over the impact.
+- The combination weapon's "why not usable" text comes from the client, because the engine only says
+  the partner is not adjacent.
+- Machines drawn fresh by the LoRA stand about 3 head-heights against the sheets' 2.5 to 3.
+
+## Open (the owner's)
+| Item | Default in use |
+|---|---|
+| Battle scenes 2D or 3D (PLAN Q8) | 2D multiplane |
+| The owner's sheet designs as playable machines (Q9) | Yes: seven of them are in the playtest |
+| Presentation concept "Tonight's episode" (Q4) | In use |
+| Title (Q5) | GRAND SORTIE |
+| Setting and cast (Q6) | The Longwake, the Titans, the Astral siblings, the League, the Unsung |
+| Voices (Q7) | Local Audio Studio; ElevenLabs when the owner signs in |
+| LoRA verdict | `lora/runs/v1-compare.jpg` |
 
 ## Next
-1. On the owner's go: scaffold from the newest sibling's configs and start both tracks (PLAN M0, M1a, M1b).
-2. Look audition: one hero machine four ways on one sheet, then lock D11.
-3. Start the KB entry `projects/<game>.md`.
+1. The owner plays the three episodes and listens on `sounds.html`; notes by episode, scene id and beat.
+2. A second LoRA run with our own picked renders added, if v1 repeats silhouettes.
+3. Paired units, a second route, and chapter 1's remaining episodes (PLAN M7).

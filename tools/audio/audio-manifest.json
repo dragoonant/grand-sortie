@@ -115,6 +115,27 @@
    ],
    "vol": 1
   },
+  "cable": {
+   "files": [
+    "audio/sfx/cable-1.mp3",
+    "audio/sfx/cable-2.mp3"
+   ],
+   "vol": 1
+  },
+  "cable-snap": {
+   "files": [
+    "audio/sfx/cable-snap-1.mp3",
+    "audio/sfx/cable-snap-2.mp3"
+   ],
+   "vol": 1
+  },
+  "cable-taut": {
+   "files": [
+    "audio/sfx/cable-taut-1.mp3",
+    "audio/sfx/cable-taut-2.mp3"
+   ],
+   "vol": 1
+  },
   "cannon": {
    "files": [
     "audio/sfx/cannon-1.mp3",
@@ -126,6 +147,13 @@
    "files": [
     "audio/sfx/charge-heavy-1.mp3",
     "audio/sfx/charge-heavy-2.mp3"
+   ],
+   "vol": 1
+  },
+  "chime": {
+   "files": [
+    "audio/sfx/chime-1.mp3",
+    "audio/sfx/chime-2.mp3"
    ],
    "vol": 1
   },
@@ -199,6 +227,13 @@
    ],
    "vol": 1
   },
+  "eruption": {
+   "files": [
+    "audio/sfx/eruption-1.mp3",
+    "audio/sfx/eruption-2.mp3"
+   ],
+   "vol": 1
+  },
   "explosion-l": {
    "files": [
     "audio/sfx/explosion-l-1.mp3",
@@ -210,6 +245,13 @@
    "files": [
     "audio/sfx/explosion-s-1.mp3",
     "audio/sfx/explosion-s-2.mp3"
+   ],
+   "vol": 1
+  },
+  "fire": {
+   "files": [
+    "audio/sfx/fire-1.mp3",
+    "audio/sfx/fire-2.mp3"
    ],
    "vol": 1
   },
@@ -248,10 +290,38 @@
    ],
    "vol": 1
   },
+  "impact": {
+   "files": [
+    "audio/sfx/impact-1.mp3",
+    "audio/sfx/impact-2.mp3"
+   ],
+   "vol": 1
+  },
+  "ink-burst": {
+   "files": [
+    "audio/sfx/ink-burst-1.mp3",
+    "audio/sfx/ink-burst-2.mp3"
+   ],
+   "vol": 1
+  },
+  "keel-fire": {
+   "files": [
+    "audio/sfx/keel-fire-1.mp3",
+    "audio/sfx/keel-fire-2.mp3"
+   ],
+   "vol": 1
+  },
   "klaxon": {
    "files": [
     "audio/sfx/klaxon-1.mp3",
     "audio/sfx/klaxon-2.mp3"
+   ],
+   "vol": 1
+  },
+  "land": {
+   "files": [
+    "audio/sfx/land-1.mp3",
+    "audio/sfx/land-2.mp3"
    ],
    "vol": 1
   },
@@ -273,6 +343,13 @@
    "files": [
     "audio/sfx/level-up-1.mp3",
     "audio/sfx/level-up-2.mp3"
+   ],
+   "vol": 1
+  },
+  "lightning": {
+   "files": [
+    "audio/sfx/lightning-1.mp3",
+    "audio/sfx/lightning-2.mp3"
    ],
    "vol": 1
   },
@@ -318,10 +395,24 @@
    ],
    "vol": 1
   },
+  "moon": {
+   "files": [
+    "audio/sfx/moon-1.mp3",
+    "audio/sfx/moon-2.mp3"
+   ],
+   "vol": 1
+  },
   "move-step": {
    "files": [
     "audio/sfx/move-step-1.mp3",
     "audio/sfx/move-step-2.mp3"
+   ],
+   "vol": 1
+  },
+  "punch": {
+   "files": [
+    "audio/sfx/punch-1.mp3",
+    "audio/sfx/punch-2.mp3"
    ],
    "vol": 1
   },
@@ -360,6 +451,13 @@
    ],
    "vol": 1
   },
+  "slash": {
+   "files": [
+    "audio/sfx/slash-1.mp3",
+    "audio/sfx/slash-2.mp3"
+   ],
+   "vol": 1
+  },
   "slash-big": {
    "files": [
     "audio/sfx/slash-big-1.mp3",
@@ -381,6 +479,13 @@
    ],
    "vol": 1
   },
+  "step-heavy": {
+   "files": [
+    "audio/sfx/step-heavy-1.mp3",
+    "audio/sfx/step-heavy-2.mp3"
+   ],
+   "vol": 1
+  },
   "support-in": {
    "files": [
     "audio/sfx/support-in-1.mp3",
@@ -392,6 +497,27 @@
    "files": [
     "audio/sfx/thruster-ignite-1.mp3",
     "audio/sfx/thruster-ignite-2.mp3"
+   ],
+   "vol": 1
+  },
+  "thunder": {
+   "files": [
+    "audio/sfx/thunder-1.mp3",
+    "audio/sfx/thunder-2.mp3"
+   ],
+   "vol": 1
+  },
+  "tick": {
+   "files": [
+    "audio/sfx/tick-1.mp3",
+    "audio/sfx/tick-2.mp3"
+   ],
+   "vol": 1
+  },
+  "toll": {
+   "files": [
+    "audio/sfx/toll-1.mp3",
+    "audio/sfx/toll-2.mp3"
    ],
    "vol": 1
   },
@@ -448,6 +574,13 @@
    "files": [
     "audio/sfx/whoosh-1.mp3",
     "audio/sfx/whoosh-2.mp3"
+   ],
+   "vol": 1
+  },
+  "winch": {
+   "files": [
+    "audio/sfx/winch-1.mp3",
+    "audio/sfx/winch-2.mp3"
    ],
    "vol": 1
   }

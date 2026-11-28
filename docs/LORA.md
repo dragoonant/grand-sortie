@@ -61,8 +61,16 @@ an action scene. Then:
 6. **The owner's eye** on the comparison sheet. The verdict goes in `lora/RUNS.md`.
 
 ## 7. Using it
-Copy the chosen file into the image backend's `models/loras` folder and add a `LoraLoaderModelOnly`
-node, as `tools/lora/test.py` does. Start every prompt with `gsf1 style`.
+- The file is `gsf1_v1.safetensors` (2000 steps) in the image backend's `models/loras` folder. Start every prompt with
+  `gsf1 style`. Strength 1.0 to 1.2; 1.2 gives the sheets' proportions on new designs.
+- **New designs:** `python tools/art/make.py design <unit> 1 2 3 4 --strength 1.2` from the descriptions in
+  `tools/art/jobs.py`, then pick one as the unit's base image.
+- **Battle poses:** `python tools/art/make.py poses <unit> --seeds 1,2`. Each pose is an image edit with the unit's
+  base image attached and the LoRA at 0.9: "exactly the same machine as in the reference image ... only the pose
+  changes", then the pose. This holds a design across ready, strike, fire, hit, guard and finisher poses, for the
+  owner's own designs and for new ones.
+- **Picking and publishing:** `tools/art/review.py sheet|pick`, then `tools/art/publish.py` removes the white ground,
+  keeps all poses of a unit at one scale, measures the feet point and writes `public/assets/` and `manifest.json`.
 
 ## 8. Known limits of v1
 - Every training image is one standing machine on white, seen from the front three-quarter. Other

@@ -54,17 +54,19 @@ machines; the machine look is its own early decision (D11).
 ## 4. Milestones
 Each ends in something the owner can open, with a screenshot (rule 1).
 
-| # | Milestone | Done when | Status | Date | Tokens (actual) |
-|---|---|---|---|---|---|
-| M0 | Kickoff and scaffold | Build green; this plan, `CLAUDE.md`, `STATUS.md`; the machine style LoRA trained and its comparison sheet in front of the owner; KB entry started | planning done, LoRA v1 in training, scaffold not started | | |
-| M1a | Board: slice spec, data, pure engine | `10-rules.md` with ids for the slice; tests by rule id; a golden turn; `sim` and `action-fuzz` clean | | | |
-| M1b | Scene: first rig and director | One hero machine and one enemy on the battle skeleton; the director plays a timeline; the cutting room scrubs it; "Pendulum Break" as an animatic | | | |
-| M2 | First playable | A small isometric skirmish on a URL: move, attack, respond, Fervor, a few Resolve commands, save and Continue, rules 24 to 27. Every attack opens a directed scene | | | |
-| M3 | Showcase | Five sequences with every variant, voiced, with themes and a beat-locked signature. The owner's first dailies | | | |
-| M4 | AI | Bench: normal beats random at least 95% | | | |
-| M5 | Vertical slice stage | One stage start to end: episode card, story scenes, 5 player machines, 4 enemy types, a boss, a carrier with launch and main gun, a wing, a combination attack, the intermission | | | |
-| M6 | Polish | No scene-start hitch; phone tiers; reduced-flash versions; settings; tuning panel | | | |
-| M7 | Chapter 1 | 8 to 10 stages, a route split, the second and third series arriving | | | |
+| # | Milestone | Done when | Status | Date |
+|---|---|---|---|---|
+| M0 | Kickoff and scaffold | Build green; plan, `CLAUDE.md`, `STATUS.md`; LoRA trained and its comparison sheet in front of the owner | done | 2026-11-28 |
+| M1a | Board: slice spec, data, pure engine | `10-rules.md` with ids; tests by rule id; a golden turn; `sim` and `action-fuzz` clean | done | 2026-11-28 |
+| M1b | Scene: director and cutting room | The director plays a timeline; the cutting room scrubs it | done, as 2D multiplane (D5) | 2026-11-28 |
+| M2 | First playable | An isometric skirmish on a URL with save and Continue; every attack opens a directed scene | done, live on Pages | 2026-11-28 |
+| M3 | Showcase | Signature sequences with every variant, voiced, with themes | built: 9 bespoke sequences; **not heard by anyone** | 2026-11-28 |
+| M4 | AI | Bench: normal beats random at least 95% | done (96 to 100%) | 2026-11-28 |
+| M5 | Three-episode playtest (D20) | Three episodes start to end: story, map, scenes, commands, support and combination attacks, a carrier, an intermission | built and played end to end by script; **waiting for the owner's playtest** | 2026-11-28 |
+| M6 | Polish | Owner's notes from the playtest; phone speed; the audio judged by ear | not started | |
+| M7 | Chapter 1 | 8 to 10 episodes, a route split, paired units | not started | |
+
+Token spend for the overnight push is recorded in the knowledge base entry.
 
 ## 5. Out of scope for now
 Multiplayer. Controller remapping. Localisation. Console builds. A commercial release (the generated

@@ -4,6 +4,7 @@ import type { ActorRef, Point } from '../types';
 import type { SequenceDef } from './types';
 import {
   crater, destroy, fs, impact, isFull, killed, onActor, padTo, settle, signatureButton, socket, title, twoShot,
+  shortOpen,
 } from './common';
 
 export const anvilCross: SequenceDef = {
@@ -51,6 +52,7 @@ export const anvilCross: SequenceDef = {
       b.set(rig, { ghost: 0, rot: 0 });
       b.wait(0.3);
     } else {
+      shortOpen(b, c);
       b.letterbox(1, 0.3);
       b.set(rig, { x: slotX + dir * 120 });
       b.camOn([rig, d], { zoom: 0.8, dy: -120 }, 0);

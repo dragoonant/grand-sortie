@@ -129,7 +129,7 @@ export function Hangar({ campaign, data, engine, manifest, run }: InterProps) {
               <li key={w.id} className="wp">
                 <p className="wp-name"><b>{w.name}</b><span className={`wp-tier ${w.tier}`}>{w.tier}</span></p>
                 <p className="wp-stats num">
-                  <span>Power {fmt(w.power)}<small> +{w.upgradeStep}/lv</small></span>
+                  <span>Power {fmt(w.power + w.upgradeStep * unit.upgrades.weapons)}{preview.weapons?.cost != null && <> <span className="up-after">{'→'} {fmt(w.power + w.upgradeStep * (unit.upgrades.weapons + 1))}</span></>}<small> +{w.upgradeStep}/lv</small></span>
                   <span>Range {w.range[0] === w.range[1] ? w.range[0] : `${w.range[0]}-${w.range[1]}`}</span>
                   <span>Hit {w.hit}</span><span>Crit {w.crit}</span><span>EN {w.en}</span>
                   <span>{w.ammo === null ? 'Ammo --' : `Ammo ${w.ammo}`}</span>

@@ -111,3 +111,104 @@ test('at 844 x 390 nothing in the HUD overflows the viewport', async ({ page }) 
   });
   expect(bad).toEqual([]);
 });
+
+// ---------- polish: the launch hint, a full manual attack, an intermission purchase ----------
+
+type Pt = { x: number; y: number };
+const tileClick = async (p: Page, t: Pt): Promise<void> => {
+  const c = await p.evaluate((q) => window.__gs.board.tileToClient(q.x, q.y), t);
+  await p.mouse.click(c.x, c.y);
+  await p.waitForTimeout(150);
+};
+const stagePage = async (p: Page, url = '/?stage=1&fast'): Promise<void> => {
+  await p.goto(url);
+  await p.waitForFunction(() => window.__gs?.store.getState().screen === 'stage', null, { timeout: 60_000 });
+  await p.waitForTimeout(700);
+};
+/** Launch one docked machine from the Longwake by clicking: tile, Launch, machine, tile. Returns where it landed. */
+const launchByClicks = async (p: Page, name: string): Promise<Pt> => {
+  const carrier = await p.evaluate(() => window.__gs.store.getState().game!.units.find((u) => u.id === 'longwake')!.pos);
+  await tileClick(p, carrier);
+  await p.getByRole('menuitem', { name: /^Launch/ }).first().click();
+  await p.locator('.menu-btn', { hasText: name }).click();
+  const to = await p.evaluate(() => {
+    const g = window.__gs.store.getState().game!;
+    return window.__gs.engine.legalActions(window.__gs.data, g).find((a) => a.t === 'launch')!.to!;
+  });
+  await tileClick(p, to);
+  await idle(p);
+  return to;
+};
+
+test('the launch hint shows at the start of episode 1 and clears on the first launch', async ({ page }) => {
+  await stagePage(page);
+  const hint = page.locator('.hint-bar[data-hint="launch"]');
+  await expect(hint).toBeVisible();
+  await expect(hint).toContainText('Select the Longwake and choose Launch');
+  await launchByClicks(page, 'Halyard');
+  await expect(hint).toHaveCount(0);
+  // it does not come back after a reload and Continue
+  await page.goto('/');
+  await page.waitForFunction(() => window.__gs?.store.getState().screen === 'title');
+  await page.getByRole('menuitem', { name: /continue/i }).first().click();
+  await page.waitForFunction(() => window.__gs.store.getState().screen === 'stage', null, { timeout: 30_000 });
+  await expect(page.locator('.hint-bar[data-hint="launch"]')).toHaveCount(0);
+});
+
+test('a full manual attack by clicks changes HP by the forecast damage, or misses', async ({ page }) => {
+  await stagePage(page);
+  const to = await launchByClicks(page, 'Halyard');
+  // bring a Lancet two tiles from the Halyard (page-only setup; the attack itself is all clicks)
+  const foe = { x: to.x + 2, y: to.y };
+  await page.evaluate((f) => {
+    const s = (window.__gs.store as unknown as { getState(): { game: { units: { id: string; pos: Pt }[] } }; setState(p: unknown): void });
+    const g = s.getState().game;
+    const g2 = { ...g, units: g.units.map((u) => (u.id === 'e1-l1' ? { ...u, pos: f } : u)) };
+    s.setState({ game: g2, presented: g2 });
+  }, foe);
+  await page.keyboard.press('Escape');
+  await tileClick(page, to);
+  await page.getByRole('menuitem', { name: /^Attack/ }).click();
+  await page.locator('.menu-btn.weapon:not(.off)', { hasText: 'Anchor Lash' }).click();
+  await tileClick(page, foe);
+  await expect(page.locator('.forecast')).toBeVisible();
+  const fc = await page.evaluate(() => {
+    const st = window.__gs.store.getState();
+    const step = st.step as unknown as { unit: string; weapon: string; target: string };
+    const f = (window.__gs.engine as unknown as { query: { forecast(d: unknown, g: unknown, u: string, w: string, t: string): { attack: { hit: number; damage: number } } } }).query.forecast(window.__gs.data, st.game, step.unit, step.weapon, step.target);
+    const hp = st.game!.units.find((u) => u.id === step.target) as unknown as { hp: number };
+    return { hit: f.attack.hit, damage: f.attack.damage, hp: hp.hp };
+  });
+  // the panel shows the same numbers the engine gives
+  await expect(page.locator('.fc-key b.hit').first()).toHaveText(`${fc.hit}%`);
+  await expect(page.locator('.fc-key b.dmg').first()).toHaveText(String(fc.damage));
+  await page.getByRole('button', { name: /^Attack/ }).last().click();
+  await idle(page);
+  const after = await page.evaluate(() => (window.__gs.store.getState().game!.units.find((u) => u.id === 'e1-l1') as unknown as { hp: number }).hp);
+  const lost = fc.hp - after;
+  expect(lost === 0 || lost >= fc.damage).toBe(true);
+  if (lost > 0) expect(lost).toBeLessThanOrEqual(fc.damage * 3);
+});
+
+test('an intermission purchase lowers credits and survives a reload', async ({ page }) => {
+  await stagePage(page);
+  // put the campaign in the intermission with credits to spend (page-only setup), then buy through the screen
+  await page.evaluate(() => {
+    const s = window.__gs.store as unknown as { getState(): { campaign: { credits: number } }; setState(p: unknown): void };
+    s.setState({ campaign: { ...s.getState().campaign, credits: 30_000 }, game: null, presented: null, screen: 'intermission' });
+  });
+  await expect(page.getByRole('button', { name: /^Upgrade/ }).first()).toBeVisible();
+  const credits = (): Promise<number> => page.evaluate(() => (window.__gs.store.getState() as unknown as { campaign: { credits: number } }).campaign.credits);
+  expect(await credits()).toBe(30_000);
+  await page.getByRole('button', { name: /^Upgrade/ }).first().click();
+  const left = await credits();
+  expect(left).toBeLessThan(30_000);
+  await expect(page.locator('.int-head, header').filter({ hasText: left.toLocaleString('en-US') }).first()).toBeVisible();
+  await page.goto('/');
+  await page.waitForFunction(() => window.__gs?.store.getState().screen === 'title');
+  await page.getByRole('menuitem', { name: /continue/i }).first().click();
+  await page.waitForFunction(() => window.__gs.store.getState().screen === 'intermission', null, { timeout: 30_000 });
+  expect(await credits()).toBe(left);
+  const ups = await page.evaluate(() => (window.__gs.store.getState() as unknown as { campaign: { roster: { upgrades: Record<string, number> }[] } }).campaign.roster.map((r) => Object.values(r.upgrades).reduce((a, b) => a + b, 0)));
+  expect(ups.reduce((a, b) => a + b, 0)).toBe(1);
+});

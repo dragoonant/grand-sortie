@@ -2,7 +2,7 @@
 // This is the firing part of an area exchange; the director cuts to the other struck units afterwards.
 // docs/SEQUENCES.md section 8.
 import type { SequenceDef } from './types';
-import { destroy, fs, impact, isFull, killed, onActor, padTo, socket, title } from './common';
+import { destroy, fs, impact, isFull, killed, onActor, padTo, shortOpen, socket, title } from './common';
 
 const LIGHT = '#e8fbff', LIGHT2 = '#3aa8ff';
 
@@ -54,6 +54,7 @@ export const keelCannon: SequenceDef = {
       b.wait(0.6);
       b.beatLock(0.5);
     } else {
+      shortOpen(b, c);
       b.letterbox(1, 0.3);
       onActor(b, a, bow, 0, { dx: a.widthPx * 0.36 });
       b.fx('charge', { at: keel, dur: 0.5, scale: 1.4, color: '#9ad8ff', count: 18 });

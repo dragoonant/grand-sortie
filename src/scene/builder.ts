@@ -264,6 +264,8 @@ export class Builder {
 
   // ---------- world effects ----------
   fx(name: FxName, opts: FxOpts = {}): this {
+    // bolts must read at speed: never shorter than 0.25 s
+    if (name === 'lightning' && opts.dur !== undefined && opts.dur < 0.25) opts = { ...opts, dur: 0.25 };
     const seed = opts.seed ?? Math.floor(this.s.rand() * 1e9);
     this.s.fx.push({ name, t0: this.cursor, opts, seed, layer: opts.layer ?? DEFAULT_LAYER[name] ?? 'front' });
     this.s.bump(this.cursor + fxDuration(name, opts));

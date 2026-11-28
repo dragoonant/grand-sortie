@@ -144,7 +144,7 @@
 .ttl-slot { color: var(--cream-dim); font-size: 1.1em; }
 .ttl-label { font-family: var(--display); font-weight: 900; font-size: 2em; letter-spacing: .05em; text-transform: uppercase; line-height: 1.05; }
 .ttl-detail { grid-column: 2; font-size: .95em; color: var(--cream-dim); overflow-wrap: anywhere; }
-.ttl-hint { font-size: .9em; color: var(--cream-dim); }
+.ttl-hint { font-size: .95em; color: var(--cream); background: rgba(11, 12, 16, .72); display: inline-block; padding: .25em .7em; margin-top: .6em; }
 .ttl-error { height: auto; min-height: var(--bar-h); padding: .4em 1em; flex-wrap: wrap; font-size: 1em; text-transform: none; letter-spacing: .02em; }
 .ttl-error-text { flex: 1 1 14em; font-family: var(--body); font-weight: 600; }
 
@@ -489,3 +489,4 @@
   @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 }
 .btn .gold { color: #7a4a00; }
+.up-after { color: var(--green); }

@@ -6,6 +6,7 @@ import type { SequenceDef } from './types';
 import {
   approach, consequence, destroy, fs, impact, isFull, killed, onActor, padTo, reverseShot, settle,
   signatureButton, signatureOpen, socket, title, twoShot,
+  shortOpen,
 } from './common';
 
 const VOLT = '#fff6a0', VOLT2 = '#5a9cff';
@@ -35,6 +36,7 @@ export const thousandVoltRush: SequenceDef = {
       b.sfx('lightning'); b.sfx('beam-charge');
       b.wait(1.8);
     } else {
+      shortOpen(b, c);
       b.letterbox(1, 0.3);
       b.pose(a, 'ready');
       onActor(b, a, 1.2, 0, { dx: 200 });
@@ -70,7 +72,7 @@ export const thousandVoltRush: SequenceDef = {
         if (barrier) r.fx('barrier', { at: socket(d, 'core'), to: p, color: '#9ff4ff', radius: Math.min(d.heightPx, 520) * 0.6, dir: -dir, dur: 0.4 });
         else { r.set(d, { flash: 0.35 }); r.tweenNoWait(d, { flash: 0, x: d.restX + dir * (6 + i * 3) }, 0.1); }
         b.shake(3 + i * 0.6, 0.1);
-        b.counter(i + 1, step + 0.05);
+        if (!barrier) b.counter(i + 1, step + 0.05);
         b.hitstop(fs(c, 0.035, 0.03));
         b.wait(step - 0.035);
       } else b.wait(step);
@@ -90,7 +92,7 @@ export const thousandVoltRush: SequenceDef = {
     b.pose(a, 'strike');
     b.tween(a, { x: b.get(a, 'x') + dir * (miss ? 200 : 60), rot: 0.24, scaleY: 1 }, 0.06, 'outQuart');
     b.mark('impact');
-    if (!miss) b.counter(n + 1, 1.6, 'HITS!');
+    if (!miss && !barrier) b.counter(n + 1, 1.6, 'HITS!');
     tail = impact(b, c, { strength: 1.8, at: socket(d, 'core', 20), dodgeLead: 0.1, ...(killed(c) ? { react: false } : {}) });
     const dp = { x: b.get(d, 'x'), y: b.get(d, 'y') - Math.min(d.heightPx, 600) * 0.5 };
     if (!miss) {

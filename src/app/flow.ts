@@ -283,7 +283,7 @@ export async function enterStage(stage: StageDef, campaign: CampaignState, deplo
   }
   board.loadStage(stage);
   resetBinding();
-  set({ game, presented: game, log: resume ? S().log : [], step: { k: 'none' }, hover: null, threat: false });
+  set({ game, presented: game, log: resume ? S().log : [], step: { k: 'none' }, hover: null, threat: false, captions: [] });
   board.fitCamera(true);
   set({ screen: 'stage' });
   autosave();

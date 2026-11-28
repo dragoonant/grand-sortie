@@ -17,6 +17,7 @@ export class Missile extends Fx {
   private bursts: Sprite[];
   private fire: Sprite[];
   private puffs: Sprite[];
+  private cores: Sprite[];
   constructor() {
     super();
     for (let i = 0; i < MAX; i++) { const r = new Ribbon(TRAIL, this.t.ribbon, false); this.root.addChild(r.mesh); this.trails.push(r); }
@@ -25,6 +26,7 @@ export class Missile extends Fx {
     this.fire = this.sprites(MAX, this.t.fire, false);
     this.puffs = this.sprites(MAX, this.t.smoke, false);
     this.bursts = this.sprites(MAX, this.t.glow);
+    this.cores = this.sprites(MAX, this.t.star);
   }
   apply(inst: FxInst, tl: number, ctx: FxCtx): void {
     const o = inst.opts;
@@ -36,9 +38,9 @@ export class Missile extends Fx {
     const launchUp = o.angle ?? -Math.PI / 2;
     for (let i = 0; i < MAX; i++) {
       const tr = this.trails[i] as Ribbon, body = this.bodies[i] as Sprite, fl = this.flames[i] as Sprite;
-      const bu = this.bursts[i] as Sprite, fi = this.fire[i] as Sprite, pu = this.puffs[i] as Sprite;
+      const bu = this.bursts[i] as Sprite, fi = this.fire[i] as Sprite, pu = this.puffs[i] as Sprite, co = this.cores[i] as Sprite;
       const tf = tl - i * interval;
-      if (i >= n || tf < 0) { tr.mesh.visible = body.visible = fl.visible = bu.visible = fi.visible = pu.visible = false; continue; }
+      if (i >= n || tf < 0) { tr.mesh.visible = body.visible = fl.visible = bu.visible = fi.visible = pu.visible = co.visible = false; continue; }
       ctx.ev.resolve(o.at ?? { x: 0, y: 0 }, p0);
       ctx.ev.resolve(o.to ?? { x: 0, y: 0 }, p1);
       const h = (k: number) => hash01(inst.seed, i, k);
@@ -53,12 +55,14 @@ export class Missile extends Fx {
       const T = travel * (0.85 + 0.3 * h(9));
       const head = Math.min(end, tf / T);
       const arrived = !o.miss && tf >= T;
-      const ptX = (u: number) => (u <= 1 ? bez(lx, c1x, c2x, tx, u) : tx + (tx - c2x) * (u - 1) * 1.2);
-      const ptY = (u: number) => (u <= 1 ? bez(ly, c1y, c2y, ty, u) : ty + (ty - c2y) * (u - 1) * 1.2);
+      // a few corkscrew: a small spiral around the path
+      const cork = i % 3 === 0 ? 22 * spread : 0;
+      const ptX = (u: number) => (u <= 1 ? bez(lx, c1x, c2x, tx, u) : tx + (tx - c2x) * (u - 1) * 1.2) + cork * Math.sin(u * 19 + i);
+      const ptY = (u: number) => (u <= 1 ? bez(ly, c1y, c2y, ty, u) : ty + (ty - c2y) * (u - 1) * 1.2) + cork * Math.cos(u * 19 + i);
       // trail: the path behind the head, thinning and fading as it ages
       const age = Math.max(0, tf - T);
       const trailLen = 0.35;
-      const fade = arrived || head >= end ? clamp01(1 - (tf - Math.min(tf, T * end)) / 0.9) : 1;
+      const fade = arrived || head >= end ? clamp01(1 - (tf - Math.min(tf, T * end)) / 0.8) : 1;
       tr.mesh.visible = fade > 0.01;
       if (tr.mesh.visible) {
         const u1 = Math.min(head, end), u0 = Math.max(0, u1 - trailLen - age * 0.3);
@@ -67,20 +71,21 @@ export class Missile extends Fx {
           const ageK = (u1 - u) * T;
           tr.xs[k] = ptX(u) + Math.sin(ageK * 9 + i) * ageK * 14;
           tr.ys[k] = ptY(u) - ageK * 26;
-          tr.ws[k] = (10 + ageK * 46) * (o.scale ?? 1) * (k === TRAIL - 1 ? 0.6 : 1);
+          tr.ws[k] = (14 + Math.min(0.8, ageK) * 90) * (o.scale ?? 1) * (k === TRAIL - 1 ? 0.5 : 1);
         }
         tr.commit(TRAIL);
         tr.mesh.tint = smokeC;
-        tr.mesh.alpha = 0.8 * fade;
+        tr.mesh.alpha = 0.85 * fade;
       }
       const flying = !arrived && head < end;
-      body.visible = fl.visible = flying;
+      body.visible = fl.visible = co.visible = flying;
       if (flying) {
         const x = ptX(head), y = ptY(head);
         const x2 = ptX(Math.max(0, head - 0.02)), y2 = ptY(Math.max(0, head - 0.02));
         const ang = Math.atan2(y - y2, x - x2);
         body.position.set(x, y); body.rotation = ang; body.scale.set(0.3, 0.75); body.tint = 0xffffff;
-        fl.position.set(x2, y2); fl.tint = c; fl.alpha = 1; fl.scale.set(0.5 + 0.18 * hash01(inst.seed, i, Math.floor(tl * 30)));
+        fl.position.set(x2, y2); fl.tint = 0xffa040; fl.alpha = 1; fl.scale.set(0.8 + 0.25 * hash01(inst.seed, i, Math.floor(tl * 30)));
+        co.position.set(x2, y2); co.tint = c; co.alpha = 0.95; co.rotation = tl * 9 + i; co.scale.set(0.32 + 0.1 * hash01(inst.seed, i, Math.floor(tl * 30) + 7));
       }
       // the small burst at the target
       const bt = tf - T;

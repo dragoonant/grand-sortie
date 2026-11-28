@@ -5,7 +5,7 @@ import { dispatch } from '../app/dispatch';
 import { clearStep } from '../app/ui';
 import { useStore } from '../app/store';
 import type { Action, BeatForecast, ResponseKind } from '../engine/types';
-import { KeyHint, Portrait, useDock } from './common';
+import { KeyHint, Portrait, useDock, useNarrow } from './common';
 
 type Respond = Extract<Action, { t: 'respond' }>;
 
@@ -53,6 +53,7 @@ export function ResponsePrompt() {
   }, [g]);
 
   const dock = useRef<HTMLDivElement>(null);
+  const narrow = useNarrow();
   const att = g?.pending ? unitById(g, g.pending.attacker) : undefined, def = g?.pending ? unitById(g, g.pending.target) : undefined;
   useDock(dock, att?.pos, def?.pos);
   if (!g || !g.pending || !opts || !att || !def) return null;
@@ -69,13 +70,13 @@ export function ResponsePrompt() {
   return (
     <div ref={dock} className="panel bottom-panel bracket response" role="dialog" aria-label="Respond to the attack">
       <div className="resp-head">
-        <Portrait pilot={att.pilot} name={DATA.pilots[att.pilot]?.name ?? att.pilot} size={72} tone={att.side} expr="shout" />
+        <Portrait pilot={att.pilot} name={DATA.pilots[att.pilot]?.name ?? att.pilot} size={narrow ? 40 : 72} tone={att.side} expr="shout" />
         <div className="resp-title">
           <b>{machineOf(att).name}</b> attacks <b>{machineOf(def).name}</b> with <b>{aw?.name ?? p.weapon}</b>
           {head && <div className="resp-nums num">Incoming <span>HIT <b>{head.hit}%</b></span><span>DMG <b>{head.damage}</b></span>{head.lethal && <em className="lethal">LETHAL</em>}</div>}
           <div className="dim">{machineOf(def).name} HP <span className="num">{Math.round(def.hp)}</span></div>
         </div>
-        <Portrait pilot={def.pilot} name={DATA.pilots[def.pilot]?.name ?? def.pilot} size={72} tone={def.side} expr={head?.lethal ? 'hurt' : 'neutral'} />
+        <Portrait pilot={def.pilot} name={DATA.pilots[def.pilot]?.name ?? def.pilot} size={narrow ? 40 : 72} tone={def.side} expr={head?.lethal ? 'hurt' : 'neutral'} />
       </div>
       <div className="resp-opts">
         {opts.map((o) => (
@@ -83,8 +84,8 @@ export function ResponsePrompt() {
             <span className="ro-title">{o.title}{o === first && <KeyHint k="Enter" />}</span>
             <span className="ro-sub dim">{o.sub}</span>
             <span className="ro-nums num">
-              {o.incoming ? <>Takes <b>{o.incoming.damage}</b> at <b>{o.incoming.hit}%</b>{o.lethal && <em className="lethal">LETHAL</em>}</> : 'No forecast'}
-              {o.counter && <>Hits back <b>{o.counter.damage}</b> at <b>{o.counter.hit}%</b></>}
+              {o.incoming ? <span>Takes <b>{o.incoming.damage}</b> at <b>{o.incoming.hit}%</b>{o.lethal && <em className="lethal">LETHAL</em>}</span> : 'No forecast'}
+              {o.counter && <span>Hits back <b>{o.counter.damage}</b> at <b>{o.counter.hit}%</b></span>}
             </span>
           </button>
         ))}

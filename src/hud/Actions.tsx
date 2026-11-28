@@ -4,7 +4,7 @@ import { DATA, engine, machineOf, onMap, unitById } from '../app/runtime';
 import { S, useStore } from '../app/store';
 import {
   areaChoices, back, canUndo, chooseWeapon, doUndo, doWait, fireArea, hasAbility, legalOf, openCommands, setStep,
-  useCommand, useCommandOn, weaponStatuses,
+  useCommand, useCommandOn, weaponReason, weaponStatuses,
 } from '../app/ui';
 import type { Unit } from '../engine/types';
 import { audio } from '../app/runtime';
@@ -95,7 +95,7 @@ export function WeaponList({ unit }: { unit: string }) {
         {m.weapons.map((w) => {
           const st = ws.find((x) => x.weapon === w.id);
           const ok = !!st && st.usable && st.targets.length > 0;
-          const reason = !st ? 'Unavailable' : !st.usable ? st.reason || 'Unavailable' : st.targets.length === 0 ? 'No target in range' : '';
+          const reason = !st ? 'Unavailable' : !st.usable ? weaponReason(unit, w.id, st.reason || 'Unavailable') : st.targets.length === 0 ? 'No target in range' : '';
           return (
             <button key={w.id} type="button" className={`menu-btn weapon ${ok ? '' : 'off'}`} aria-disabled={!ok}
               data-primary={w === firstOk ? 'true' : undefined}

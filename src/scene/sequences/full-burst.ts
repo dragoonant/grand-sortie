@@ -4,6 +4,7 @@ import type { SequenceDef } from './types';
 import {
   consequence, destroy, fs, hitPoint, impact, isFull, killed, onActor, padTo, recoil, settle, signatureButton,
   signatureOpen, socket, title, twoShot,
+  shortOpen,
 } from './common';
 
 export const fullBurst: SequenceDef = {
@@ -35,6 +36,7 @@ export const fullBurst: SequenceDef = {
       b.sfx('lock-wide');
       b.wait(1.0);
     } else {
+      shortOpen(b, c);
       b.letterbox(1, 0.3);
       b.pose(a, 'fire');
       onActor(b, a, 1.15, 0, { dx: 240 });

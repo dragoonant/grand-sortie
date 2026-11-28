@@ -211,10 +211,10 @@ export interface SeqCtx {
 export type SeqTier = 'standard' | 'heavy' | 'signature' | 'partner' | 'combination' | 'carrier';
 export const TIER_BOUNDS: Record<SeqTier, { full: [number, number]; short: [number, number] }> = {
   standard: { full: [5, 8], short: [1.5, 3] },
-  heavy: { full: [9, 14], short: [2.2, 4.2] },
-  signature: { full: [16, 26], short: [4, 6.5] },
+  heavy: { full: [8, 14], short: [2.2, 4.2] },
+  signature: { full: [13, 26], short: [4.8, 7] },
   partner: { full: [14, 20], short: [4, 6.5] },
-  combination: { full: [24, 40], short: [6, 9] },
+  combination: { full: [20, 40], short: [5, 8] },
   /** The firing part of a carrier area weapon, before the director's cuts to struck units. */
-  carrier: { full: [12, 17], short: [3, 6.5] },
+  carrier: { full: [11, 17], short: [4.8, 7] },
 };

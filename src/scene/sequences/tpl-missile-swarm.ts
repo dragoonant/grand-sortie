@@ -52,7 +52,9 @@ export const tplMissileSwarm: SequenceDef = {
     if (full) {
       if (c.take === 0) {
         b.cam({ y: b.get(a, 'y') - 520, zoom: 1.0 }, 0.6, 'outCubic');
-        b.fork(b.t + 0.55).camOn([a, d], { zoom: 0.85, dy: -220 }, 0.6, 'inOutCubic');
+        // thread the camera between the trails once
+        b.fork(b.t + 0.5).camOn({ x: (b.get(a, 'x') + b.get(d, 'x')) / 2, y: -420 }, { zoom: 1.45 }, 0.35, 'inOutCubic');
+        b.fork(b.t + 0.9).camOn([a, d], { zoom: 0.85, dy: -220 }, 0.4, 'inOutCubic');
         b.fork(b.t + 1.1).camOn(d, { zoom: 1.2, dx: -a.dir * 220, dy: -60 }, travel - 0.9, 'inOutCubic');
       } else {
         b.fork(b.t + 0.35).camOn(d, { zoom: 0.95, dx: -a.dir * 380, dy: -120 }, 0);

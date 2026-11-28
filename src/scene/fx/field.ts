@@ -113,7 +113,7 @@ export class Charge extends Fx {
     const c = col(o.color, 0x8af6ff);
     const D = inst.dur;
     const k = clamp01(tl / D);
-    const snap = tl > D - 0.08;
+    const snap = tl > D - 0.14;
     this.parts.forEach((s, i) => {
       const life = 0.45;
       const born = (i / n) * life;
@@ -131,11 +131,11 @@ export class Charge extends Fx {
       s.scale.set((40 + 60 * u) * S / 256 * 2, 0.16 * S);
       s.tint = c; s.alpha = 0.9 * Math.min(1, u * 3) * (0.5 + 0.5 * k);
     });
-    const gs = snap ? (1 - (tl - (D - 0.08)) / 0.08) * 1.6 : 0.2 + k * 1.1;
+    const gs = snap ? 1.3 + (1 - (tl - (D - 0.14)) / 0.14) * 0.9 : 0.2 + k * 1.1;
     this.glow.visible = this.core.visible = gs > 0.02;
     this.glow.position.set(p0.x, p0.y); this.glow.tint = c; this.glow.alpha = 0.7; this.glow.scale.set(gs * S * (1 + 0.06 * Math.sin(tl * 40)));
     this.core.position.set(p0.x, p0.y); this.core.tint = shade(c, 0.6); this.core.alpha = 0.85; this.core.scale.set(gs * S * 0.35);
-    this.star.visible = snap;
+    this.star.visible = snap; this.star.alpha = 1;
     this.star.position.set(p0.x, p0.y); this.star.tint = shade(c, 0.5); this.star.alpha = 0.9; this.star.scale.set(S * 0.9); this.star.rotation = 0.3;
     if (typeof o.at === 'object' && 'actor' in o.at) ctx.light(o.at.actor, c, 0.25 * k);
   }

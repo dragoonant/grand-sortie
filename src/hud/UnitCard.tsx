@@ -2,6 +2,7 @@
 import { DATA, engine, machineOf, onMap, stageOf, statsOf, unitAt, unitById } from '../app/runtime';
 import { useStore } from '../app/store';
 import type { GameState, Unit, WeaponDef } from '../engine/types';
+import { weaponReason } from '../app/ui';
 import { Meter, Portrait, Tip, useNarrow } from './common';
 import { useState } from 'react';
 
@@ -99,11 +100,12 @@ export function UnitCard() {
         <tbody>
           {m.weapons.map((w) => {
             const st = weapons.find((x) => x.weapon === w.id);
-            const off = st ? !st.usable : false;
+            // an enemy's weapons are never greyed for the player's phase or EN
+            const off = st && u.side === 'player' ? !st.usable : false;
             const label = <>{w.name}{w.area && <i className="tag">AREA</i>}{w.combo && <i className="tag">COMBO</i>}{w.ammo !== null && <i className="tag">{st?.ammoLeft ?? w.ammo}/{w.ammo}</i>}</>;
             return (
               <tr key={w.id} className={off ? 'off' : ''}>
-                <td className="wname">{off && st?.reason ? <Tip tip={st.reason}>{label}</Tip> : label}</td>
+                <td className="wname">{off && st?.reason ? <Tip tip={weaponReason(u.id, w.id, st.reason)}>{label}</Tip> : label}</td>
                 <td className="num">{st?.power ?? w.power}</td><td className="num">{rangeText(w)}</td><td className="num">{w.hit}</td><td className="num">{w.crit}</td><td className="num">{w.en}</td><td className="num">{w.fervor}</td>
               </tr>
             );

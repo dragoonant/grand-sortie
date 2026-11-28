@@ -4,6 +4,7 @@ import type { SequenceDef } from './types';
 import {
   consequence, crater, destroy, fs, glint, impact, isFull, killed, onActor, padTo, settle, signatureButton,
   signatureOpen, socket, title, twoShot,
+  shortOpen,
 } from './common';
 
 const FIRE = '#ffb040', FIRE2 = '#ff3000';
@@ -46,6 +47,7 @@ export const crucibleFall: SequenceDef = {
       b.wait(1.2);
       b.beatLock(0.5);
     } else {
+      shortOpen(b, c);
       b.letterbox(1, 0.3);
       b.pose(a, 'special');
       onActor(b, a, 1.1, 0, { dx: 140, dy: 60 });

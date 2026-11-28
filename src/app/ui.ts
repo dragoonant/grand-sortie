@@ -31,6 +31,23 @@ export function weaponStatuses(unit: Id): WeaponStatus[] {
   return g ? engine.query.weapons(DATA, g, unit) : [];
 }
 
+/** The engine says only "partners not adjacent" for a combination weapon; say which partner lacks what. */
+export function weaponReason(unit: Id, weapon: Id, reason: string): string {
+  const g = S().game;
+  const u = unitById(g, unit);
+  const w = u ? machineOf(u).weapons.find((x) => x.id === weapon) : undefined;
+  if (!g || !u || !w?.combo || reason !== 'partners not adjacent') return reason;
+  for (const mid of w.combo.partners) {
+    const name = DATA.machines[mid]?.name ?? mid;
+    const p = g.units.find((x) => x.side === u.side && x.id !== u.id && onMap(x) && x.machine === mid);
+    if (!p) return `${name} is not on the field`;
+    if (Math.abs(p.pos.x - u.pos.x) + Math.abs(p.pos.y - u.pos.y) !== 1) return `Stand next to ${name}`;
+    if (p.fervor < w.fervor) return `${name} needs Fervor ${w.fervor} (has ${Math.round(p.fervor)})`;
+    if (p.en < w.en) return `${name} needs ${w.en} EN`;
+  }
+  return reason;
+}
+
 export function legalOf<T extends Action['t']>(t: T, unit?: Id): Extract<Action, { t: T }>[] {
   const g = S().game;
   if (!g) return [];

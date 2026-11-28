@@ -4,6 +4,7 @@ import type { SequenceDef } from './types';
 import {
   bodyPoint, consequence, destroy, fs, ground, impact, isFull, killed, onActor, padTo, recoil, retreatToRest, settle,
   socket, title, twoShot,
+  shortOpen,
 } from './common';
 
 export const halyardLash: SequenceDef = {
@@ -25,8 +26,9 @@ export const halyardLash: SequenceDef = {
       b.focusLines(a, { dur: 0.8, strength: 0.5 });
       b.tween(a, { rot: -0.06, scaleY: 0.97 }, 0.5, 'outCubic');
       b.fx('charge', { at: hand, dur: 0.5, scale: 0.35, color: '#c8f0ff', count: 10 });
-      b.wait(0.7);
+      b.wait(1.0);
     } else {
+      shortOpen(b, c);
       onActor(b, a, 1.2, 0, { dx: 220 });
       b.pose(a, 'ready');
       b.wait(0.08);
@@ -38,7 +40,7 @@ export const halyardLash: SequenceDef = {
     const miss = c.outcome === 'miss', barrier = c.outcome === 'barrier';
     const to = miss ? { x: dx + dir * 520, y: -Math.min(d.heightPx, 600) * 0.5 } : barrier ? socket(d, 'core', Math.min(d.widthPx, 500) * 0.5 + 40) : socket(d, 'core');
     // the reel and the release, written as cable curves on output time
-    const reelAt = fs(c, 1.1, 0.6), arrive = reelAt + fs(c, 0.7, 0.35);
+    const reelAt = fs(c, 1.4, 0.9), arrive = reelAt + fs(c, 0.7, 0.45);
     const cableDur = arrive + fs(c, 1.6, 0.8);
     b.pose(a, 'strike');
     recoil(b, a, 16);
@@ -71,7 +73,7 @@ export const halyardLash: SequenceDef = {
       b.tween(a, { x: a.restX, rot: 0 }, 0.4, 'inOutCubic');
       if (full) { onActor(b, a, 1.4, 0.6, { dx: 60 }); b.sfx('lock'); b.wait(1.2); }
       consequence(b, c, 0, { hold: fs(c, 1.6, 0.4) });
-      return void padTo(b, c, t0, 'heavy');
+      return void padTo(b, c, t0, 'heavy', 4.85);
     }
     if (full) { onActor(b, d, 1.5, 0, { dx: -60 }); b.cam({ zoom: 1.7 }, reelAt - travel, 'outCubic'); }
     b.fx('spark', { at: to, count: 12, color: '#e8f8ff', angle: dir > 0 ? Math.PI : 0 });
@@ -109,24 +111,34 @@ export const halyardLash: SequenceDef = {
       destroy(b, c, { style: 'chain' });
       retreatToRest(b, c, a, 0.6);
       b.pose(a, 'idle');
-      return void padTo(b, c, t0, 'heavy');
+      return void padTo(b, c, t0, 'heavy', 4.85);
     }
     // consequence: the anchor releases and reels home; Halyard hops back to its mark
     b.wait(fs(c, 0.45, 0.15));
     b.pose(a, 'ready');
     retreatToRest(b, c, a, fs(c, 0.65, 0.4));
     settle(b, a);
-    consequence(b, c, Math.max(0, tail - 1.1), { hold: fs(c, 1.3, 0.3) });
+    // the defender answers while Halyard lands
+    const dl = c.outcome === 'hit' || c.outcome === 'guarded' ? c.defLine('damaged') : null;
+    if (dl && full) b.voice(d.pilot, dl);
+    b.wait(Math.min(Math.max(0, tail - 1.1), fs(c, 0.9, 0.5)));
     if (full) {
-      onActor(b, a, 1.5, 0.5, { dx: 80 });
+      // button: the winch clicks home, a glint on the forearm, the line
+      onActor(b, a, 1.5, 0.3, { dx: 80 });
+      b.cam({ zoom: 1.65 }, 1.6, 'linear');
+      b.pose(a, 'ready');
+      b.fx('muzzle', { at: socket(a, 'hand'), color: '#e8f8ff', scale: 0.6, dur: 0.25 });
+      b.sfx('lock');
+      b.tweenNoWait(a, { rot: -0.06 }, 0.2, 'outCubic');
+      b.fork(b.t + 0.25).pose(a, 'idle').tweenNoWait(a, { rot: 0 }, 0.4, 'outBack');
+      const line = c.outcome === 'hit' ? c.line('hit') : null;
+      if (line) b.fork(b.t + 0.3).voice(a.pilot, line);
+      b.wait(2.2);
+    } else {
       b.pose(a, 'idle');
       b.sfx('lock');
-      const line = c.outcome === 'hit' ? c.line('hit') : null;
-      if (line) b.voice(a.pilot, line);
-      b.wait(1.4);
-      twoShot(b, c, 0.8);
       b.wait(0.6);
     }
-    padTo(b, c, t0, 'heavy');
+    padTo(b, c, t0, 'heavy', 4.85);
   },
 };

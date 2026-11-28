@@ -70,10 +70,10 @@ Length targets for a single sequence. The short cut keeps release and impact onl
 | Tier | Full cut | Short cut | Used for |
 |---|---|---|---|
 | Standard | 5 to 8 s | 2 s | Rifles, vulcans, basic melee |
-| Heavy | 9 to 14 s | 3 s | Named weapons, area attacks |
-| Signature | 16 to 26 s | 5 s | Each lead machine's finishers |
+| Heavy | 8 to 14 s | 3 s | Named weapons, area attacks |
+| Signature | 13 to 26 s | 5 to 7 s | Each lead machine's finishers |
 | Partner | 14 to 20 s | 5 s | Two paired units attacking as one |
-| Combination | 24 to 40 s | 7 s | Named multi-unit attacks, carrier main guns |
+| Combination | 20 to 40 s | 5 to 8 s | Named multi-unit attacks, carrier main guns |
 
 **Continuity with the map.** The set is generated from the tile: terrain, altitude layer, time of
 day, weather. Units on neighbouring tiles stand in the background at their real positions. A

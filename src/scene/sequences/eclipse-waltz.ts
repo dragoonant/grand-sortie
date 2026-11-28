@@ -5,6 +5,7 @@ import type { SequenceDef } from './types';
 import {
   consequence, destroy, fs, glint, impact, isFull, killed, padTo, settle, signatureButton, signatureOpen,
   socket, title, twoShot,
+  shortOpen,
 } from './common';
 
 const MAG = '#ff5ad0', MAG2 = '#a020ff';
@@ -29,6 +30,7 @@ export const eclipseWaltz: SequenceDef = {
       b.wait(0.3);
       b.tween(a, { rot: 0 }, 0.6, 'outBack');
     } else {
+      shortOpen(b, c);
       b.letterbox(1, 0.3);
       twoShot(b, c, 0, 1.0);
       b.pose(a, 'ready');
@@ -67,7 +69,7 @@ export const eclipseWaltz: SequenceDef = {
       r.wait(0.07);
       r.set(a, { alpha: 0 });
     });
-    if (miss) b.fork(b.t + 0.2).set(d, { ghost: 0.9 }).tweenNoWait(d, { x: dx - dir * 340, y: d.restY - 80 }, 0.2, 'outExpo');
+    if (miss) b.fork(b.t + 0.2).set(d, { ghost: 0.9 }).tweenNoWait(d, { x: dx + dir * 340, y: d.restY - 80 }, 0.2, 'outExpo');
     // wait for the eclipse
     b.wait(Math.max(0, moonsT + closeAt - b.t));
     // ---- the eclipse: the rings close over the target; black with a thin magenta ring

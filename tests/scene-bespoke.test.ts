@@ -49,7 +49,8 @@ describe('bespoke sequences', () => {
         const start = clip.marks.beat0 as number, end = clip.marks['beat0.end'] as number, hit = clip.marks['beat0.impact'] as number;
         expect(clip.marks['beat0.release'], `${label} release mark`).toBeDefined();
         expect(hit, `${label} impact mark`).toBeLessThan(end);
-        const [lo, hi] = TIER_BOUNDS[def.tier][length];
+        // short cuts of the bespoke attacks run 5 to 7 s (a combination up to 8)
+        const [lo, hi] = length === 'short' ? [4.8, def.tier === 'combination' ? 8 : 7] : TIER_BOUNDS[def.tier][length];
         const dur = end - start;
         expect(dur, `${label} duration ${dur.toFixed(2)}`).toBeGreaterThanOrEqual(lo);
         expect(dur, `${label} duration ${dur.toFixed(2)}`).toBeLessThanOrEqual(hi);

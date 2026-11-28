@@ -4,6 +4,7 @@ import type { SequenceDef } from './types';
 import {
   consequence, crater, destroy, fs, glint, impact, isFull, killed, onActor, padTo, recoil, reverseShot, settle,
   signatureButton, signatureOpen, socket, title, twoShot,
+  shortOpen,
 } from './common';
 
 export const pendulumBreak: SequenceDef = {
@@ -17,7 +18,7 @@ export const pendulumBreak: SequenceDef = {
     const low = { x: dx + dir * 260, y: 0 };
     const miss = c.outcome === 'miss', barrier = c.outcome === 'barrier';
     if (full) signatureOpen(b, c, { dur: 2.0 });
-    else { b.letterbox(1, 0.3); onActor(b, a, 1.1, 0, { dx: 200 }); b.wait(0.1); }
+    else { shortOpen(b, c); onActor(b, a, 1.1, 0, { dx: 200 }); b.wait(0.1); }
     // ---- release: both launchers fire past the target, one high, one low
     b.mark('release');
     const T = b.t;

@@ -1,6 +1,6 @@
 // FC-1..5: the forecast panel, a split caption with both pilots.
 import { useMemo, useRef, useState } from 'react';
-import { DATA, audio, engine, legal, machineOf, unitById } from '../app/runtime';
+import { DATA, audio, dist, engine, legal, machineOf, onMap, unitById } from '../app/runtime';
 import { setStep, back, confirmForecast } from '../app/ui';
 import { useStore } from '../app/store';
 import type { Action, BeatForecast, Unit } from '../engine/types';
@@ -79,6 +79,7 @@ export function ForecastPanel() {
   const exists = legal(g).some((x: Action) => x.t === 'attack' && x.unit === st.unit && x.weapon === st.weapon && x.target === st.target && (x.support ?? null) === st.support);
   const ok = canHit && exists;
   const cost = `${wDef?.en ?? 0} EN${wDef?.ammo !== null && wDef ? ' · 1 ammo' : ''}`;
+  const comboWith = wDef?.combo ? g.units.filter((x) => x.side === a.side && x.id !== a.id && onMap(x) && wDef.combo!.partners.includes(x.machine) && dist(x.pos, a.pos) === 1) : [];
   const supUnit = fc.support ? unitById(g, fc.support.by) : undefined;
   const supW = supUnit ? machineOf(supUnit).weapons.find((w) => w.id === fc.support!.weapon) : undefined;
 
@@ -91,8 +92,8 @@ export function ForecastPanel() {
           note={`${fc.response === 'none' ? 'Cannot counter' : 'No counter'}`} />
       </div>
       <div className="fc-support">
-        <span className="dim">SUPPORT ATTACK</span>
-        {sups.length === 0 ? <span className="dim">none available</span> : (
+        <span className="dim">{wDef?.combo ? 'COMBINATION' : 'SUPPORT ATTACK'}</span>
+        {wDef?.combo ? <span className="sup-line">joined by {comboWith.map((x) => machineOf(x).name).join(' and ') || 'its partner'}</span> : sups.length === 0 ? <span className="dim">none available</span> : (
           <Dropdown<string>
             label="Support attack"
             value={st.support ?? ''}

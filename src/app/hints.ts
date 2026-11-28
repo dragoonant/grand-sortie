@@ -36,8 +36,6 @@ export function showHint(id: string, text: string, opts: { sticky?: boolean; alw
   if (!opts.always && (FLAGS.fast || FLAGS.auto)) return;
   if (FLAGS.auto) return;
   if (hintSeen(id)) return;
-  const cur = S().hint;
-  if (cur && cur.sticky && cur.id !== id) return;
   clearTimeout(timer);
   set({ hint: { id, text, sticky: !!opts.sticky } });
   if (!opts.sticky) timer = setTimeout(() => { if (S().hint?.id === id) dismissHint(); }, 12000);

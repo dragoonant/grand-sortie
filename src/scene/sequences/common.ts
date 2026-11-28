@@ -346,13 +346,15 @@ export function destroy(b: Builder, c: SeqCtx, o: { style?: DestroyStyle; cam?: 
   if (o.cam ?? true) b.cam({ zoom: (d.set ? 0.7 : 1.0) }, full ? 1.4 : 0.6, 'outCubic');
   // button: the winner's line over the smoke
   if (line && full) { b.wait(0.35); b.voice(c.att.pilot, line); }
-  b.wait(full ? 0.9 : 0.45);
+  // debris settles, the smoke stands
+  if (full) b.fork(b.t + 0.3).fx('debris', { at: { x: b.get(d, 'x'), y: -40 }, count: 6, scale: 0.6 });
+  b.wait(full ? 1.4 : 0.45);
   return b;
 }
 
 /** Holds until the sequence reaches the tier's minimum length for this cut. */
-export function padTo(b: Builder, c: SeqCtx, t0: number, tier: SeqTier): Builder {
-  const [lo] = TIER_BOUNDS[tier][c.length];
+export function padTo(b: Builder, c: SeqCtx, t0: number, tier: SeqTier, shortMin?: number): Builder {
+  const lo = c.length === 'short' && shortMin !== undefined ? shortMin : TIER_BOUNDS[tier][c.length][0];
   const min = lo + 0.15;
   const short = min - (b.t - t0);
   if (short > 0) {
@@ -398,6 +400,17 @@ export function signatureOpen(b: Builder, c: SeqCtx, o: { dur?: number; expr?: s
   b.cam({ zoom: b.camValue('zoom') * 1.06 }, dur, 'linear');
   b.sfx('cutin');
   b.cutin(c.att.pilot, { side: c.att.side, text: line, dur: dur - 0.1, expr: o.expr ?? 'shout', big: true });
+  b.voice(c.att.pilot, line);
+  return b.wait(dur);
+}
+/** Short-cut opening for bespoke attacks: bars in and a quick cut-in with the call, so the short cut
+ *  still says whose attack it is. Advances `dur`. */
+export function shortOpen(b: Builder, c: SeqCtx, dur = 1.3): Builder {
+  const line = c.line('signature');
+  b.letterbox(1, 0.25);
+  twoShot(b, c, 0, 1.0);
+  b.sfx('cutin');
+  b.cutin(c.att.pilot, { side: c.att.side, text: line, dur: dur - 0.05, expr: 'shout' });
   b.voice(c.att.pilot, line);
   return b.wait(dur);
 }

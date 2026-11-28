@@ -182,6 +182,7 @@ export function Anchored({ unit, children, className }: { unit: Id; children: Re
         if (x < 8) x = p.x + 54;
         let y = p.y - p.h * 0.55 - h / 2;
         x = Math.max(8, Math.min(W - w - 8, x));
+        if (x < 330) y = Math.max(y, 112); // keep clear of the corner bug
         y = Math.max(8, Math.min(H - h - 8, y));
         el.style.left = `${Math.round(x)}px`; el.style.top = `${Math.round(y)}px`;
         el.style.visibility = 'visible';

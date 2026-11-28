@@ -100,7 +100,9 @@ export class Lightning extends Fx {
     const s = o.scale ?? 1;
     const frame = Math.floor(tl * 15); // a new bolt every 2 frames at 30 fps
     const flicker = 0.55 + 0.45 * hash01(inst.seed, frame, 99);
-    const fade = clamp01((inst.dur - tl) / 0.15);
+    // a bolt holds, then flickers out over its last 0.15 s (at least 0.25 s on screen in all)
+    const tail = inst.dur - tl;
+    const fade = tail > 0.15 ? 1 : hash01(inst.seed, frame, 5) > 0.45 ? clamp01(tail / 0.15) + 0.2 : 0;
     const dist = Math.hypot(p1.x - p0.x, p1.y - p0.y);
     this.main.forEach((r, i) => {
       const on = i < n;

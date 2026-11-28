@@ -19,11 +19,11 @@
 .bracket { border: 1px solid var(--rule); }
 
 /* ---------- corner bug (HUD-1) ---------- */
-.bug { position: absolute; left: 12px; top: 12px; min-width: 14em; max-width: 22em; padding: .7em 1em .7em 1em; display: flex; flex-direction: column; gap: .35em; }
+.bug { position: absolute; left: 12px; top: 12px; min-width: 14em; max-width: 24em; padding: .7em 1em .7em 1em; display: flex; flex-direction: column; gap: .35em; }
 .bars-rule { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--bars); }
 .bug-row { display: flex; align-items: baseline; gap: .8em; justify-content: space-between; }
-.bug-ep { font-family: var(--stencil); font-size: 1.5em; color: var(--gold); letter-spacing: .04em; }
-.bug-title { font-family: var(--display); font-weight: 900; font-size: 1.3em; letter-spacing: .04em; text-transform: uppercase; text-align: right; line-height: 1.05; }
+.bug-ep { font-family: var(--stencil); font-size: 1.5em; color: var(--gold); letter-spacing: .04em; white-space: nowrap; }
+.bug-title { font-family: var(--display); font-weight: 900; font-size: 1.3em; letter-spacing: .04em; text-transform: uppercase; text-align: right; line-height: 1.05; min-width: 0; overflow-wrap: anywhere; }
 .bug-turn { font-family: var(--display); font-weight: 700; letter-spacing: .1em; font-size: 1.05em; color: var(--cream-dim); }
 .bug-turn b { color: var(--cream); font-size: 1.3em; margin-left: .2em; }
 .phase-chip { font-family: var(--display); font-weight: 900; letter-spacing: .12em; font-size: 1em; padding: .12em .8em; background: var(--teal); color: var(--black); }
@@ -62,7 +62,7 @@
 .meter-num { font-size: 1em; white-space: nowrap; min-width: 2.5em; text-align: right; }
 .meter-num i { opacity: .5; font-style: normal; }
 .roster-row .meter { grid-template-columns: 1fr auto; }
-.roster-row .meter-num { font-size: var(--f-cap); }
+.roster-row .meter-num { font-size: var(--f-body); }
 .roster-row .meter-num i { display: none; }
 
 /* ---------- unit card (HUD-3) ---------- */
@@ -94,7 +94,7 @@
 .hportrait img { width: 100%; height: 100%; object-fit: cover; }
 .tip-host { cursor: help; border-bottom: 1px dotted var(--cream-dim); }
 .tip-host:focus-visible { outline: 2px solid var(--gold); }
-.hovercard { position: fixed; z-index: 60; transform: translate(-50%, -100%); max-width: 22em; padding: .5em .8em; background: var(--panel); pointer-events: none; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.hovercard { width: max-content; position: fixed; z-index: 60; transform: translate(-50%, -100%); max-width: 22em; padding: .5em .8em; background: var(--panel); pointer-events: none; font-weight: 400; text-transform: none; letter-spacing: 0; }
 
 /* ---------- captions (HUD-4) and buttons (HUD-5) ---------- */
 .captions { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: 12px; width: min(30em, calc(100vw - 2 * 27em)); display: flex; flex-direction: column; gap: 4px; pointer-events: none; z-index: 1; }
@@ -222,14 +222,27 @@
   .forecast, .response { width: calc(100vw - 12px); }
   .fc-split { gap: .4em; }
   .fc-machine { font-size: 1.15em; }
-  .fc-key b { font-size: 2em; }
   .fc-minor { gap: .8em; }
   .fc-vs { font-size: 1.2em; }
   .fc-side { padding: .35em .5em; gap: .2em; }
   .resp-opts { grid-template-columns: repeat(auto-fit, minmax(10em, 1fr)); }
   .why { grid-template-columns: 1fr; }
   .anchored { padding: .4em .5em; }
-  .menu-btn { min-height: 2.2em; padding: .25em .6em; }
+  .menu-btn { min-height: 0; padding: .2em .6em; gap: 0; }
+  .menu-list { max-height: calc(100vh - 84px); overflow-y: auto; }
+  .anchored { max-height: calc(100vh - 12px); }
+  .fc-role { display: none; }
+  .fc-who { gap: .5em; }
+  .fc-hp { font-size: 1.05em; }
+  .fc-key b { font-size: 1.7em; }
+  .fc-weapon { font-size: 1em; }
+  .fc-support { padding: .1em 0; }
+  .fc-key { margin-top: 0; }
+  .bottom-panel { gap: .25em; }
+  .resp-head { gap: .5em; }
+  .resp-nums b { font-size: 1.6em; }
+  .resp-opt { padding: .2em .6em; }
+  .ro-title { font-size: 1.1em; }
   .uc-pilot .hportrait { width: 44px !important; height: 44px !important; }
   .unitcard { max-height: calc(100vh - 70px); }
   .center-panel { padding: .5em .7em; }
@@ -249,3 +262,4 @@
 .uc-terr { display: flex; gap: 1.1em; font-family: var(--display); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: var(--f-cap); margin-top: -.2em; }
 .uc-terr b { color: var(--cream); font-size: 1.15em; margin-left: .25em; }
 .menu-btn small.info { color: var(--cream-dim); } .menu-btn:hover:not(.off) small.info { color: var(--black); }
+.ro-nums > span { white-space: nowrap; }

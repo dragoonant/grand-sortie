@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.env.local
+# LoRA working files stay on this PC: source sheets, crops, datasets, checkpoints
+lora/work/

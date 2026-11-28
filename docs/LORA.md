@@ -1,0 +1,71 @@
+# Machine style LoRA
+
+A small LoRA that makes the local image model draw machines in the look of the owner's concept sheets.
+It teaches a **style**: the drawing, the finish and the compact proportions. The machine itself comes
+from the prompt. Decision: `PLAN.md` D11 and D19. Runs and results: `lora/RUNS.md`.
+
+## 1. Where it runs
+- This PC (RTX 5080, 16 GB), with the trainer in the `lora-trainer` folder beside the project folders:
+  ostris ai-toolkit, the same install that trained the 16-bit card game's style.
+- Base model FLUX.2 klein. Trained on the 4B Base weights; used on the distilled klein that the Flux
+  Studio runs.
+- GPU work is announced, one job at a time. The image studio's model is unloaded before training.
+- Nothing trained is committed. Source sheets, crops, the dataset and checkpoints stay in the ignored
+  folder `lora/work/`. The repo keeps the tools, captions, config, source ledger and run notes.
+
+## 2. Sources
+The owner's own Gemini generations only: four sheets of six machines sent on 2026-11-28, listed with
+hashes in `lora/SOURCES.csv`. 24 machines; 23 are used.
+
+**Left out: c03.** Of the 24 it is the closest to a published design: a white body with purple and
+orange trim, a forked forehead crest, a faceplate, wing binders and a long rifle. Leaving it out follows
+the owner's practice on the last LoRA and `PLAN.md` D1. The owner can put it back with a word.
+
+**Kept on purpose, with their heads described in the caption:** several machines have a forked crest,
+a faceplate and paired eye lenses. Naming those parts in the caption ties them to the words, so a
+prompt that describes a different head gets a different head.
+
+## 3. Preparing the images
+1. `tools/lora/cut.py` cuts each sheet into six machines. A machine is every ink blob whose centre
+   falls in its cell, so wings that cross a cell border stay whole. The name labels are removed.
+2. The machines are small, 240 to 435 pixels across, so `tools/lora/enlarge.py` has the image studio
+   restore each one at 1024 by 1024.
+3. The restore sharpens edges but washes the colours and thickens the lines. `tools/lora/assemble.py`
+   keeps the restore's fine detail and takes the colours, gradients and glows from the owner's
+   original, then sets the ground back to pure white.
+4. `tools/lora/sheet.py` makes the contact sheets used to check each step by eye.
+
+## 4. Captions
+- `tools/lora/captions.py` holds every caption and writes one text file per image to `lora/captions/`.
+- Each starts with the trigger **`gsf1 style`**, then a fixed framing line, then the machine: build,
+  head, livery, back unit, weapons, effects.
+- The drawing style and the proportions are not described, so the trigger carries them.
+- No proper nouns, no names of games, studios or artists, and none of the words on the owner's banned
+  list. Machines are described by parts, colours and materials.
+
+## 5. Settings
+`lora/gsf1_v1.yaml`: rank 16, alpha 16, AdamW 8-bit, learning rate 1e-4, 2000 steps, batch 1, buckets
+768 and 1024, horizontal flip, caption dropout 0.05, base and text encoder quantized to 8-bit, low-VRAM
+mode, EMA 0.99. A checkpoint every 250 steps, samples every 500.
+
+## 6. How it is judged
+`tools/lora/test.py` renders twelve prompts on the distilled model with fixed seeds, with and without
+the LoRA: four like the training set, five machines for this game's own cast, a rig pose, a carrier and
+an action scene. Then:
+1. **Style:** do the held-out machines look like they belong on the owner's sheets?
+2. **No copying:** a held-out prompt must not return a training machine.
+3. **Heads follow the prompt:** a described visor band or single lens must not come back as a forked
+   crest over a faceplate.
+4. **No lettering or logos.**
+5. **Checkpoint choice:** the earliest checkpoint that holds the style, to keep prompts in control.
+6. **The owner's eye** on the comparison sheet. The verdict goes in `lora/RUNS.md`.
+
+## 7. Using it
+Copy the chosen file into the image backend's `models/loras` folder and add a `LoraLoaderModelOnly`
+node, as `tools/lora/test.py` does. Start every prompt with `gsf1 style`.
+
+## 8. Known limits of v1
+- Every training image is one standing machine on white, seen from the front three-quarter. Other
+  views, action poses, ships and scenes are outside what it has seen.
+- 23 images is a small set. If v1 holds the style but repeats the same few silhouettes, v2 adds our own
+  picked renders, as the 16-bit card game's v2 and v3 did.

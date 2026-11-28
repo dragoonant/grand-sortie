@@ -1,0 +1,69 @@
+job: extension
+config:
+  name: "gsf1_v1"
+  process:
+    - type: "sd_trainer"
+      training_folder: "C:/Claude Code Projects/srwog-ss/lora/work/output"
+      device: cuda:0
+      trigger_word: "gsf1"
+      network:
+        type: "lora"
+        linear: 16
+        linear_alpha: 16
+      save:
+        dtype: float16
+        save_every: 250
+        max_step_saves_to_keep: 8
+        push_to_hub: false
+      datasets:
+        - folder_path: "C:/Claude Code Projects/srwog-ss/lora/work/dataset/train"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          flip_x: true
+          resolution: [768, 1024]
+      train:
+        batch_size: 1
+        steps: 2000
+        gradient_accumulation_steps: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        timestep_type: "weighted"
+        optimizer: "adamw8bit"
+        lr: 1e-4
+        unload_text_encoder: false
+        ema_config:
+          use_ema: true
+          ema_decay: 0.99
+        dtype: bf16
+      model:
+        arch: "flux2_klein_4b"
+        name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
+        quantize: true
+        quantize_te: true
+        qtype: "qfloat8"
+        low_vram: true
+        model_kwargs:
+          match_target_res: false
+      sample:
+        sampler: "flowmatch"
+        sample_every: 500
+        sample_start_step: 0
+        width: 1024
+        height: 1024
+        prompts:
+          - "gsf1 style, a full-body illustration of one armoured fighting machine, front three-quarter view, standing, plain white background. A knightly machine in white and gold with red gem inlays, a helmet head with a gold sunburst crown of spikes behind it, and a broad golden sword raised in the right hand."
+          - "gsf1 style, a full-body illustration of one armoured fighting machine, front three-quarter view, standing, plain white background. A lean machine in slate grey and signal orange with white stencil stripes, a flat wedge-shaped head with one wide amber visor band and a short antenna on the left, a cable winch drum on each forearm with a steel anchor head ready to fire, and a folding blade on the right heel."
+          - "gsf1 style, a full-body illustration of one armoured fighting machine, front three-quarter view, standing, plain white background. A towering, broad machine in bronze and deep green, a bell-shaped chest with a glowing amber core behind bronze ribs, a crowned head with a single horizontal visor slit, huge round fists, and bronze rings hanging from the shoulders."
+          - "gsf1 style, a full-body illustration of one armoured fighting machine, front three-quarter view, standing, plain white background. A graceful machine of pale jade plates grown like bark over a dark frame, a smooth mask head with one vertical eye slit and trailing ribbon antennas, and a long spear whose blade is a broad black ink brush."
+        neg: ""
+        seed: 42
+        walk_seed: true
+        guidance_scale: 4
+        sample_steps: 28
+meta:
+  name: "gsf1_v1"
+  version: "1.0"

@@ -10,7 +10,8 @@ const TILE = 128;
 
 /** Display height in pixels for a machine: an 18 m machine is about 1.25 tiles tall (BRD-3). */
 export function machineHeightPx(m: MachineDef): number {
-  const tiles = Math.min(2.6, Math.max(0.8, 1.25 * Math.pow(m.heightM / 18, 0.7)));
+  // Tall machines are capped at 1.8 tiles so a cluster stays readable (the battle scene shows true scale).
+  const tiles = Math.min(1.8, Math.max(0.9, 1.25 * Math.pow(m.heightM / 18, 0.38)));
   return tiles * TILE;
 }
 

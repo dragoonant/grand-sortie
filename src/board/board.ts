@@ -133,7 +133,10 @@ export class Board {
     const b = buildTerrain(stage, (t) => this.terrainTex.get(t) ?? null);
     this.ground = b.ground;
     this.world.addChildAt(this.ground, 0);
-    for (const s of b.sorted) { s.obj.zIndex = s.z; this.entities.addChild(s.obj); }
+    // The stage's time of day tints the ground and its props (not the units): dusk for the city, ember-dark for the caldera.
+    const mood = ({ city: 0xd6c2e8, caldera: 0x9a7466 } as Record<string, number>)[stage.backdrop] ?? 0xffffff;
+    this.ground.tint = mood;
+    for (const s of b.sorted) { s.obj.zIndex = s.z; s.obj.tint = mood; this.entities.addChild(s.obj); }
     this.bounds = b.bounds;
     this.water = b.water;
     this.waterG = new Graphics();

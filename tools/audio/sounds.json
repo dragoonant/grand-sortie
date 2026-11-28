@@ -165,6 +165,21 @@
    "prompt": "A rising electric whine of an energy weapon charging to full power. Isolated sound effect, no music, no voices."
   },
   {
+   "id": "cable",
+   "seconds": 2,
+   "prompt": "A steel cable firing out and snapping taut with a metallic twang and a winch whine. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "cable-snap",
+   "seconds": 2,
+   "prompt": "A steel cable under tension snapping with a sharp metallic crack and a whipping whistle. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "cable-taut",
+   "seconds": 2,
+   "prompt": "A steel cable pulled suddenly taut with a deep metallic twang that hums. Isolated sound effect, no music, no voices."
+  },
+  {
    "id": "cannon",
    "seconds": 2,
    "prompt": "An enormous artillery cannon firing once, a deep concussive boom with a long rumbling tail. Isolated sound effect, no music, no voices."
@@ -173,6 +188,11 @@
    "id": "charge-heavy",
    "seconds": 3,
    "prompt": "A deep building hum of enormous energy gathering, rising in pitch with crackles, about to release. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "chime",
+   "seconds": 1,
+   "prompt": "A single clear high crystalline chime, like a struck glass bell. Isolated sound effect, no music, no voices."
   },
   {
    "id": "command",
@@ -225,6 +245,11 @@
    "prompt": "A long blade being drawn from a metal sheath with a ringing scrape. Isolated sound effect, no music, no voices."
   },
   {
+   "id": "eruption",
+   "seconds": 4,
+   "prompt": "A volcanic eruption blast: a deep roaring explosion of fire bursting up from the ground with a long rumble. Isolated sound effect, no music, no voices."
+  },
+  {
    "id": "explosion-l",
    "seconds": 4,
    "prompt": "A massive explosion, a deep earth-shaking boom with a long roaring tail and falling debris. Isolated sound effect, no music, no voices."
@@ -233,6 +258,11 @@
    "id": "explosion-s",
    "seconds": 2,
    "prompt": "A small sharp explosion with a crack and a short rumble. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "fire",
+   "seconds": 3,
+   "prompt": "A roaring jet of flame, like a huge flamethrower. Isolated sound effect, no music, no voices."
   },
   {
    "id": "glint",
@@ -260,9 +290,29 @@
    "prompt": "A gentle rising shimmer with soft chimes, a repair field restoring a machine. Isolated sound effect, no music, no voices."
   },
   {
+   "id": "impact",
+   "seconds": 1,
+   "prompt": "A heavy metal impact on armour plating, a sharp bang with a crunch. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "ink-burst",
+   "seconds": 2,
+   "prompt": "A sharp shimmering burst, like a line of light shattering into sparkles, with a soft whoosh. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "keel-fire",
+   "seconds": 4,
+   "prompt": "A colossal warship energy cannon firing: an enormous thunderous blast, a sustained searing roar and a deep rumble. Isolated sound effect, no music, no voices."
+  },
+  {
    "id": "klaxon",
    "seconds": 3,
    "prompt": "A loud ship's klaxon horn blaring twice, a warship battle-stations alarm. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "land",
+   "seconds": 2,
+   "prompt": "A giant machine landing heavily on the ground from a jump, a deep thud with scraping metal and scattering gravel. Isolated sound effect, no music, no voices."
   },
   {
    "id": "launch",
@@ -278,6 +328,11 @@
    "id": "level-up",
    "seconds": 2,
    "prompt": "A bright ascending arpeggio of bell-like synth notes ending in a sparkle. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "lightning",
+   "seconds": 2,
+   "prompt": "A violent crack of lightning with a sizzling electric arc. Isolated sound effect, no music, no voices."
   },
   {
    "id": "lock",
@@ -310,9 +365,19 @@
    "prompt": "A salvo of small rockets launching in quick succession with hissing exhaust. Isolated sound effect, no music, no voices."
   },
   {
+   "id": "moon",
+   "seconds": 3,
+   "prompt": "An eerie low resonant hum swelling slowly, dark and cold, like a huge blade spinning slowly. Isolated sound effect, no music, no voices."
+  },
+  {
    "id": "move-step",
    "seconds": 1,
    "prompt": "One heavy metal footstep of a giant walking machine on concrete, a deep thud with a servo whine. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "punch",
+   "seconds": 1,
+   "prompt": "A giant metal fist striking armour plate, a brutal deep clang with a thud. Isolated sound effect, no music, no voices."
   },
   {
    "id": "rifle",
@@ -340,6 +405,11 @@
    "prompt": "A long blade sliding back into a metal sheath ending in a click. Isolated sound effect, no music, no voices."
   },
   {
+   "id": "slash",
+   "seconds": 1,
+   "prompt": "A fast sharp blade slash through the air ending in a metallic cut. Isolated sound effect, no music, no voices."
+  },
+  {
    "id": "slash-big",
    "seconds": 2,
    "prompt": "An enormous sword cleaving through metal, a tearing shriek and a heavy clang. Isolated sound effect, no music, no voices."
@@ -355,6 +425,11 @@
    "prompt": "A heavy metallic clank and thud, a giant machine planting its feet in a fighting stance. Isolated sound effect, no music, no voices."
   },
   {
+   "id": "step-heavy",
+   "seconds": 2,
+   "prompt": "One enormous footstep of a colossal machine, a ground-shaking boom with rattling debris. Isolated sound effect, no music, no voices."
+  },
+  {
    "id": "support-in",
    "seconds": 2,
    "prompt": "A thruster burst and skidding metal on concrete, a machine sliding in to help. Isolated sound effect, no music, no voices."
@@ -363,6 +438,21 @@
    "id": "thruster-ignite",
    "seconds": 2,
    "prompt": "A jet thruster igniting with a sharp bang then a roaring burn. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "thunder",
+   "seconds": 4,
+   "prompt": "A huge crack of thunder directly overhead with a long rolling rumble. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "tick",
+   "seconds": 1,
+   "prompt": "A single small sharp mechanical tick. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "toll",
+   "seconds": 4,
+   "prompt": "A gigantic deep bell tolling once with a very long resonant decay. Isolated sound effect, no music, no voices."
   },
   {
    "id": "turret-track",
@@ -403,6 +493,11 @@
    "id": "whoosh",
    "seconds": 1,
    "prompt": "A fast deep air whoosh of something huge swinging past. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "winch",
+   "seconds": 2,
+   "prompt": "A heavy electric winch motor spinning fast with a ratcheting whine and a cable reeling in. Isolated sound effect, no music, no voices."
   }
  ],
  "voices": {

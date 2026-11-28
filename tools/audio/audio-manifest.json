@@ -1,0 +1,134 @@
+{
+ "music": {
+  "title": {
+   "file": "audio/music/title.mp3",
+   "bpm": 150
+  },
+  "bed-sortie": {
+   "file": "audio/music/bed-sortie.mp3",
+   "bpm": 132
+  },
+  "bed-threat": {
+   "file": "audio/music/bed-threat.mp3",
+   "bpm": 118
+  },
+  "bed-city": {
+   "file": "audio/music/bed-city.mp3",
+   "bpm": 140
+  },
+  "bed-caldera": {
+   "file": "audio/music/bed-caldera.mp3",
+   "bpm": 110
+  },
+  "story-calm": {
+   "file": "audio/music/story-calm.mp3",
+   "bpm": 80
+  },
+  "story-tense": {
+   "file": "audio/music/story-tense.mp3",
+   "bpm": 100
+  },
+  "intermission": {
+   "file": "audio/music/intermission.mp3",
+   "bpm": 104
+  },
+  "victory": {
+   "file": "audio/music/victory.mp3",
+   "bpm": 140
+  },
+  "defeat": {
+   "file": "audio/music/defeat.mp3",
+   "bpm": 70
+  },
+  "theme-ines": {
+   "file": "audio/music/theme-ines.mp3",
+   "bpm": 160,
+   "entry": 0
+  },
+  "theme-longwake": {
+   "file": "audio/music/theme-longwake.mp3",
+   "bpm": 126,
+   "entry": 0
+  },
+  "theme-kell": {
+   "file": "audio/music/theme-kell.mp3",
+   "bpm": 170,
+   "entry": 0
+  },
+  "theme-vivi": {
+   "file": "audio/music/theme-vivi.mp3",
+   "bpm": 180,
+   "entry": 0
+  },
+  "theme-seren": {
+   "file": "audio/music/theme-seren.mp3",
+   "bpm": 150,
+   "entry": 0
+  },
+  "theme-noct": {
+   "file": "audio/music/theme-noct.mp3",
+   "bpm": 138,
+   "entry": 0
+  },
+  "theme-boss": {
+   "file": "audio/music/theme-boss.mp3",
+   "bpm": 150,
+   "entry": 0
+  },
+  "theme-league": {
+   "file": "audio/music/theme-league.mp3",
+   "bpm": 120,
+   "entry": 0
+  },
+  "theme-unsung": {
+   "file": "audio/music/theme-unsung.mp3",
+   "bpm": 90,
+   "entry": 0
+  }
+ },
+ "sfx": {
+  "alarm": {
+   "files": [
+    "audio/sfx/alarm-1.mp3",
+    "audio/sfx/alarm-2.mp3"
+   ],
+   "vol": 1
+  },
+  "barrier": {
+   "files": [
+    "audio/sfx/barrier-1.mp3",
+    "audio/sfx/barrier-2.mp3"
+   ],
+   "vol": 1
+  },
+  "beam": {
+   "files": [
+    "audio/sfx/beam-1.mp3",
+    "audio/sfx/beam-2.mp3"
+   ],
+   "vol": 1
+  },
+  "beam-charge": {
+   "files": [
+    "audio/sfx/beam-charge-1.mp3",
+    "audio/sfx/beam-charge-2.mp3"
+   ],
+   "vol": 1
+  },
+  "cannon": {
+   "files": [
+    "audio/sfx/cannon-1.mp3",
+    "audio/sfx/cannon-2.mp3"
+   ],
+   "vol": 1
+  },
+  "charge-heavy": {
+   "files": [
+    "audio/sfx/charge-heavy-1.mp3",
+    "audio/sfx/charge-heavy-2.mp3"
+   ],
+   "vol": 1
+  }
+ },
+ "voice": {}
+}

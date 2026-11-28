@@ -1,0 +1,43 @@
+{
+  "name": "grand-sortie",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GRAND SORTIE (working title): an original tactical RPG of pilots and giant machines",
+  "author": "evilgouki",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sim": "tsx tools/sim.ts",
+    "action-fuzz": "tsx tools/action-fuzz.ts",
+    "bench:ai": "tsx tools/bench-ai.ts",
+    "validate:data": "tsx tools/validate-data.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/saira-stencil-one": "^5.3.0",
+    "howler": "^2.2.4",
+    "pixi-filters": "^6.1.5",
+    "pixi.js": "^8.23.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/howler": "^2.2.13",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "sharp": "^0.35.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

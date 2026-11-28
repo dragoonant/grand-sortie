@@ -1,0 +1,74 @@
+{
+ "_backdrops": {
+  "sky": {
+   "y": 60,
+   "scale": 1.3
+  },
+  "far": {
+   "y": 0,
+   "scale": 1.15
+  },
+  "mid": {
+   "y": 6,
+   "scale": 1.25
+  },
+  "ground": {
+   "y": 0,
+   "scale": 1.3
+  }
+ },
+ "port": {
+  "groundColor": "#6b6f7a",
+  "ambient": "#fff2d9",
+  "groundTop": 0.56
+ },
+ "city": {
+  "groundColor": "#2b2d45",
+  "ambient": "#ffd9c4",
+  "groundTop": 0.66
+ },
+ "caldera": {
+  "groundColor": "#141216",
+  "ambient": "#ffb48a",
+  "groundTop": 0.5
+ },
+ "halyard": {
+  "faces": "left"
+ },
+ "goliath": {
+  "faces": "left"
+ },
+ "longwake": {
+  "faces": "left"
+ },
+ "volcanic": {
+  "faces": "left"
+ },
+ "galvan": {
+  "faces": "left"
+ },
+ "chimera": {
+  "faces": "left"
+ },
+ "lancet": {
+  "faces": "left"
+ },
+ "ballast": {
+  "faces": "left"
+ },
+ "wasp": {
+  "faces": "left"
+ },
+ "quake": {
+  "faces": "left"
+ },
+ "phantom": {
+  "faces": "left"
+ },
+ "shard": {
+  "faces": "left"
+ },
+ "drago": {
+  "faces": "left"
+ }
+}

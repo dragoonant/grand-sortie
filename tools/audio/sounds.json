@@ -1,0 +1,440 @@
+{
+ "music": [
+  {
+   "id": "title",
+   "bpm": 150,
+   "key": "D major",
+   "duration": 100,
+   "prompt": "heroic orchestral rock anthem, soaring brass fanfare melody, driving drums, electric guitar power chords, strings, opening theme of an animated series about giant fighting machines, bright, triumphant, instrumental"
+  },
+  {
+   "id": "bed-sortie",
+   "bpm": 132,
+   "key": "C major",
+   "duration": 120,
+   "prompt": "upbeat heroic military march, snare drum, bold french horns and trumpets, staccato strings, steady and confident, strategy game battle map music, instrumental, loopable"
+  },
+  {
+   "id": "bed-threat",
+   "bpm": 118,
+   "key": "C minor",
+   "duration": 100,
+   "prompt": "tense ominous march, low brass stabs, pulsing synth bass, taiko drums, dissonant strings, enemy turn music for a strategy game, instrumental, loopable"
+  },
+  {
+   "id": "bed-city",
+   "bpm": 140,
+   "key": "E minor",
+   "duration": 120,
+   "prompt": "urgent driving synth rock with string section, dusk city battle, fast hi-hats, electric bass, heroic but tense melody on synth lead, instrumental, loopable"
+  },
+  {
+   "id": "bed-caldera",
+   "bpm": 110,
+   "key": "D minor",
+   "duration": 120,
+   "prompt": "dark epic orchestral with wordless choir, heavy war drums, low strings ostinato, ominous brass, volcanic final battle, instrumental, loopable"
+  },
+  {
+   "id": "story-calm",
+   "bpm": 80,
+   "key": "F major",
+   "duration": 90,
+   "prompt": "gentle reflective piano and warm strings, soft acoustic guitar, hopeful, quiet conversation scene, instrumental"
+  },
+  {
+   "id": "story-tense",
+   "bpm": 100,
+   "key": "A minor",
+   "duration": 90,
+   "prompt": "suspenseful string ostinato, low synth drone, sparse piano notes, ticking percussion, briefing before battle, instrumental"
+  },
+  {
+   "id": "intermission",
+   "bpm": 104,
+   "key": "G major",
+   "duration": 100,
+   "prompt": "relaxed funky electric piano and slap bass groove, light drums, muted guitar, hangar downtime between missions, cheerful, instrumental, loopable"
+  },
+  {
+   "id": "victory",
+   "bpm": 140,
+   "key": "C major",
+   "duration": 20,
+   "prompt": "short triumphant brass fanfare with timpani and cymbal crash, victory jingle, instrumental"
+  },
+  {
+   "id": "defeat",
+   "bpm": 70,
+   "key": "C minor",
+   "duration": 16,
+   "prompt": "short somber descending strings and solo trumpet, defeat jingle, instrumental"
+  },
+  {
+   "id": "theme-ines",
+   "bpm": 160,
+   "key": "E minor",
+   "duration": 80,
+   "entry": 0,
+   "prompt": "fast precise techno rock, tight snare, clean palm-muted guitar arpeggios, cool analytical synth lead melody, focused and relentless, character battle theme, instrumental"
+  },
+  {
+   "id": "theme-longwake",
+   "bpm": 126,
+   "key": "Bb major",
+   "duration": 80,
+   "entry": 0,
+   "prompt": "noble naval orchestral march, snare drum rolls, french horns carrying a proud melody, full strings, warship captain theme, instrumental"
+  },
+  {
+   "id": "theme-kell",
+   "bpm": 170,
+   "key": "A minor",
+   "duration": 80,
+   "entry": 0,
+   "prompt": "blazing hot-blooded hard rock with a brass section, shredding lead guitar melody, galloping double-time drums, heroic and loud, the hero's battle theme in an animated series about giant fighting machines, instrumental"
+  },
+  {
+   "id": "theme-vivi",
+   "bpm": 180,
+   "key": "F# minor",
+   "duration": 80,
+   "entry": 0,
+   "prompt": "high-energy electro punk, buzzing sawtooth synths, very fast drums, playful cocky lead melody, electric crackle, character battle theme, instrumental"
+  },
+  {
+   "id": "theme-seren",
+   "bpm": 150,
+   "key": "D minor",
+   "duration": 80,
+   "entry": 0,
+   "prompt": "ethereal fast orchestral, harp arpeggios, wordless female choir pads, driving strings, celesta, mystical and melancholy, character battle theme, instrumental"
+  },
+  {
+   "id": "theme-noct",
+   "bpm": 138,
+   "key": "G minor",
+   "duration": 80,
+   "entry": 0,
+   "prompt": "elegant dark harpsichord and pipe organ over distorted bass and tight drums, menacing and polite, rival battle theme, instrumental"
+  },
+  {
+   "id": "theme-boss",
+   "bpm": 150,
+   "key": "C minor",
+   "duration": 80,
+   "entry": 0,
+   "prompt": "heavy metal riffs with ominous male choir and pounding double bass drums, huge and crushing, boss battle theme, instrumental"
+  },
+  {
+   "id": "theme-league",
+   "bpm": 120,
+   "key": "E minor",
+   "duration": 60,
+   "entry": 0,
+   "prompt": "cold militaristic snare march with low strings and muted trumpets, antagonist army theme, instrumental"
+  },
+  {
+   "id": "theme-unsung",
+   "bpm": 90,
+   "key": "C minor",
+   "duration": 60,
+   "entry": 0,
+   "prompt": "eerie atonal wordless choir, glassy bells, reversed textures, slow heartbeat drum, deeply unsettling, alien presence theme, instrumental"
+  }
+ ],
+ "sfx": [
+  {
+   "id": "alarm",
+   "seconds": 3,
+   "prompt": "A cockpit warning alarm, three urgent electronic beeps. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "barrier",
+   "seconds": 2,
+   "prompt": "An energy shield absorbing a hit, a resonant electric thrum with a glassy ripple. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "beam",
+   "seconds": 2,
+   "prompt": "A sustained searing energy beam firing, a loud electric roar with a bright sizzling edge. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "beam-charge",
+   "seconds": 2,
+   "prompt": "A rising electric whine of an energy weapon charging to full power. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "cannon",
+   "seconds": 2,
+   "prompt": "An enormous artillery cannon firing once, a deep concussive boom with a long rumbling tail. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "charge-heavy",
+   "seconds": 3,
+   "prompt": "A deep building hum of enormous energy gathering, rising in pitch with crackles, about to release. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "command",
+   "seconds": 2,
+   "prompt": "A rising shimmer of energy with a bright ping, a power-up being activated. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "cooling",
+   "seconds": 2,
+   "prompt": "Hot metal ticking and pinging as it cools, with a faint steam hiss. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "cover-in",
+   "seconds": 2,
+   "prompt": "A thruster burst then a heavy metal shield slamming down into place. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "crater",
+   "seconds": 3,
+   "prompt": "A colossal impact into the ground, a deep boom with rock and rubble cascading down. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "cutin",
+   "seconds": 1,
+   "prompt": "A sharp fast whoosh ending in a metallic slam, a panel sliding onto the screen. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "dash",
+   "seconds": 2,
+   "prompt": "A violent rocket thruster burst and rushing air, a giant machine dashing forward at speed. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "destroyed",
+   "seconds": 4,
+   "prompt": "A giant machine exploding: a chain of three explosions building to one huge blast, with tearing metal. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "dive-in",
+   "seconds": 2,
+   "prompt": "A fast rising air whoosh that ends in a deep soft boom, a dramatic camera dive. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "dock",
+   "seconds": 2,
+   "prompt": "Heavy magnetic docking clamps locking shut with a metal clunk and a hiss of air. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "draw",
+   "seconds": 1,
+   "prompt": "A long blade being drawn from a metal sheath with a ringing scrape. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "explosion-l",
+   "seconds": 4,
+   "prompt": "A massive explosion, a deep earth-shaking boom with a long roaring tail and falling debris. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "explosion-s",
+   "seconds": 2,
+   "prompt": "A small sharp explosion with a crack and a short rumble. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "glint",
+   "seconds": 1,
+   "prompt": "A single sharp high metallic ping with a quick shimmer, light glinting off a blade. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "guard",
+   "seconds": 1,
+   "prompt": "A heavy blow deflected by a thick metal shield, a loud ringing clang. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "hatch",
+   "seconds": 2,
+   "prompt": "A heavy armoured hatch sliding open with a pneumatic hiss. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "hatch-close",
+   "seconds": 1,
+   "prompt": "A heavy armoured hatch slamming shut with a metal clang. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "heal",
+   "seconds": 2,
+   "prompt": "A gentle rising shimmer with soft chimes, a repair field restoring a machine. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "klaxon",
+   "seconds": 3,
+   "prompt": "A loud ship's klaxon horn blaring twice, a warship battle-stations alarm. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "launch",
+   "seconds": 3,
+   "prompt": "A carrier catapult launch: a mechanical clunk, a rising electric whine, then a violent whoosh away. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "leap",
+   "seconds": 2,
+   "prompt": "A thruster blast and a rising whoosh, a giant machine leaping into the air. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "level-up",
+   "seconds": 2,
+   "prompt": "A bright ascending arpeggio of bell-like synth notes ending in a sparkle. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "lock",
+   "seconds": 1,
+   "prompt": "A short electronic target-lock tone, three quick rising beeps. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "lock-heavy",
+   "seconds": 2,
+   "prompt": "A deep slow electronic lock-on tone ending in a solid confirmation beep. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "lock-wide",
+   "seconds": 2,
+   "prompt": "A series of overlapping electronic target-lock beeps on many targets. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "mg-loop",
+   "seconds": 2,
+   "prompt": "A rapid burst of heavy rotary cannon fire, fast deep thudding shots. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "mg-tail",
+   "seconds": 1,
+   "prompt": "The last shots of a rotary cannon spinning down, with shell casings falling on concrete. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "missile-launch",
+   "seconds": 2,
+   "prompt": "A salvo of small rockets launching in quick succession with hissing exhaust. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "move-step",
+   "seconds": 1,
+   "prompt": "One heavy metal footstep of a giant walking machine on concrete, a deep thud with a servo whine. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "rifle",
+   "seconds": 1,
+   "prompt": "A single huge high-calibre rifle shot with a sharp crack and a deep boom tail. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "rifle-ready",
+   "seconds": 1,
+   "prompt": "A large rifle being raised and its bolt racked, heavy metallic clicks. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "servo",
+   "seconds": 1,
+   "prompt": "A short mechanical servo motor whirr, a giant machine's arm moving. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "servo-heavy",
+   "seconds": 2,
+   "prompt": "A long heavy hydraulic servo groan with metal stress, an enormous machine shifting its weight. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "sheathe",
+   "seconds": 1,
+   "prompt": "A long blade sliding back into a metal sheath ending in a click. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "slash-big",
+   "seconds": 2,
+   "prompt": "An enormous sword cleaving through metal, a tearing shriek and a heavy clang. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "spawn",
+   "seconds": 2,
+   "prompt": "A deep impact thud of a giant machine landing on the ground with a burst of dust. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "stance",
+   "seconds": 1,
+   "prompt": "A heavy metallic clank and thud, a giant machine planting its feet in a fighting stance. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "support-in",
+   "seconds": 2,
+   "prompt": "A thruster burst and skidding metal on concrete, a machine sliding in to help. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "thruster-ignite",
+   "seconds": 2,
+   "prompt": "A jet thruster igniting with a sharp bang then a roaring burn. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "turret-track",
+   "seconds": 2,
+   "prompt": "Large gun turrets rotating on motors and stopping with a clunk. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "ui-back",
+   "seconds": 1,
+   "prompt": "A short low soft interface cancel blip, descending. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "ui-confirm",
+   "seconds": 1,
+   "prompt": "A short bright two-note interface confirmation chime, clean and digital. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "ui-error",
+   "seconds": 1,
+   "prompt": "A short dull double buzz for a rejected input, low and muted. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "ui-select",
+   "seconds": 1,
+   "prompt": "A short soft high-tech interface tick, a single clean click with a faint tone. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "ui-text",
+   "seconds": 1,
+   "prompt": "A single tiny soft text blip, very short. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "vent",
+   "seconds": 2,
+   "prompt": "A long hiss of hot steam venting from machinery. Isolated sound effect, no music, no voices."
+  },
+  {
+   "id": "whoosh",
+   "seconds": 1,
+   "prompt": "A fast deep air whoosh of something huge swinging past. Isolated sound effect, no music, no voices."
+  }
+ ],
+ "voices": {
+  "ines": {
+   "instruct": "A woman in her late twenties with a low, dry, level voice. Precise and unhurried, almost deadpan, like someone reading a checklist under fire. Calm even when shouting an attack name."
+  },
+  "dov": {
+   "instruct": "A gruff man in his fifties with a deep gravelly voice, tired and wry, a veteran who has seen it all. Speaks plainly with a slight growl."
+  },
+  "odile": {
+   "instruct": "A composed woman in her forties with a clear, calm, authoritative voice. A ship's captain who never raises her voice; quiet commands carry weight."
+  },
+  "kell": {
+   "instruct": "A young man of twenty with a loud, bright, passionate voice. He shouts every line with total sincerity and burning enthusiasm, like the hero of an action series calling out his attacks."
+  },
+  "vivi": {
+   "instruct": "A young woman of nineteen with a fast, bright, cocky voice. Energetic and playful, talks quickly, grinning while she speaks."
+  },
+  "seren": {
+   "instruct": "A young woman with a soft, low, solemn voice. Slow, exact and otherworldly, with a faint melancholy. She never hurries a word."
+  },
+  "gorr": {
+   "instruct": "A huge middle-aged man with a booming, rough, jovial voice. A greedy contractor enjoying his work, loud and sneering."
+  },
+  "noct": {
+   "instruct": "A young man with a smooth, quiet, impeccably polite voice. Unhurried and faintly amused, with cold menace underneath the courtesy."
+  },
+  "seventh": {
+   "instruct": "An inhuman, very deep, slow, hollow voice, like a furnace speaking. Each word separate, monotone, ancient and distant."
+  },
+  "regular": {
+   "instruct": "A young soldier with a clipped, disciplined radio voice. Short urgent military reports."
+  }
+ }
+}

@@ -1,0 +1,67 @@
+/* Presentation concept "Tonight's episode" (docs/presentation-concept.md). Every colour, face and frame
+   shape in the interface comes from these tokens. Written from nothing for this game (rule 21). */
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/900.css';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/saira-stencil-one/400.css';
+
+:root {
+  /* palette, by role */
+  --black: #0b0c10;          /* broadcast black: grounds */
+  --panel: #14161d;          /* caption bars and cards */
+  --panel-2: #1d2029;
+  --rule: #343846;           /* hairlines, timecode ticks */
+  --cream: #f1e9d2;          /* phosphor cream: text */
+  --cream-dim: #a9a391;
+  --teal: #2fd1c5;           /* carrier teal: the player's side */
+  --teal-deep: #0e6f6a;
+  --red: #ff4a3d;            /* signal red: the enemy, alerts */
+  --red-deep: #8a1f18;
+  --gold: #ffc23d;           /* ident gold: rewards, aces, the ace objective */
+  --amber: #ff9a2e;          /* Fervor */
+  --blue: #5aa9ff;           /* EN */
+  --green: #7be05a;          /* HP high */
+  --bars: linear-gradient(90deg, #f1e9d2 0 14.28%, #ffd23d 0 28.57%, #2fd1c5 0 42.85%, #7be05a 0 57.14%, #d05bd9 0 71.42%, #ff4a3d 0 85.71%, #3b6cff 0);
+
+  /* type */
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;   /* 900 for cards, 700 for labels */
+  --body: 'Barlow', system-ui, sans-serif;
+  --stencil: 'Saira Stencil One', 'Barlow Condensed', sans-serif;
+  --num: 'Barlow Condensed', sans-serif;                        /* tabular tally numerals */
+
+  /* shape: no rounded cards; broadcast-safe corner brackets and lower-third bars */
+  --radius: 0px;
+  --bracket: 14px;           /* corner bracket arm length */
+  --bar-h: 44px;             /* lower-third height */
+  --gap: 10px;
+  --shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Rule 24: a long press never selects text, pops a callout or flashes a highlight. */
+html, body, #root { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+input, textarea, select, [contenteditable='true'] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img, canvas { -webkit-user-drag: none; }
+button { touch-action: manipulation; }
+
+html, body { margin: 0; height: 100%; background: var(--black); color: var(--cream); font-family: var(--body); overflow: hidden; }
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: 0.02em; }
+
+/* Corner brackets: put .bracket on any panel. */
+.bracket { position: relative; background: var(--panel); }
+.bracket::before, .bracket::after { content: ''; position: absolute; width: var(--bracket); height: var(--bracket); pointer-events: none; }
+.bracket::before { left: -1px; top: -1px; border-left: 2px solid var(--cream); border-top: 2px solid var(--cream); }
+.bracket::after { right: -1px; bottom: -1px; border-right: 2px solid var(--cream); border-bottom: 2px solid var(--cream); }
+
+/* Lower-third caption bar. */
+.lower-third { height: var(--bar-h); display: flex; align-items: center; gap: var(--gap); padding: 0 16px; background: var(--panel); border-left: 6px solid var(--teal); font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase; }
+.lower-third.enemy { border-left-color: var(--red); }
+
+/* Buttons are flat slabs with a hard drop. */
+.btn { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--black); background: var(--cream); border: 0; padding: 8px 18px; cursor: pointer; box-shadow: var(--shadow); }
+.btn:hover { background: #fff; }
+.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45); }
+.btn.primary { background: var(--teal); }
+.btn.danger { background: var(--red); color: var(--cream); }
+.btn:disabled { background: var(--rule); color: var(--cream-dim); cursor: default; box-shadow: none; }

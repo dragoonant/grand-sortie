@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cutting Room</title>
+  <style>
+    :root { --bg: #0b0d11; --panel: #12161c; --line: #232a33; --text: #d8dee6; --dim: #7d8895; --accent: #5fe0d8; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 13px/1.35 system-ui, Segoe UI, Arial, sans-serif; user-select: none; -webkit-user-select: none; }
+    body { display: grid; grid-template-columns: 280px 1fr; height: 100vh; overflow: hidden; }
+    #side { background: var(--panel); border-right: 1px solid var(--line); padding: 10px 12px; overflow-y: auto; }
+    #side h1 { font-size: 14px; letter-spacing: 3px; margin: 2px 0 10px; color: var(--accent); }
+    #side label { display: block; margin: 7px 0 2px; color: var(--dim); font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+    #side select, #side input[type=number], #side input[type=text] { width: 100%; background: #0b0e12; color: var(--text); border: 1px solid var(--line); padding: 4px 6px; border-radius: 3px; }
+    .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+    .row label { display: inline-flex; gap: 4px; align-items: center; margin: 0; text-transform: none; letter-spacing: 0; color: var(--text); font-size: 12px; }
+    button { background: #1b222b; color: var(--text); border: 1px solid var(--line); padding: 5px 9px; border-radius: 3px; cursor: pointer; font: inherit; }
+    button:hover { border-color: var(--accent); }
+    button.on { background: #1d4a48; border-color: var(--accent); }
+    #main { display: grid; grid-template-rows: 1fr auto; min-width: 0; min-height: 0; }
+    #view { position: relative; background: #000; min-height: 0; overflow: hidden; }
+    #view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    #bar { background: var(--panel); border-top: 1px solid var(--line); padding: 8px 12px; }
+    #scrub { width: 100%; }
+    #marks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    #marks button { padding: 2px 6px; font-size: 11px; }
+    #time { font-variant-numeric: tabular-nums; min-width: 120px; display: inline-block; }
+    #msg { color: var(--dim); font-size: 11px; margin-top: 8px; white-space: pre-wrap; }
+    body.chromeless { grid-template-columns: 1fr; }
+    body.chromeless #side, body.chromeless #bar { display: none; }
+  </style>
+</head>
+<body>
+  <div id="side"><h1>CUTTING ROOM</h1><div id="controls"></div><div id="msg"></div></div>
+  <div id="main">
+    <div id="view"></div>
+    <div id="bar">
+      <input id="scrub" type="range" min="0" max="1000" value="0" step="1" />
+      <div class="row">
+        <button id="play">Play</button>
+        <button id="stepb">&lt; frame</button><button id="stepf">frame &gt;</button>
+        <span id="time">0.000 / 0.000</span>
+        <label><input type="checkbox" id="loopon" /> loop</label>
+        <input id="loopa" type="number" step="0.1" style="width:64px" title="loop from" />
+        <input id="loopb" type="number" step="0.1" style="width:64px" title="loop to" />
+        <label><input type="checkbox" id="lfx" checked /> fx</label>
+        <label><input type="checkbox" id="lov" checked /> overlay</label>
+        <label><input type="checkbox" id="lhud" checked /> hud</label>
+        <label><input type="checkbox" id="sound" /> sound</label>
+        <button id="strip">Export strip</button>
+      </div>
+      <div id="marks"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/cutting/main.ts"></script>
+</body>
+</html>

@@ -3,3 +3,7 @@ dist/
 .env.local
 # LoRA working files stay on this PC: source sheets, crops, datasets, checkpoints
 lora/work/
+
+audio-masters/
+test-results/
+playwright-report/

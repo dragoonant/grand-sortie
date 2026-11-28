@@ -1,11 +1,11 @@
 // RSP-1, RSP-2: the response prompt when an enemy attacks one of ours. Options come from the engine's legal respond actions.
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { DATA, audio, engine, legal, machineOf, unitById } from '../app/runtime';
 import { dispatch } from '../app/dispatch';
 import { clearStep } from '../app/ui';
 import { useStore } from '../app/store';
 import type { Action, BeatForecast, ResponseKind } from '../engine/types';
-import { KeyHint, Portrait } from './common';
+import { KeyHint, Portrait, useDock } from './common';
 
 type Respond = Extract<Action, { t: 'respond' }>;
 
@@ -52,10 +52,11 @@ export function ResponsePrompt() {
     return list;
   }, [g]);
 
-  if (!g || !g.pending || !opts) return null;
+  const dock = useRef<HTMLDivElement>(null);
+  const att = g?.pending ? unitById(g, g.pending.attacker) : undefined, def = g?.pending ? unitById(g, g.pending.target) : undefined;
+  useDock(dock, att?.pos, def?.pos);
+  if (!g || !g.pending || !opts || !att || !def) return null;
   const p = g.pending;
-  const att = unitById(g, p.attacker), def = unitById(g, p.target);
-  if (!att || !def) return null;
   const aw = machineOf(att).weapons.find((w) => w.id === p.weapon);
   const first = opts.find((o) => !o.action.cover) ?? opts[0];
   const head = opts.find((o) => o.incoming)?.incoming ?? null;
@@ -66,14 +67,15 @@ export function ResponsePrompt() {
   };
 
   return (
-    <div className="panel bottom-panel bracket response" role="dialog" aria-label="Respond to the attack">
+    <div ref={dock} className="panel bottom-panel bracket response" role="dialog" aria-label="Respond to the attack">
       <div className="resp-head">
-        <Portrait pilot={att.pilot} name={DATA.pilots[att.pilot]?.name ?? att.pilot} size={48} tone={att.side} />
+        <Portrait pilot={att.pilot} name={DATA.pilots[att.pilot]?.name ?? att.pilot} size={72} tone={att.side} expr="shout" />
         <div className="resp-title">
           <b>{machineOf(att).name}</b> attacks <b>{machineOf(def).name}</b> with <b>{aw?.name ?? p.weapon}</b>
-          {head && <div className="resp-nums num">Incoming: HIT {head.hit}% · DMG {head.damage}{head.lethal && <em className="lethal">LETHAL</em>}</div>}
+          {head && <div className="resp-nums num">Incoming <span>HIT <b>{head.hit}%</b></span><span>DMG <b>{head.damage}</b></span>{head.lethal && <em className="lethal">LETHAL</em>}</div>}
           <div className="dim">{machineOf(def).name} HP <span className="num">{Math.round(def.hp)}</span></div>
         </div>
+        <Portrait pilot={def.pilot} name={DATA.pilots[def.pilot]?.name ?? def.pilot} size={72} tone={def.side} expr={head?.lethal ? 'hurt' : 'neutral'} />
       </div>
       <div className="resp-opts">
         {opts.map((o) => (
@@ -81,8 +83,8 @@ export function ResponsePrompt() {
             <span className="ro-title">{o.title}{o === first && <KeyHint k="Enter" />}</span>
             <span className="ro-sub dim">{o.sub}</span>
             <span className="ro-nums num">
-              {o.incoming ? <>Takes {o.incoming.damage} · {o.incoming.hit}%{o.lethal && <em className="lethal">LETHAL</em>}</> : 'No forecast'}
-              {o.counter && <> · Hits back {o.counter.damage} · {o.counter.hit}%</>}
+              {o.incoming ? <>Takes <b>{o.incoming.damage}</b> at <b>{o.incoming.hit}%</b>{o.lethal && <em className="lethal">LETHAL</em>}</> : 'No forecast'}
+              {o.counter && <>Hits back <b>{o.counter.damage}</b> at <b>{o.counter.hit}%</b></>}
             </span>
           </button>
         ))}

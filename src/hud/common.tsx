@@ -1,9 +1,9 @@
 // Shared HUD pieces: custom hover card and dropdown (no native tooltips or selects), bars, portraits, anchored panels.
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { assetUrl } from '../assets/manifest';
-import { board } from '../app/runtime';
+import { DATA, board } from '../app/runtime';
 import { useStore } from '../app/store';
-import type { Id } from '../engine/types';
+import type { Id, Pos } from '../engine/types';
 
 export const initials = (name: string): string => {
   const parts = name.split(/[\s\-_.]+/).filter(Boolean);
@@ -29,7 +29,7 @@ export const useNarrow = (): boolean => useMedia('(max-width: 900px), (max-heigh
 // ---------- hover card ----------
 
 /** A custom hover card. On touch, a tap on the wrapped element toggles it. */
-export function Tip({ tip, children, className }: { tip: ReactNode; children: ReactNode; className?: string }) {
+export function Tip({ tip, children, className, passive }: { tip: ReactNode; children: ReactNode; className?: string; passive?: boolean }) {
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
   const show = (): void => {
@@ -46,7 +46,7 @@ export function Tip({ tip, children, className }: { tip: ReactNode; children: Re
   return (
     <span ref={ref} className={`tip-host ${className ?? ''}`} onPointerEnter={(e) => { if (e.pointerType === 'mouse') show(); }}
       onPointerLeave={(e) => { if (e.pointerType === 'mouse') setPos(null); }}
-      onClick={() => (pos ? setPos(null) : show())} onFocus={show} onBlur={() => setPos(null)} tabIndex={0}>
+      onClick={() => { if (!passive) { if (pos) setPos(null); else show(); } }} onFocus={show} onBlur={() => setPos(null)} tabIndex={0}>
       {children}
       {pos && <HoverCard x={pos.x} y={pos.y}>{tip}</HoverCard>}
     </span>
@@ -129,16 +129,39 @@ export function Meter({ value, max, kind, label }: { value: number; max: number;
   );
 }
 
-export function Portrait({ pilot, name, size = 56, tone }: { pilot: Id; name: string; size?: number; tone?: 'player' | 'enemy' }) {
+/** A pilot's picture. `pilot` is the pilot id; the pilot's `portrait` key wins when it has one. Initials only when the manifest has no art. */
+export function Portrait({ pilot, name, size = 56, tone, expr = 'neutral' }: { pilot: Id; name: string; size?: number; tone?: 'player' | 'enemy'; expr?: 'neutral' | 'shout' | 'hurt' | 'smile' }) {
   const manifest = useStore((s) => s.manifest);
-  const art = manifest.pilots[pilot];
-  const file = art?.exprs['neutral'] ?? Object.values(art?.exprs ?? {})[0];
+  const art = manifest.pilots[DATA.pilots[pilot]?.portrait ?? pilot] ?? manifest.pilots[pilot];
+  const file = art?.exprs[expr] ?? art?.exprs['neutral'] ?? Object.values(art?.exprs ?? {})[0];
   const style: CSSProperties = { width: size, height: size };
   return (
     <div className={`hportrait ${tone ?? ''}`} style={style}>
       {file ? <img src={assetUrl(file)} alt="" draggable={false} /> : <span className="num" style={{ fontSize: size * 0.4 }}>{initials(name)}</span>}
     </div>
   );
+}
+
+/**
+ * A panel docked along the bottom edge: it tells the board how much of the screen it takes, and the camera frames the two tiles
+ * in what is left, so the panel never covers the machines it is about.
+ */
+export function useDock(ref: React.RefObject<HTMLElement | null>, a: Pos | null | undefined, b: Pos | null | undefined): void {
+  const ax = a?.x, ay = a?.y, bx = b?.x, by = b?.y;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const bd = board();
+    const apply = (): void => {
+      const r = el.getBoundingClientRect();
+      bd.setInset({ b: Math.max(0, window.innerHeight - r.top + 10) });
+      if (ax !== undefined && ay !== undefined && bx !== undefined && by !== undefined) bd.frame({ x: ax, y: ay }, { x: bx, y: by });
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => { ro.disconnect(); bd.setInset({ b: 0 }); };
+  }, [ref, ax, ay, bx, by]);
 }
 
 // ---------- panels that follow a unit on the board ----------
@@ -154,8 +177,9 @@ export function Anchored({ unit, children, className }: { unit: Id; children: Re
       if (el && p) {
         const w = el.offsetWidth, h = el.offsetHeight;
         const W = window.innerWidth, H = window.innerHeight;
-        let x = p.x + 54;
-        if (x + w > W - 8) x = p.x - 54 - w;
+        // The enemy is usually toward the right of the screen: keep the menu on the unit's left unless there is no room.
+        let x = p.x - 54 - w;
+        if (x < 8) x = p.x + 54;
         let y = p.y - p.h * 0.55 - h / 2;
         x = Math.max(8, Math.min(W - w - 8, x));
         y = Math.max(8, Math.min(H - h - 8, y));

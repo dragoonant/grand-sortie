@@ -81,9 +81,10 @@ export function UnitCard() {
       <div className="uc-row">
         <span>MOVE <b className="num">{stats.move}</b></span>
         <Tip tip={<>Standing on <b>{terr?.name}</b>: damage -{terr?.guard}%, hit chance -{terr?.cover}%, regen {terr?.regen}% of HP and EN each own phase.</>}>
-          <span className="terr">{terr?.name} <i className="num">G{terr?.guard} C{terr?.cover} R{terr?.regen}</i></span>
+          <span className="terr">{terr?.name}</span>
         </Tip>
       </div>
+      <div className="uc-terr dim"><span>Guard <b className="num">{terr?.guard}</b></span><span>Cover <b className="num">{terr?.cover}</b></span><span>Regen <b className="num">{terr?.regen}</b></span></div>
       {u.effects.length > 0 && (
         <div className="chips">
           {u.effects.map((e, i) => (

@@ -47,7 +47,7 @@ export function Library({ campaign, data, manifest }: { campaign: CampaignState;
           if (!p) return null;
           return (
             <li key={id} className="lib-entry bracket">
-              <Portrait variant="chip" name={p.name} src={pilotPicUrl(manifest, id)} />
+              <Portrait variant="chip" name={p.name} src={pilotPicUrl(manifest, p.portrait ?? id)} />
               <div>
                 <p><b>{p.name}</b> <span className="callsign">"{p.callsign}"</span></p>
                 <p className="int-sub num">Series {p.series}</p>

@@ -2,7 +2,7 @@
 // eye), consequence (back to back; a held breath; then the result arrives late). Crosses the axis on purpose.
 import type { SequenceDef } from './types';
 import {
-  consequence, destroy, fs, ground, impact, intent, isFull, killed, onActor, padTo, settle, socket, title, twoShot,
+  consequence, destroy, fs, ground, impact, intent, isFull, killed, onActor, padTo, settle, socket, tear, title, twoShot,
 } from './common';
 
 export const tplBladeDash: SequenceDef = {
@@ -32,6 +32,7 @@ export const tplBladeDash: SequenceDef = {
     }
     // release: across in two frames
     b.mark('release');
+    tear(b, c, 1, 0.25);
     const barrier = c.outcome === 'barrier';
     const far = barrier ? b.get(d, 'x') - a.dir * (Math.min(d.widthPx, 500) * 0.5 + 90)
       : b.get(d, 'x') + a.dir * (Math.min(d.widthPx, 400) * 0.5 + Math.min(a.widthPx, 400) * 0.5 + 120);
@@ -64,6 +65,7 @@ export const tplBladeDash: SequenceDef = {
     b.wait(fs(c, 0.75, 0.25));
     if (full && c.outcome !== 'miss') b.music('silence', { dur: 0.15 });
     b.mark('impact');
+    tear(b, c, 1.2, 0.35);
     let tail = 0;
     if (c.outcome === 'hit' || killed(c)) {
       // the cut line appears, then everything it cut

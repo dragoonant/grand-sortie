@@ -1,6 +1,7 @@
 // Keeps the board in step with the store: units follow the presented state, overlays follow the step.
 import { EMPTY_OVERLAY, type BoardOverlay, type WashKind } from '../board/board';
 import type { GameState, Pos, StageDef } from '../engine/types';
+import { launchHintTile } from './hints';
 import { areaChoices, legalMoves, legalOf, targetsFor } from './ui';
 import { DATA, engine, machineOf, rt, samePos, stageOf, statsOf, unitById } from './runtime';
 import { S, useStore } from './store';
@@ -115,7 +116,7 @@ export function computeOverlay(): BoardOverlay {
       for (const p of stage.deploy.tiles) washes.push({ pos: p, kind: 'deploy' });
     }
   }
-  return { washes, targets, path, cursor: s.hover, selected };
+  return { washes, targets, path, cursor: s.hover, selected, pulse: s.step.k === 'launch' || s.step.k === 'launchTile' ? null : launchHintTile(g) };
 }
 
 let lastPresented: GameState | null = null;
@@ -128,7 +129,7 @@ export function bindBoard(): () => void {
     const b = rt.board;
     if (!b) return;
     const s = S();
-    const k = [s.screen, s.presented, s.game, s.step, s.hover, s.threat, s.busy, s.overlay, s.sceneActive];
+    const k = [s.screen, s.presented, s.game, s.step, s.hover, s.threat, s.busy, s.overlay, s.sceneActive, s.hint];
     if (k.length === lastKey.length && k.every((v, i) => v === lastKey[i])) return;
     lastKey = k;
     if (s.screen === 'stage' && !s.sceneActive) b.show(); else b.hide();

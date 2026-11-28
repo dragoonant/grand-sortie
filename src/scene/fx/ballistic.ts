@@ -24,7 +24,7 @@ export class Muzzle extends Fx {
     this.star.scale.set(0.75 * s * (0.8 + 0.4 * hash01(inst.seed, 3)), 0.5 * s);
     this.glow.tint = c; this.glow.alpha = 0.55 * k; this.glow.scale.set(1.6 * s);
     this.core.tint = 0xffffff; this.core.alpha = 0.8 * k; this.core.scale.set(0.35 * s);
-    if (typeof o.at === 'object' && 'actor' in o.at) ctx.light(o.at.actor, c, 0.4 * k);
+    if (typeof o.at === 'object' && 'actor' in o.at) ctx.light(o.at.actor, c, 0.22 * k);
   }
 }
 

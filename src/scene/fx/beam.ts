@@ -4,6 +4,7 @@ import { hash01, noise1 } from '../timeline';
 import type { FxInst, Point } from '../types';
 import { Fx, Ribbon, clamp01, type FxCtx } from './base';
 import { col, shade } from './textures';
+import { keyAt } from './lines';
 
 const p0: Point = { x: 0, y: 0 }, p1: Point = { x: 0, y: 0 };
 
@@ -38,7 +39,7 @@ export class Beam extends Fx {
     ctx.ev.resolve(o.at ?? { x: 0, y: 0 }, p0);
     ctx.ev.resolve(o.to ?? { x: 0, y: 0 }, p1);
     const c = col(o.color, 0x8af6ff), c2 = col(o.color2, 0x1f8fff);
-    const W = o.width ?? 36;
+    const W = (o.width ?? 36) * keyAt(o.curve?.width, tl, 1);
     const dx = p1.x - p0.x, dy = p1.y - p0.y, dist = Math.hypot(dx, dy) || 1;
     const ang = Math.atan2(dy, dx);
     const grow = 0.12, fadeOut = 0.4;
@@ -86,6 +87,8 @@ export class Beam extends Fx {
 }
 
 export class Lightning extends Fx {
+  // a coloured halo drawn normally under each additive core, so bolts read on bright skies too
+  private halo: Ribbon[] = [0, 1, 2, 3].map(() => { const r = new Ribbon(18, this.t.line, false); this.root.addChild(r.mesh); return r; });
   private main: Ribbon[] = [0, 1, 2, 3].map(() => { const r = new Ribbon(18, this.t.line); this.root.addChild(r.mesh); return r; });
   private glow = this.sprite(this.t.glow);
   apply(inst: FxInst, tl: number, ctx: FxCtx): void {
@@ -115,7 +118,13 @@ export class Lightning extends Fx {
       }
       r.mesh.tint = shade(c, 0.4);
       r.mesh.alpha = flicker * fade;
+      const h = this.halo[i] as Ribbon;
+      for (let k = 0; k < r.N; k++) { h.xs[k] = r.xs[k] as number; h.ys[k] = r.ys[k] as number; h.ws[k] = (r.ws[k] as number) * 3.2; }
+      h.commit(r.N);
+      h.mesh.tint = col(o.color2, 0x3a6cff);
+      h.mesh.alpha = 0.55 * flicker * fade;
     });
+    this.halo.forEach((h, i) => { h.mesh.visible = i < n; });
     this.glow.visible = true;
     this.glow.position.set(p1.x, p1.y); this.glow.tint = c; this.glow.alpha = 0.5 * flicker * fade; this.glow.scale.set(1.2 * s);
   }

@@ -58,7 +58,7 @@ function PilotRow({ id, data, manifest, before, after, state, delay }: {
   const kills = b.kills - a.kills;
   return (
     <li className="res-pilot bracket" style={{ animationDelay: `${delay - 500}ms` }}>
-      <Portrait variant="chip" name={def.name} src={pilotPicUrl(manifest, id)} />
+      <Portrait variant="chip" name={def.name} src={pilotPicUrl(manifest, def.portrait ?? id)} />
       <div className="res-pilot-body">
         <p className="res-pilot-name"><b>{def.name}</b> <span className="num">Lv {now.level}</span>
           {b.level > a.level && <span className="res-up">Level up</span>}</p>

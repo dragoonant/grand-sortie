@@ -1,10 +1,10 @@
 // BRD-1..7: the isometric board. Draws the presented state; never decides anything.
-import { Application, Assets, Container, Graphics, Texture } from 'pixi.js';
+import { Application, Assets, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { assetUrl, type Manifest } from '../assets/manifest';
 import type { GameData, GameState, Id, MachineDef, Pos, StageDef, TerrainId, Unit } from '../engine/types';
 import { Effects } from './effects';
 import { ELEV, HH, HW, diamond, posKey, sx, sy } from './iso';
-import { buildTerrain } from './terrain';
+import { buildTerrain, shimmerWater } from './terrain';
 import { CREAM, ENEMY_COL, PLAYER_COL, UnitView } from './units';
 
 export type WashKind = 'move' | 'attack' | 'area' | 'threat' | 'deploy' | 'foeMove' | 'foeReach';
@@ -14,8 +14,10 @@ export interface BoardOverlay {
   path: Pos[];
   cursor: Pos | null;
   selected: Pos | null;
+  /** A tile that asks for attention (the carrier while the launch hint is up). */
+  pulse: Pos | null;
 }
-export const EMPTY_OVERLAY: BoardOverlay = { washes: [], targets: [], path: [], cursor: null, selected: null };
+export const EMPTY_OVERLAY: BoardOverlay = { washes: [], targets: [], path: [], cursor: null, selected: null, pulse: null };
 
 const WASH: Record<WashKind, { color: number; alpha: number; ring?: boolean }> = {
   move: { color: PLAYER_COL, alpha: 0.26 },
@@ -50,6 +52,12 @@ export class Board {
   private cam = { x: 0, y: 0, zoom: 0.8 };
   private target = { x: 0, y: 0, zoom: 0.8 };
   private follow: Id | null = null;
+  /** Screen pixels the HUD takes from each edge; the camera centres on what is left (eased). */
+  private inset = { t: 0, b: 0, l: 0, r: 0 };
+  private insetTo = { t: 0, b: 0, l: 0, r: 0 };
+  private vignette: Sprite | null = null;
+  private water: { x: number; y: number; e: number }[] = [];
+  private waterG = new Graphics();
   private time = 0;
   private panKeys = { x: 0, y: 0 };
   private maxHp = new Map<Id, number>();
@@ -64,6 +72,9 @@ export class Board {
     this.world.eventMode = 'none';
     this.world.addChild(this.ground, this.entities, this.topG, this.fx.layer);
     this.root.addChild(this.world);
+    this.vignette = makeVignette();
+    this.vignette.eventMode = 'none';
+    this.root.addChild(this.vignette);
     this.root.visible = false;
     app.stage.addChild(this.root);
     app.ticker.add((t) => this.update(t.deltaMS));
@@ -124,6 +135,9 @@ export class Board {
     this.world.addChildAt(this.ground, 0);
     for (const s of b.sorted) { s.obj.zIndex = s.z; this.entities.addChild(s.obj); }
     this.bounds = b.bounds;
+    this.water = b.water;
+    this.waterG = new Graphics();
+    this.ground.addChild(this.waterG);
     this.fitCamera(true);
   }
 
@@ -245,10 +259,26 @@ export class Board {
       }
       g.stroke({ width: 4, color: ENEMY_COL, alpha: pulse });
     }
+    if (o.pulse) {
+      const [cx, cy] = center(o.pulse);
+      const ph = (this.time * 1.6) % 1;
+      g.poly(diamond(cx, cy, 0.8 + ph * 0.5)).stroke({ width: 4, color: 0xffc23d, alpha: 1 - ph });
+      g.poly(diamond(cx, cy, 0.8)).stroke({ width: 3, color: 0xffc23d, alpha: 0.6 + 0.4 * Math.sin(this.time * 7) });
+    }
     if (o.selected) {
+      // The selected unit: a breathing set of teal corner brackets with a gold inner ring and a soft wash.
       const [cx, cy] = center(o.selected);
-      g.poly(diamond(cx, cy, 1.0)).stroke({ width: 3, color: PLAYER_COL, alpha: 0.6 + 0.4 * Math.sin(this.time * 5) });
-      g.poly(diamond(cx, cy, 0.84)).stroke({ width: 1.5, color: CREAM, alpha: 0.7 });
+      const k = 1.06 + 0.06 * Math.sin(this.time * 5);
+      g.poly(diamond(cx, cy, 0.96)).fill({ color: PLAYER_COL, alpha: 0.12 + 0.06 * Math.sin(this.time * 5) });
+      const pts = diamond(cx, cy, k);
+      for (let i = 0; i < 4; i++) {
+        const ax = pts[i * 2]!, ay = pts[i * 2 + 1]!;
+        const bx = pts[((i + 1) % 4) * 2]!, by = pts[((i + 1) % 4) * 2 + 1]!;
+        const px = pts[((i + 3) % 4) * 2]!, py = pts[((i + 3) % 4) * 2 + 1]!;
+        g.moveTo(ax + (px - ax) * 0.42, ay + (py - ay) * 0.42).lineTo(ax, ay).lineTo(ax + (bx - ax) * 0.42, ay + (by - ay) * 0.42);
+      }
+      g.stroke({ width: 5, color: PLAYER_COL, alpha: 0.95, join: 'miter' });
+      g.poly(diamond(cx, cy, 0.84)).stroke({ width: 1.5, color: 0xffc23d, alpha: 0.75 });
     }
     if (o.cursor) {
       const [cx, cy] = center(o.cursor);
@@ -260,14 +290,44 @@ export class Board {
 
   get size(): { w: number; h: number } { return { w: this.app.screen.width, h: this.app.screen.height }; }
 
-  fitCamera(snap: boolean): void {
+  /** The part of the screen the HUD leaves free. */
+  get freeArea(): { w: number; h: number } {
     const { w, h } = this.size;
+    const i = this.insetTo;
+    return { w: Math.max(100, w - i.l - i.r), h: Math.max(100, h - i.t - i.b) };
+  }
+
+  /** Reserve screen edges for the HUD (eased). The camera centres on the free area. */
+  setInset(i: Partial<{ t: number; b: number; l: number; r: number }>): void {
+    this.insetTo = { ...this.insetTo, ...i };
+    if (this.fast) this.inset = { ...this.insetTo };
+  }
+
+  /** Fit the whole map to the free area at a pleasant zoom. */
+  fitCamera(snap: boolean): void {
+    const { w, h } = this.freeArea;
     const bw = this.bounds.x1 - this.bounds.x0, bh = this.bounds.y1 - this.bounds.y0;
-    const z = Math.max(0.55, Math.min(1.1, Math.min(w / (bw + 160), h / (bh + 220))));
+    const z = Math.max(0.55, Math.min(1.35, Math.min(w / (bw + 170), h / (bh + 190))));
     this.target.zoom = z;
     this.target.x = (this.bounds.x0 + this.bounds.x1) / 2;
     this.target.y = (this.bounds.y0 + this.bounds.y1) / 2;
-    if (snap) { this.cam = { ...this.target }; this.applyCam(); }
+    if (snap) { this.inset = { ...this.insetTo }; this.cam = { ...this.target }; this.applyCam(); }
+  }
+
+  /** Bring two tiles (and the machines standing on them) into the free area, zooming out only when they do not fit. */
+  frame(a: Pos, b: Pos): void {
+    const { w, h } = this.freeArea;
+    const ax = sx(a.x, a.y), ay = sy(a.x, a.y, this.elevAt(a.x, a.y));
+    const bx = sx(b.x, b.y), by = sy(b.x, b.y, this.elevAt(b.x, b.y));
+    const x0 = Math.min(ax, bx) - 110, x1 = Math.max(ax, bx) + 110;
+    const y0 = Math.min(ay, by) - 190, y1 = Math.max(ay, by) + 60;
+    const need = Math.min(w / (x1 - x0), h / (y1 - y0));
+    this.follow = null;
+    this.target.zoom = Math.max(0.45, Math.min(this.target.zoom, need));
+    this.target.x = (x0 + x1) / 2;
+    this.target.y = (y0 + y1) / 2;
+    this.clampTarget();
+    if (this.fast) { this.cam.x = this.target.x; this.cam.y = this.target.y; this.cam.zoom = this.target.zoom; this.applyCam(); }
   }
 
   private clampTarget(): void {
@@ -279,8 +339,9 @@ export class Board {
 
   private applyCam(): void {
     const { w, h } = this.size;
+    const i = this.inset;
     this.world.scale.set(this.cam.zoom);
-    this.world.position.set(w / 2 - this.cam.x * this.cam.zoom, h / 2 - this.cam.y * this.cam.zoom);
+    this.world.position.set((w + i.l - i.r) / 2 - this.cam.x * this.cam.zoom, (h + i.t - i.b) / 2 - this.cam.y * this.cam.zoom);
   }
 
   /** Ease the camera to a tile; snap jumps. */
@@ -293,13 +354,7 @@ export class Board {
   }
 
   /** Centre between two tiles (attacker and defender). */
-  focusBetween(a: Pos, b: Pos): void {
-    this.target.x = (sx(a.x, a.y) + sx(b.x, b.y)) / 2;
-    this.target.y = (sy(a.x, a.y, this.elevAt(a.x, a.y)) + sy(b.x, b.y, this.elevAt(b.x, b.y))) / 2 + 30;
-    this.follow = null;
-    this.clampTarget();
-    if (this.fast) { this.cam.x = this.target.x; this.cam.y = this.target.y; this.applyCam(); }
-  }
+  focusBetween(a: Pos, b: Pos): void { this.frame(a, b); }
 
   panByScreen(dx: number, dy: number): void {
     this.follow = null;
@@ -316,13 +371,14 @@ export class Board {
     const r = this.app.canvas.getBoundingClientRect();
     const px = clientX - r.left, py = clientY - r.top;
     const { w, h } = this.size;
+    const ox = (w + this.inset.l - this.inset.r) / 2, oy = (h + this.inset.t - this.inset.b) / 2;
     const z0 = this.cam.zoom;
     const z1 = Math.max(0.45, Math.min(2.2, z0 * factor));
     // keep the world point under the cursor fixed
-    const wx = this.cam.x + (px - w / 2) / z0, wy = this.cam.y + (py - h / 2) / z0;
+    const wx = this.cam.x + (px - ox) / z0, wy = this.cam.y + (py - oy) / z0;
     this.cam.zoom = this.target.zoom = z1;
-    this.cam.x = this.target.x = wx - (px - w / 2) / z1;
-    this.cam.y = this.target.y = wy - (py - h / 2) / z1;
+    this.cam.x = this.target.x = wx - (px - ox) / z1;
+    this.cam.y = this.target.y = wy - (py - oy) / z1;
     this.follow = null;
     this.clampTarget();
     this.applyCam();
@@ -491,6 +547,8 @@ export class Board {
       if (p) { this.target.x = p.x; this.target.y = p.y - 40; this.clampTarget(); }
     }
     const a = 1 - Math.exp(-dt / 110);
+    for (const k of ['t', 'b', 'l', 'r'] as const) this.inset[k] += (this.insetTo[k] - this.inset[k]) * a;
+    if (this.vignette) { const { w, h } = this.size; this.vignette.width = w; this.vignette.height = h; }
     this.cam.x += (this.target.x - this.cam.x) * a;
     this.cam.y += (this.target.y - this.cam.y) * a;
     this.cam.zoom += (this.target.zoom - this.cam.zoom) * a;
@@ -502,9 +560,26 @@ export class Board {
     }
     this.fx.update(dt);
     this.drawTop();
+    this.waterG.clear();
+    shimmerWater(this.waterG, this.water, this.time);
   }
 
   show(): void { this.root.visible = true; }
   hide(): void { this.root.visible = false; }
   get visible(): boolean { return this.root.visible; }
+}
+
+/** A soft dark rim over the whole screen, drawn once into a canvas. */
+function makeVignette(): Sprite {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  if (g) {
+    const r = g.createRadialGradient(128, 128, 70, 128, 128, 190);
+    r.addColorStop(0, 'rgba(8,9,13,0)');
+    r.addColorStop(1, 'rgba(8,9,13,0.55)');
+    g.fillStyle = r;
+    g.fillRect(0, 0, 256, 256);
+  }
+  return new Sprite(Texture.from(c));
 }

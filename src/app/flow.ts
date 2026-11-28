@@ -10,6 +10,7 @@ import type { Settings } from '../screens/types';
 import { bindBoard, resetBinding } from './binding';
 import { startControllers, kick } from './controllers';
 import { FLAGS } from './flags';
+import { installHints, resetHints } from './hints';
 import { autosave } from './persist';
 import { initApp } from './pixi';
 import { enqueue, resetPresenter, setOverHandler } from './presenter';
@@ -87,6 +88,7 @@ export async function boot(host: HTMLElement): Promise<void> {
     onFirstGesture: () => audio.unlock(),
   });
   bindBoard();
+  installHints();
   startControllers();
   setOverHandler(onOver);
   if (FLAGS.perf) installPerf(app);
@@ -146,6 +148,7 @@ export function startNewGame(stageIndex: number): void {
   const seed = FLAGS.seed ?? (Date.now() % 1_000_000);
   const base = engine.newCampaign(DATA, seed);
   const campaign: CampaignState = { ...base, stageIndex };
+  resetHints();
   set({ campaign, game: null, presented: null, log: [], after: null, step: { k: 'none' } });
   goEpisode();
 }

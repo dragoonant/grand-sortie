@@ -4,6 +4,7 @@ import { STORY } from '../data/story';
 import type { ExchangeResult, GameEvent, GameState, Id, StageDef } from '../engine/types';
 import type { SceneRequest, SceneUnit } from '../scene';
 import { FLAGS } from './flags';
+import { hintsOnEvent } from './hints';
 import { applyBeat, applyEvent } from './patch';
 import { DATA, audio, board, machineOf, rt, stageOf, statsOf, unitById } from './runtime';
 import { caption, S, set, type Overlay } from './store';
@@ -100,6 +101,7 @@ async function playBatch(b: Batch): Promise<void> {
     const early = e.t === 'spawned' || e.t === 'launched' || e.t === 'phase';
     if (early) set({ presented: applyEvent(cur, e, b.final) });
     await guard(present(e, b.final));
+    hintsOnEvent(e, b.final);
     if (!early) {
       const p2 = S().presented;
       if (p2) set({ presented: applyEvent(p2, e, b.final) });
@@ -189,7 +191,8 @@ async function present(e: GameEvent, final: GameState): Promise<void> {
       else if (!fast()) await sleep(500);
       if (e.side === 'player') {
         const first = final.units.find((u) => u.side === 'player' && u.gone === 'no' && u.dockedIn === null);
-        if (first) b.focus(first.pos);
+        if (e.turn <= 1) b.fitCamera(false);
+        else if (first) b.focus(first.pos);
       }
       return;
     }

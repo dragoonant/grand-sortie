@@ -1,4 +1,4 @@
-// npm run sim -- --games 50 [--fixture] [--seed 1] [--stage ep2] [--verbose]
+// npm run sim -- --games 50 [--fixture] [--seed 1] [--stage ep2] [--verbose] [--no-upgrades] [--dump --dump-seed N ep3]
 // autoPlayer (player) vs enemyPolicy over every stage, invariants after every step.
 // A lost stage is carried forward as if it had been won (so a later stage always has its full roster); the
 // numbers per stage are therefore "this stage with the roster the story gives you", measured independently.
@@ -58,7 +58,7 @@ for (let g = 0; g < games; g++) {
     campaign = { ...campaign, stageIndex: data.stages.indexOf(stage) };
     const ids = campaign.roster.map((r) => r.unit);
     void deploy;
-    const dump = flag('dump') && arg('seed', 1) + 0 >= 0 && arg('dump-seed', -1) === seed0 + g && process.argv.includes(stage.id) && process.argv.indexOf(stage.id) > process.argv.indexOf('--dump');
+    const dump = flag('dump') && arg('dump-seed', -1) === seed0 + g && process.argv.includes(stage.id);
     const r = playGame(data, campaign, stage.id, ids, { player: autoPlayer, enemy: enemyPolicy }, {
       roundTripEvery: 50,
       onStep: dump ? (before, a, after) => {

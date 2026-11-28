@@ -5,7 +5,7 @@ import { clamp } from '../timeline';
 import type { SequenceDef } from './types';
 import {
   aim, consequence, destroy, fs, hitPoint, impact, intent, isFull, killed, onActor, overShoulder, padTo, recoil,
-  settle, socket, title, twoShot,
+  settle, socket, tear, title, twoShot,
 } from './common';
 
 export const tplBeam: SequenceDef = {
@@ -36,6 +36,7 @@ export const tplBeam: SequenceDef = {
     }
     // release
     b.mark('release');
+    tear(b, c, 1, 0.3);
     const kill = killed(c);
     const grow = clamp(c.dist / 9000, 0.08, 0.16);
     const hold = fs(c, 0.75, 0.4);
@@ -72,6 +73,7 @@ export const tplBeam: SequenceDef = {
       if (full) b.camOn(d, { zoom: 1.5, dx: -a.dir * 70 }, hold * 0.8, 'inOutCubic');
       b.wait(hold);
       b.mark('impact');
+      tear(b, c, 1.2, 0.35);
       tail = impact(b, c, { strength: 1.1 });
     }
     b.darken(0, 0.5);

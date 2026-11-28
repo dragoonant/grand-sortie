@@ -373,3 +373,51 @@ export function consequence(b: Builder, c: SeqCtx, tail: number, o: { zoom?: num
   b.wait(Math.max(tail, o.hold ?? 0));
   return b;
 }
+
+// ---------- signature kit ----------
+/** A star glint at a point (heel, blade tip, a point of light). */
+export function glint(b: Builder, at: Where, color = '#ffffff', scale = 0.8): Builder {
+  b.fx('muzzle', { at, color, scale, dur: 0.3, angle: 0.4 });
+  return b.sfx('glint');
+}
+/** The ground answers: a ring along the ground, chunks, dust both ways. */
+export function crater(b: Builder, x: number, scale = 1): Builder {
+  b.fx('shockwave', { at: { x, y: 0 }, ground: true, scale: 1.6 * scale, dur: 0.9 });
+  b.fx('debris', { at: { x, y: 0 }, count: Math.round(10 * scale), scale });
+  b.fx('dust', { at: { x, y: 0 }, dir: 1, scale: 1.3 * scale });
+  b.fx('dust', { at: { x, y: 0 }, dir: -1, scale: 1.3 * scale });
+  return b.sfx('crater');
+}
+/** Signature opening: letterbox in, theme takeover, the pilot's cut-in with the weapon line. Advances `dur`. */
+export function signatureOpen(b: Builder, c: SeqCtx, o: { dur?: number; expr?: string; zoom?: number } = {}): Builder {
+  const dur = o.dur ?? 1.6;
+  const line = c.line('signature');
+  b.letterbox(1, 0.4);
+  b.music('theme', { pilot: c.att.pilot });
+  twoShot(b, c, 0, o.zoom ?? 0.95);
+  b.cam({ zoom: b.camValue('zoom') * 1.06 }, dur, 'linear');
+  b.sfx('cutin');
+  b.cutin(c.att.pilot, { side: c.att.side, text: line, dur: dur - 0.1, expr: o.expr ?? 'shout', big: true });
+  b.voice(c.att.pilot, line);
+  return b.wait(dur);
+}
+/** Signature close: bars back to normal, the attacker's line for the result. */
+export function signatureButton(b: Builder, c: SeqCtx, hold = 1.2): Builder {
+  // a kill's line is spoken over the smoke by destroy(); this is the line for a hit
+  const line = !killed(c) && c.outcome === 'hit' ? c.line('hit') : null;
+  if (line) b.voice(c.att.pilot, line);
+  if (isFull(c) && hold > 0.6) {
+    // the button: a slow push on the attacker and one small settle, never a dead frame
+    onActor(b, c.att, 1.3, hold, { dx: 60 });
+    b.pose(c.att, 'ready');
+    b.tweenNoWait(c.att, { rot: -0.05, scaleY: 0.98 }, hold * 0.3, 'inOutCubic');
+    b.fork(b.t + hold * 0.35).pose(c.att, 'idle').tweenNoWait(c.att, { rot: 0, scaleY: 1 }, hold * 0.4, 'outBack');
+  }
+  b.letterbox(0.45, 0.6);
+  return b.wait(hold);
+}
+/** Glitch tear for outsider weapons. */
+export function tear(b: Builder, c: SeqCtx, strength = 1, dur = 0.3): Builder {
+  if (c.weapon.tags.includes('glitch')) b.fx('glitch', { dur, strength });
+  return b;
+}

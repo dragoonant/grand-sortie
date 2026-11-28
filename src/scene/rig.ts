@@ -46,7 +46,11 @@ export function rigFromSet(m: MachineDef, set: UnitSet): ActorRig {
   for (const [name, art] of Object.entries(set.poses)) {
     const box = boxFromArt(art, scale, mirror);
     // carriers: a gun line along the upper hull, bow (facing side) first, unless the art names its turrets
-    if (isSetPiece(m)) for (let i = 0; i < 6; i++) box.sockets[`turret${i}`] ??= { x: box.left + box.w * (0.8 - i * 0.12), y: box.top + box.h * 0.22 };
+    if (isSetPiece(m)) {
+      for (let i = 0; i < 6; i++) box.sockets[`turret${i}`] ??= { x: box.left + box.w * (0.8 - i * 0.12), y: box.top + box.h * 0.22 };
+      // the keel gun sits under the bow
+      box.sockets.keel ??= { x: box.left + box.w * 0.86, y: box.top + box.h * 0.8 };
+    }
     poses[name] = box;
   }
   const w = idle ? idle.w * scale : H * 0.5;
@@ -166,6 +170,7 @@ export function placeholderRig(m: MachineDef): ActorRig {
       hand: { x: L * 0.3, y: -H * 0.55 },
     };
     for (let i = 0; i < 6; i++) sockets[`turret${i}`] = { x: L * (0.36 - i * 0.12), y: -H * 0.74 };
+    sockets.keel = { x: L * 0.42, y: -H * 0.2 };
     const poses: Record<string, PoseBox> = {};
     for (const pose of POSES) poses[pose] = { ...box, sockets };
     return { heightPx: H, widthPx: L, set: true, poses };

@@ -13,6 +13,7 @@ import { TitleLayer } from './overlay/title';
 import { LinesLayer } from './overlay/lines';
 import { NumbersLayer } from './overlay/numbers';
 import { TextLayer } from './overlay/bubble';
+import { CounterLayer } from './overlay/counter';
 import { FlashLayer, LetterboxLayer } from './overlay/screen';
 import { PostFx } from './overlay/impact';
 import type { OverlayCtx } from './overlay/ctx';
@@ -33,6 +34,7 @@ export class SceneRenderer {
   private lines = new LinesLayer();
   private numbers = new NumbersLayer();
   private texts = new TextLayer();
+  private counterL = new CounterLayer();
   private letterbox = new LetterboxLayer();
   private flash = new FlashLayer();
   private hud = new Hud();
@@ -58,7 +60,7 @@ export class SceneRenderer {
     fxTextures();
     this.stage = new Stage(manifest);
     this.view.addChild(this.stage.world);
-    this.overlay.addChild(this.lines.root, this.texts.root, this.cutins.root, this.titles.root, this.numbers.root);
+    this.overlay.addChild(this.lines.root, this.texts.root, this.cutins.root, this.titles.root, this.numbers.root, this.counterL.root);
     this.view.addChild(this.overlay, this.flash.root, this.hud.root, this.letterbox.root);
     const L = this.stage.layers;
     const area = new Rectangle(-200, -200, VIEW_W + 400, VIEW_H + 400);
@@ -225,7 +227,7 @@ export class SceneRenderer {
     const data = this.data, ev = this.ev;
     if (!data || !ev) return;
     const f = ev.sample(t);
-    this.stage.applyCamera(f.cam, f.darken);
+    this.stage.applyCamera(f.cam, f.darken, f.black);
     // actors
     for (const a of f.actors) {
       const v = this.actorById.get(a.id);
@@ -244,7 +246,7 @@ export class SceneRenderer {
       if (!inst) { s.fx.show(false); continue; }
       this.placeFx(s.fx, inst.layer);
       s.fx.show(true);
-      s.fx.apply(inst, Math.max(0, f.wf - inst.w0), ctx);
+      s.fx.apply(inst, Math.max(0, inst.opts.clock === 'output' ? t - inst.t0 : f.wf - inst.w0), ctx);
     }
     for (const v of this.actorById.values()) v.applyLight();
     // overlay
@@ -257,6 +259,7 @@ export class SceneRenderer {
       this.numbers.apply(this.collect('number', this.active.number as OverlayInst[], t), t, this.octx);
       this.lines.apply(this.last('speed', t), this.last('focus', t), t, this.octx);
       this.texts.apply(this.last('caption', t), this.last('bubble', t), this.last('card', t), t, this.octx, f.letterbox);
+      this.counterL.apply(this.last('counter', t), t);
     }
     this.hud.root.visible = this.toggles.hud;
     if (this.toggles.hud) this.hud.apply(data.hud, t, f.letterbox);

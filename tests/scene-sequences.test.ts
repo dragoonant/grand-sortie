@@ -73,7 +73,7 @@ describe('sequence templates', () => {
     expect(fallbackId({ tags: ['missile'], kind: 'ranged', tier: 'heavy' })).toBe('tpl-missile-swarm');
     expect(fallbackId({ tags: ['beam'], kind: 'ranged', tier: 'standard' })).toBe('tpl-beam');
     expect(fallbackId({ tags: ['solid'], kind: 'ranged', tier: 'standard' })).toBe('tpl-rifle');
-    expect(getSequence({ seq: 'pendulum-break', tags: ['solid'], kind: 'ranged', tier: 'standard' }).id).toBe('tpl-rifle');
+    expect(getSequence({ seq: 'not-written-yet', tags: ['solid'], kind: 'ranged', tier: 'standard' }).id).toBe('tpl-rifle');
   });
   it('director handles counters, supports, covers and area exchanges', () => {
     for (const extra of [{ counter: true }, { support: 'dev-reedspear' }, { cover: 'dev-bellwether' }, { seq: 'tpl-area-barrage', areaCount: 6 }]) {

@@ -46,6 +46,9 @@ export class BuildStore {
   overlays: OverlayInst[] = [];
   letterbox: NumOp[] = [];
   darken: NumOp[] = [];
+  black: NumOp[] = [];
+  /** Theme bpm by music id, so a theme takeover sets the beat clock for beatLock. */
+  themeBpm: (id: string) => number | undefined = () => undefined;
   fade: NumOp[] = [];
   letterboxInit = 0.45;
   flashes: FlashEv[] = [];
@@ -109,6 +112,7 @@ export function fxDuration(name: FxName, o: FxOpts): number {
     case 'smoke': return 3.2;
     case 'debris': return 1.8;
     case 'glitch': return 0.5;
+    case 'crescent': return 2;
   }
 }
 const DEFAULT_LAYER: Partial<Record<FxName, 'back' | 'front'>> = { dust: 'back', smoke: 'back', shockwave: 'back', debris: 'front' };
@@ -338,6 +342,16 @@ export class Builder {
     this.s.bump(this.cursor + dur);
     return this;
   }
+  /** Blacks out the world behind the front effects layer (an eclipse): fx-front stays visible over it. */
+  blackout(amount: number, dur: number): this {
+    this.s.black.push({ t0: this.cursor, t1: this.cursor + dur, to: amount, ease: 'linear', seq: this.s.nextSeq() });
+    this.s.bump(this.cursor + dur);
+    return this;
+  }
+  /** A hit counter in the overlay ("12 HITS"); each call sets the shown value. */
+  counter(value: number, dur = 0.9, label = 'HITS'): this {
+    return this.overlay({ kind: 'counter', dur, counter: { value, label } });
+  }
   /** Fades the whole picture to black (1) or back (0). */
   fade(amount: number, dur: number): this {
     this.s.fade.push({ t0: this.cursor, t1: this.cursor + dur, to: amount, ease: 'inOut', seq: this.s.nextSeq() });
@@ -417,7 +431,13 @@ export class Builder {
   }
   music(cue: 'theme' | 'duck' | 'restore' | 'silence', arg: { pilot?: PilotDef; dur?: number; to?: number } = {}): this {
     const t = this.cursor;
-    if (cue === 'theme') this.s.cues.push({ t, kind: 'music', name: 'theme', args: { id: arg.pilot?.theme ?? '' } });
+    if (cue === 'theme') {
+      const id = arg.pilot?.theme ?? '';
+      this.s.cues.push({ t, kind: 'music', name: 'theme', args: { id } });
+      // the theme starts at its entry point, which sits on a downbeat: the clock runs from here
+      const bpm = this.s.themeBpm(id);
+      if (bpm) this.s.beatClock = { bpm, firstDownbeat: t };
+    }
     else if (cue === 'duck') this.s.cues.push({ t, kind: 'music', name: 'duck', args: { to: arg.to ?? 0.3, dur: arg.dur ?? 0.2 } });
     else if (cue === 'restore') this.s.cues.push({ t, kind: 'music', name: 'restore', args: { dur: arg.dur ?? 0.6 } });
     else {
@@ -454,7 +474,8 @@ export class Builder {
     const fx: FxInst[] = s.fx.map((f, id) => {
       const dur = fxDuration(f.name, f.opts);
       const w0 = warpTime(warpF, f.t0);
-      return { id, name: f.name, t0: f.t0, w0, dur, t1: unwarpTime(warpF, w0 + dur), opts: f.opts, seed: f.seed, layer: f.layer };
+      const t1 = f.opts.clock === 'output' ? f.t0 + dur : unwarpTime(warpF, w0 + dur);
+      return { id, name: f.name, t0: f.t0, w0, dur, t1, opts: f.opts, seed: f.seed, layer: f.layer };
     });
     const hudUnits: HudUnit[] = [...s.hud.values()].map((h) => ({
       id: h.id, side: h.side, machine: h.machine, pilot: h.pilot, maxHp: h.maxHp,
@@ -474,9 +495,9 @@ export class Builder {
       follows: [...s.follows].sort((a, b) => a.t0 - b.t0),
       shakes: s.shakes,
       fx,
-      overlays: [...s.overlays].sort((a, b) => a.t0 - b.t0),
+      overlays: this.titlesClear([...s.overlays].sort((a, b) => a.t0 - b.t0)),
       screen: {
-        letterbox: compileNum(s.letterboxInit, s.letterbox), darken: compileNum(0, s.darken), fade: compileNum(0, s.fade),
+        letterbox: compileNum(s.letterboxInit, s.letterbox), darken: compileNum(0, s.darken), fade: compileNum(0, s.fade), black: compileNum(0, s.black),
         flashes: s.flashes, impacts: s.impacts, blur: s.blur,
       },
       hud: { alpha: compileNum(0, s.hudAlpha), units: hudUnits, plates: { player: compileStep('', s.plates.player), enemy: compileStep('', s.plates.enemy) } },
@@ -487,6 +508,16 @@ export class Builder {
       reducedFlash: s.opts.reducedFlash,
       stepped: !!s.opts.stepped,
     };
+  }
+  /** Titles must be gone before any impact frame: each card is cut short at the next impact. */
+  private titlesClear(list: OverlayInst[]): OverlayInst[] {
+    const imps = this.s.impacts.map((e) => e.t0).sort((a, b) => a - b);
+    for (const o of list) {
+      if (o.kind !== 'title') continue;
+      const next = imps.find((t) => t > o.t0 + 1e-4);
+      if (next !== undefined && o.t0 + o.dur > next - 0.04) o.dur = Math.max(0.05, next - 0.04 - o.t0);
+    }
+    return list;
   }
   // HUD tracks start from the HP the unit had before its first change.
   private initHp(h: HudStore): number { return this.firstHp(h) / h.maxHp; }

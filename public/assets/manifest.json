@@ -1051,8 +1051,419 @@
      "audio/sfx/charge-heavy-2.mp3"
     ],
     "vol": 1
+   },
+   "command": {
+    "files": [
+     "audio/sfx/command-1.mp3",
+     "audio/sfx/command-2.mp3"
+    ],
+    "vol": 1
+   },
+   "cooling": {
+    "files": [
+     "audio/sfx/cooling-1.mp3",
+     "audio/sfx/cooling-2.mp3"
+    ],
+    "vol": 1
+   },
+   "cover-in": {
+    "files": [
+     "audio/sfx/cover-in-1.mp3",
+     "audio/sfx/cover-in-2.mp3"
+    ],
+    "vol": 1
+   },
+   "crater": {
+    "files": [
+     "audio/sfx/crater-1.mp3",
+     "audio/sfx/crater-2.mp3"
+    ],
+    "vol": 1
+   },
+   "cutin": {
+    "files": [
+     "audio/sfx/cutin-1.mp3",
+     "audio/sfx/cutin-2.mp3"
+    ],
+    "vol": 1
+   },
+   "dash": {
+    "files": [
+     "audio/sfx/dash-1.mp3",
+     "audio/sfx/dash-2.mp3"
+    ],
+    "vol": 1
+   },
+   "destroyed": {
+    "files": [
+     "audio/sfx/destroyed-1.mp3",
+     "audio/sfx/destroyed-2.mp3"
+    ],
+    "vol": 1
+   },
+   "dive-in": {
+    "files": [
+     "audio/sfx/dive-in-1.mp3",
+     "audio/sfx/dive-in-2.mp3"
+    ],
+    "vol": 1
+   },
+   "dock": {
+    "files": [
+     "audio/sfx/dock-1.mp3",
+     "audio/sfx/dock-2.mp3"
+    ],
+    "vol": 1
+   },
+   "draw": {
+    "files": [
+     "audio/sfx/draw-1.mp3",
+     "audio/sfx/draw-2.mp3"
+    ],
+    "vol": 1
+   },
+   "explosion-l": {
+    "files": [
+     "audio/sfx/explosion-l-1.mp3",
+     "audio/sfx/explosion-l-2.mp3"
+    ],
+    "vol": 1
+   },
+   "explosion-s": {
+    "files": [
+     "audio/sfx/explosion-s-1.mp3",
+     "audio/sfx/explosion-s-2.mp3"
+    ],
+    "vol": 1
+   },
+   "glint": {
+    "files": [
+     "audio/sfx/glint-1.mp3",
+     "audio/sfx/glint-2.mp3"
+    ],
+    "vol": 1
+   },
+   "guard": {
+    "files": [
+     "audio/sfx/guard-1.mp3",
+     "audio/sfx/guard-2.mp3"
+    ],
+    "vol": 1
+   },
+   "hatch": {
+    "files": [
+     "audio/sfx/hatch-1.mp3",
+     "audio/sfx/hatch-2.mp3"
+    ],
+    "vol": 1
+   },
+   "hatch-close": {
+    "files": [
+     "audio/sfx/hatch-close-1.mp3",
+     "audio/sfx/hatch-close-2.mp3"
+    ],
+    "vol": 1
+   },
+   "heal": {
+    "files": [
+     "audio/sfx/heal-1.mp3",
+     "audio/sfx/heal-2.mp3"
+    ],
+    "vol": 1
+   },
+   "klaxon": {
+    "files": [
+     "audio/sfx/klaxon-1.mp3",
+     "audio/sfx/klaxon-2.mp3"
+    ],
+    "vol": 1
+   },
+   "launch": {
+    "files": [
+     "audio/sfx/launch-1.mp3",
+     "audio/sfx/launch-2.mp3"
+    ],
+    "vol": 1
+   },
+   "leap": {
+    "files": [
+     "audio/sfx/leap-1.mp3",
+     "audio/sfx/leap-2.mp3"
+    ],
+    "vol": 1
+   },
+   "level-up": {
+    "files": [
+     "audio/sfx/level-up-1.mp3",
+     "audio/sfx/level-up-2.mp3"
+    ],
+    "vol": 1
+   },
+   "lock": {
+    "files": [
+     "audio/sfx/lock-1.mp3",
+     "audio/sfx/lock-2.mp3"
+    ],
+    "vol": 1
+   },
+   "lock-heavy": {
+    "files": [
+     "audio/sfx/lock-heavy-1.mp3",
+     "audio/sfx/lock-heavy-2.mp3"
+    ],
+    "vol": 1
+   },
+   "lock-wide": {
+    "files": [
+     "audio/sfx/lock-wide-1.mp3",
+     "audio/sfx/lock-wide-2.mp3"
+    ],
+    "vol": 1
+   },
+   "mg-loop": {
+    "files": [
+     "audio/sfx/mg-loop-1.mp3",
+     "audio/sfx/mg-loop-2.mp3"
+    ],
+    "vol": 1
+   },
+   "mg-tail": {
+    "files": [
+     "audio/sfx/mg-tail-1.mp3",
+     "audio/sfx/mg-tail-2.mp3"
+    ],
+    "vol": 1
+   },
+   "missile-launch": {
+    "files": [
+     "audio/sfx/missile-launch-1.mp3",
+     "audio/sfx/missile-launch-2.mp3"
+    ],
+    "vol": 1
+   },
+   "move-step": {
+    "files": [
+     "audio/sfx/move-step-1.mp3",
+     "audio/sfx/move-step-2.mp3"
+    ],
+    "vol": 1
+   },
+   "rifle": {
+    "files": [
+     "audio/sfx/rifle-1.mp3",
+     "audio/sfx/rifle-2.mp3"
+    ],
+    "vol": 1
+   },
+   "rifle-ready": {
+    "files": [
+     "audio/sfx/rifle-ready-1.mp3",
+     "audio/sfx/rifle-ready-2.mp3"
+    ],
+    "vol": 1
+   },
+   "servo": {
+    "files": [
+     "audio/sfx/servo-1.mp3",
+     "audio/sfx/servo-2.mp3"
+    ],
+    "vol": 1
+   },
+   "servo-heavy": {
+    "files": [
+     "audio/sfx/servo-heavy-1.mp3",
+     "audio/sfx/servo-heavy-2.mp3"
+    ],
+    "vol": 1
+   },
+   "sheathe": {
+    "files": [
+     "audio/sfx/sheathe-1.mp3",
+     "audio/sfx/sheathe-2.mp3"
+    ],
+    "vol": 1
+   },
+   "slash-big": {
+    "files": [
+     "audio/sfx/slash-big-1.mp3",
+     "audio/sfx/slash-big-2.mp3"
+    ],
+    "vol": 1
+   },
+   "spawn": {
+    "files": [
+     "audio/sfx/spawn-1.mp3",
+     "audio/sfx/spawn-2.mp3"
+    ],
+    "vol": 1
+   },
+   "stance": {
+    "files": [
+     "audio/sfx/stance-1.mp3",
+     "audio/sfx/stance-2.mp3"
+    ],
+    "vol": 1
+   },
+   "support-in": {
+    "files": [
+     "audio/sfx/support-in-1.mp3",
+     "audio/sfx/support-in-2.mp3"
+    ],
+    "vol": 1
+   },
+   "thruster-ignite": {
+    "files": [
+     "audio/sfx/thruster-ignite-1.mp3",
+     "audio/sfx/thruster-ignite-2.mp3"
+    ],
+    "vol": 1
+   },
+   "turret-track": {
+    "files": [
+     "audio/sfx/turret-track-1.mp3",
+     "audio/sfx/turret-track-2.mp3"
+    ],
+    "vol": 1
+   },
+   "ui-back": {
+    "files": [
+     "audio/sfx/ui-back-1.mp3",
+     "audio/sfx/ui-back-2.mp3"
+    ],
+    "vol": 1
+   },
+   "ui-confirm": {
+    "files": [
+     "audio/sfx/ui-confirm-1.mp3",
+     "audio/sfx/ui-confirm-2.mp3"
+    ],
+    "vol": 1
+   },
+   "ui-error": {
+    "files": [
+     "audio/sfx/ui-error-1.mp3",
+     "audio/sfx/ui-error-2.mp3"
+    ],
+    "vol": 1
+   },
+   "ui-select": {
+    "files": [
+     "audio/sfx/ui-select-1.mp3",
+     "audio/sfx/ui-select-2.mp3"
+    ],
+    "vol": 1
+   },
+   "ui-text": {
+    "files": [
+     "audio/sfx/ui-text-1.mp3",
+     "audio/sfx/ui-text-2.mp3"
+    ],
+    "vol": 1
+   },
+   "vent": {
+    "files": [
+     "audio/sfx/vent-1.mp3",
+     "audio/sfx/vent-2.mp3"
+    ],
+    "vol": 1
+   },
+   "whoosh": {
+    "files": [
+     "audio/sfx/whoosh-1.mp3",
+     "audio/sfx/whoosh-2.mp3"
+    ],
+    "vol": 1
    }
   },
-  "voice": {}
+  "voice": {
+   "dov": {
+    "attack-0": "audio/voice/dov/attack-0.mp3",
+    "attack-1": "audio/voice/dov/attack-1.mp3",
+    "attack-2": "audio/voice/dov/attack-2.mp3",
+    "counter-0": "audio/voice/dov/counter-0.mp3",
+    "cover-0": "audio/voice/dov/cover-0.mp3",
+    "cover-1": "audio/voice/dov/cover-1.mp3",
+    "damaged-0": "audio/voice/dov/damaged-0.mp3",
+    "damaged-1": "audio/voice/dov/damaged-1.mp3",
+    "dodge-0": "audio/voice/dov/dodge-0.mp3",
+    "hit-0": "audio/voice/dov/hit-0.mp3",
+    "hit-1": "audio/voice/dov/hit-1.mp3",
+    "kill-0": "audio/voice/dov/kill-0.mp3",
+    "kill-1": "audio/voice/dov/kill-1.mp3",
+    "low-0": "audio/voice/dov/low-0.mp3",
+    "support-0": "audio/voice/dov/support-0.mp3",
+    "support-1": "audio/voice/dov/support-1.mp3",
+    "vs-gorr-0": "audio/voice/dov/vs-gorr-0.mp3",
+    "w-gol-fullburst-0": "audio/voice/dov/w-gol-fullburst-0.mp3",
+    "w-gol-fullburst-1": "audio/voice/dov/w-gol-fullburst-1.mp3",
+    "win-0": "audio/voice/dov/win-0.mp3"
+   },
+   "ines": {
+    "attack-0": "audio/voice/ines/attack-0.mp3",
+    "attack-1": "audio/voice/ines/attack-1.mp3",
+    "attack-2": "audio/voice/ines/attack-2.mp3",
+    "counter-0": "audio/voice/ines/counter-0.mp3",
+    "cover-0": "audio/voice/ines/cover-0.mp3",
+    "damaged-0": "audio/voice/ines/damaged-0.mp3",
+    "damaged-1": "audio/voice/ines/damaged-1.mp3",
+    "dodge-0": "audio/voice/ines/dodge-0.mp3",
+    "dodge-1": "audio/voice/ines/dodge-1.mp3",
+    "hit-0": "audio/voice/ines/hit-0.mp3",
+    "hit-1": "audio/voice/ines/hit-1.mp3",
+    "kill-0": "audio/voice/ines/kill-0.mp3",
+    "kill-1": "audio/voice/ines/kill-1.mp3",
+    "low-0": "audio/voice/ines/low-0.mp3",
+    "support-0": "audio/voice/ines/support-0.mp3",
+    "vs-gorr-0": "audio/voice/ines/vs-gorr-0.mp3",
+    "vs-noct-0": "audio/voice/ines/vs-noct-0.mp3",
+    "w-anvil-cross-0": "audio/voice/ines/w-anvil-cross-0.mp3",
+    "w-hal-lash-0": "audio/voice/ines/w-hal-lash-0.mp3",
+    "w-hal-lash-1": "audio/voice/ines/w-hal-lash-1.mp3",
+    "w-hal-pendulum-0": "audio/voice/ines/w-hal-pendulum-0.mp3",
+    "w-hal-pendulum-1": "audio/voice/ines/w-hal-pendulum-1.mp3",
+    "win-0": "audio/voice/ines/win-0.mp3"
+   },
+   "kell": {
+    "attack-0": "audio/voice/kell/attack-0.mp3",
+    "attack-1": "audio/voice/kell/attack-1.mp3",
+    "attack-2": "audio/voice/kell/attack-2.mp3",
+    "counter-0": "audio/voice/kell/counter-0.mp3",
+    "cover-0": "audio/voice/kell/cover-0.mp3",
+    "damaged-0": "audio/voice/kell/damaged-0.mp3",
+    "damaged-1": "audio/voice/kell/damaged-1.mp3",
+    "dodge-0": "audio/voice/kell/dodge-0.mp3",
+    "hit-0": "audio/voice/kell/hit-0.mp3",
+    "hit-1": "audio/voice/kell/hit-1.mp3",
+    "kill-0": "audio/voice/kell/kill-0.mp3",
+    "kill-1": "audio/voice/kell/kill-1.mp3",
+    "low-0": "audio/voice/kell/low-0.mp3",
+    "support-0": "audio/voice/kell/support-0.mp3",
+    "vs-gorr-0": "audio/voice/kell/vs-gorr-0.mp3",
+    "w-anvil-cross-0": "audio/voice/kell/w-anvil-cross-0.mp3",
+    "w-vol-bellows-0": "audio/voice/kell/w-vol-bellows-0.mp3",
+    "w-vol-crucible-0": "audio/voice/kell/w-vol-crucible-0.mp3",
+    "w-vol-crucible-1": "audio/voice/kell/w-vol-crucible-1.mp3",
+    "w-vol-hammer-0": "audio/voice/kell/w-vol-hammer-0.mp3",
+    "w-vol-hammer-1": "audio/voice/kell/w-vol-hammer-1.mp3",
+    "win-0": "audio/voice/kell/win-0.mp3"
+   },
+   "odile": {
+    "attack-0": "audio/voice/odile/attack-0.mp3",
+    "attack-1": "audio/voice/odile/attack-1.mp3",
+    "attack-2": "audio/voice/odile/attack-2.mp3",
+    "counter-0": "audio/voice/odile/counter-0.mp3",
+    "cover-0": "audio/voice/odile/cover-0.mp3",
+    "damaged-0": "audio/voice/odile/damaged-0.mp3",
+    "damaged-1": "audio/voice/odile/damaged-1.mp3",
+    "dodge-0": "audio/voice/odile/dodge-0.mp3",
+    "hit-0": "audio/voice/odile/hit-0.mp3",
+    "kill-0": "audio/voice/odile/kill-0.mp3",
+    "low-0": "audio/voice/odile/low-0.mp3",
+    "w-lw-broadside-0": "audio/voice/odile/w-lw-broadside-0.mp3",
+    "w-lw-keel-0": "audio/voice/odile/w-lw-keel-0.mp3",
+    "w-lw-keel-1": "audio/voice/odile/w-lw-keel-1.mp3",
+    "win-0": "audio/voice/odile/win-0.mp3"
+   }
+  }
  }
 }

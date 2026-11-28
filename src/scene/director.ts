@@ -56,6 +56,7 @@ export function buildClip(req: SceneRequest, env: DirectorEnv): ClipData {
   const airStage = !space && [u0, u1].every((u) => u.env === 'air');
   const store = new BuildStore(rand, { reducedFlash: options.reducedFlash, shake: options.shake, stepped: env.stepped ?? false },
     { env: req.env, air: airStage, backdrop: req.backdrop }, env.beatClock ?? null, (p, text) => keyOfLine(p, text));
+  store.themeBpm = (id) => env.manifest?.audio.music[id]?.bpm;
   const b = new Builder(store, 0);
 
   // ---------- staging ----------
@@ -155,6 +156,7 @@ export function buildClip(req: SceneRequest, env: DirectorEnv): ClipData {
       env: au.env, dist: Math.abs(def.restX - att.restX), rand,
       line: (k: LineKind) => pickLine(att.pilot.id, k, rand, { weapon: weapon.id, vs: def.pilot.id })?.text ?? null,
       defLine: (k: LineKind) => pickLine(def.pilot.id, k, rand, { vs: att.pilot.id })?.text ?? null,
+      lineOf: (p: PilotDef, k: LineKind) => pickLine(p.id, k, rand, { weapon: weapon.id, vs: def.pilot.id })?.text ?? null,
       ratio: beat.maxHp > 0 ? Math.min(1, beat.damage / beat.maxHp) : 0, take, color, color2,
       area: ex.area ? ex.beats.slice(1).map((x) => refs.get(x.target)).filter((r): r is ActorRef => !!r) : [],
     };
@@ -163,7 +165,9 @@ export function buildClip(req: SceneRequest, env: DirectorEnv): ClipData {
     bb.hpSync(def.id, beat.hpBefore);
     for (const f of beat.fervor) bb.hpSync(f.unit, store.hud.get(f.unit)?.hp ?? 0, f.before);
     if (!prevKilled && i > 0) { /* reset already done */ }
-    if (kind === 'attack' && !themeStarted && att.pilot.theme && length === 'full') { bb.music('theme', { pilot: att.pilot }); themeStarted = true; }
+    const bespoke = seq.tier === 'signature' || seq.tier === 'combination' || seq.tier === 'carrier' || seq.tier === 'partner';
+    if (bespoke && length === 'full') themeStarted = true;
+    if (!bespoke && kind === 'attack' && !themeStarted && att.pilot.theme && length === 'full') { bb.music('theme', { pilot: att.pilot }); themeStarted = true; }
     // a supporter slides in from behind its ally and takes its mark
     const ally = primaryOf(att.side);
     const supporting = kind === 'support' && att.id !== ally.id;

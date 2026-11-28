@@ -1,14 +1,15 @@
 // BRD-2: terrain drawing. Token-palette flat colours with a motif per terrain; manifest.tiles textures win when present.
-import { Container, Graphics, Sprite, type Texture } from 'pixi.js';
+import { Container, Graphics, Matrix, Sprite, type Texture } from 'pixi.js';
 import type { StageDef, TerrainId } from '../engine/types';
 import { ELEV, HH, HW, diamond, hash2, mix, shade, sx, sy } from './iso';
 
 export const GROUND_COLOR = 0x0b0c10;
 export const RULE = 0x343846;
 
+// One step brighter than the first pass: the board sits on a near-black page.
 const BASE: Record<TerrainId, number> = {
-  plain: 0x2b3b36, road: 0x3a3c46, forest: 0x1f3a2c, city: 0x34384a, ruin: 0x3b3538, mountain: 0x4a4742,
-  water: 0x15406c, base: 0x213d52, wall: 0x56515f, space: 0x0a0c18, debris: 0x35302c,
+  plain: 0x46665a, road: 0x565a68, forest: 0x2f5a42, city: 0x4d5470, ruin: 0x585055, mountain: 0x6e6a62,
+  water: 0x2166a8, base: 0x2f5f7e, wall: 0x7a7488, space: 0x0c0f20, debris: 0x554d46,
 };
 
 /** Terrains with a tall motif drawn depth-sorted with units. */
@@ -29,8 +30,14 @@ function pine(g: Graphics, x: number, y: number, s: number): void {
   g.poly([x, y - 52 * s, x + 10 * s, y - 24 * s, x, y - 24 * s]).fill(0x377a56);
 }
 
+/** Soft contact shadow at the foot of a tall motif (a few stacked ellipses fake the falloff). */
+function ambient(g: Graphics, cx: number, cy: number, k: number): void {
+  for (let i = 3; i >= 1; i--) g.ellipse(cx, cy + 6, (HW * 0.62 + i * 5) * k, (HH * 0.62 + i * 3) * k).fill({ color: 0x05060a, alpha: 0.1 });
+}
+
 function drawTall(g: Graphics, t: TerrainId, x: number, y: number, cx: number, cy: number): void {
   const h1 = hash2(x, y, 1), h2 = hash2(x, y, 2), h3 = hash2(x, y, 3);
+  ambient(g, cx, cy, t === 'wall' || t === 'mountain' ? 1.15 : 1);
   switch (t) {
     case 'forest':
       pine(g, cx - 22 + h1 * 6, cy + 4, 0.9);
@@ -112,19 +119,55 @@ export interface TerrainBuild {
   sorted: { obj: Container; z: number }[];
   /** Pixel bounds of the map in world space. */
   bounds: { x0: number; y0: number; x1: number; y1: number };
+  /** Open water tiles that shimmer. */
+  water: { x: number; y: number; e: number }[];
+}
+
+/** Animated glints on open water, redrawn every frame by the board. */
+export function shimmerWater(g: Graphics, water: { x: number; y: number; e: number }[], t: number): void {
+  for (const w of water) {
+    const cx = sx(w.x, w.y), cy = sy(w.x, w.y, w.e);
+    for (let i = 0; i < 3; i++) {
+      const ph = t * (0.8 + hash2(w.x, w.y, 70 + i) * 0.6) + hash2(w.x, w.y, 80 + i) * 6.28;
+      const a = Math.max(0, Math.sin(ph)) * 0.5;
+      if (a < 0.03) continue;
+      const ox = (hash2(w.x, w.y, 90 + i) - 0.5) * 70, oy = (hash2(w.x, w.y, 95 + i) - 0.5) * 28;
+      g.moveTo(cx + ox - 9, cy + oy).lineTo(cx + ox + 9, cy + oy + 2).stroke({ width: 1.6, color: 0xcfeaff, alpha: a });
+    }
+  }
 }
 
 function drawWalls(g: Graphics, cx: number, cy: number, hl: number, hr: number, base: number): void {
-  if (hl > 0) g.poly([cx - HW, cy, cx, cy + HH, cx, cy + HH + hl, cx - HW, cy + hl]).fill(mix(base, 0x000000, 0.35)).stroke({ width: 1, color: RULE, alpha: 0.6 });
-  if (hr > 0) g.poly([cx + HW, cy, cx, cy + HH, cx, cy + HH + hr, cx + HW, cy + hr]).fill(mix(base, 0x000000, 0.5)).stroke({ width: 1, color: RULE, alpha: 0.6 });
+  const lit = mix(base, 0xffffff, 0.5);
+  if (hl > 0) {
+    g.poly([cx - HW, cy, cx, cy + HH, cx, cy + HH + hl, cx - HW, cy + hl]).fill(mix(base, 0x000000, 0.3)).stroke({ width: 1, color: RULE, alpha: 0.5 });
+    g.poly([cx - HW, cy + hl - 7, cx, cy + HH + hl - 7, cx, cy + HH + hl, cx - HW, cy + hl]).fill({ color: 0x000000, alpha: 0.22 });
+    g.moveTo(cx - HW, cy + 1).lineTo(cx, cy + HH + 1).stroke({ width: 2, color: lit, alpha: 0.75 });
+  }
+  if (hr > 0) {
+    g.poly([cx + HW, cy, cx, cy + HH, cx, cy + HH + hr, cx + HW, cy + hr]).fill(mix(base, 0x000000, 0.48)).stroke({ width: 1, color: RULE, alpha: 0.5 });
+    g.poly([cx + HW, cy + hr - 7, cx, cy + HH + hr - 7, cx, cy + HH + hr, cx + HW, cy + hr]).fill({ color: 0x000000, alpha: 0.25 });
+    g.moveTo(cx + HW, cy + 1).lineTo(cx, cy + HH + 1).stroke({ width: 2, color: lit, alpha: 0.4 });
+  }
+}
+
+/** Project a square top-down texture onto the 2:1 diamond: u runs down-right, v runs down-left. */
+function diamondSprite(t0: Texture, cx: number, cy: number): Sprite {
+  const sp = new Sprite(t0);
+  const kx = 1 / t0.width, ky = 1 / t0.height;
+  sp.setFromMatrix(new Matrix(HW * kx, HH * kx, -HW * ky, HH * ky, cx, cy - HH));
+  return sp;
 }
 
 export function buildTerrain(stage: StageDef, tex: (t: TerrainId) => Texture | null): TerrainBuild {
   const ground = new Container();
   const flat = new Graphics();
   const fade = new Graphics();
-  ground.addChild(fade, flat);
+  const texLayer = new Container();
+  const lines = new Graphics();
+  ground.addChild(fade, flat, texLayer, lines);
   const sorted: { obj: Container; z: number }[] = [];
+  const water: { x: number; y: number; e: number }[] = [];
   const W = stage.width, H = stage.height;
   const elevAt = (x: number, y: number): number => {
     if (x < 0 || y < 0 || x >= W || y >= H) return -0.7;
@@ -137,7 +180,7 @@ export function buildTerrain(stage: StageDef, tex: (t: TerrainId) => Texture | n
       for (let x = -ring; x < W + ring; x++) {
         const d = Math.max(-x, x - (W - 1), -y, y - (H - 1));
         if (d !== ring) continue;
-        fade.poly(diamond(sx(x, y), sy(x, y, 0))).fill({ color: 0x14171f, alpha: 0.5 - ring * 0.14 });
+        fade.poly(diamond(sx(x, y), sy(x, y, 0))).fill({ color: 0x1a1e29, alpha: 0.5 - ring * 0.14 });
       }
     }
   }
@@ -148,28 +191,49 @@ export function buildTerrain(stage: StageDef, tex: (t: TerrainId) => Texture | n
       const t = stage.terrain[y]?.[x] ?? 'plain';
       const e = stage.elevation[y]?.[x] ?? 0;
       const cx = sx(x, y), cy = sy(x, y, e);
-      x0 = Math.min(x0, cx - HW); x1 = Math.max(x1, cx + HW);
+      const pad = TALL.has(t) ? 26 : 0;
+      x0 = Math.min(x0, cx - HW - pad); x1 = Math.max(x1, cx + HW + pad);
       y0 = Math.min(y0, cy - HH - (TALL.has(t) ? 50 : 0)); y1 = Math.max(y1, cy + HH + e * ELEV);
       const z = (x + y) * 100;
       const t0 = tex(t);
-      const shadeF = 0.94 + hash2(x, y, 7) * 0.12 + ((x + y) % 2 === 0 ? 0.03 : -0.03);
-      const baseCol = shade(BASE[t], shadeF);
+      // Per-tile variation by a position hash: brightness, plus a warm or cool lean.
+      const shadeF = 0.9 + hash2(x, y, 7) * 0.2 + ((x + y) % 2 === 0 ? 0.025 : -0.025);
+      const lean = hash2(x, y, 8);
+      const baseCol = mix(shade(BASE[t], shadeF), lean > 0.5 ? 0xffe2a8 : 0xa8c8ff, 0.07 * Math.abs(lean - 0.5) * 2);
+      if (t === 'water' && e === 0) water.push({ x, y, e });
 
       // The left face looks toward (x, y+1), the right face toward (x+1, y).
       const hl = Math.max(0, (e - elevAt(x, y + 1)) * ELEV);
       const hr = Math.max(0, (e - elevAt(x + 1, y)) * ELEV);
       const own = hl > 0.5 || hr > 0.5;
+      const rim = (g: Graphics): void => {
+        g.poly(diamond(cx, cy)).stroke({ width: 1, color: RULE, alpha: 0.55 });
+        if (own) g.poly(diamond(cx, cy, 0.97)).stroke({ width: 1.5, color: mix(baseCol, 0xffffff, 0.45), alpha: 0.35 });
+      };
 
       if (t0) {
-        const s = new Sprite(t0);
-        s.scale.set((HW * 2) / t0.width);
-        s.anchor.set(0.5, 1);
-        s.position.set(cx, cy + HH);
-        sorted.push({ obj: s, z });
+        // The texture is tinted toward the palette colour so every terrain keeps its identity; the motif layer stays on top.
+        const sp = diamondSprite(t0, cx, cy);
+        sp.tint = mix(0xffffff, baseCol, 0.4);
         if (own) {
           const w = new Graphics();
           drawWalls(w, cx, cy, hl, hr, baseCol);
           sorted.push({ obj: w, z: z - 1 });
+          sorted.push({ obj: sp, z });
+          const g = new Graphics();
+          rim(g);
+          if (t === 'base') drawFlat(g, t, x, y, cx, cy);
+          if (TALL.has(t)) drawTall(g, t, x, y, cx, cy);
+          sorted.push({ obj: g, z: z + 1 });
+        } else {
+          texLayer.addChild(sp);
+          rim(lines);
+          if (t === 'base' || t === 'space') drawFlat(lines, t, x, y, cx, cy);
+          if (TALL.has(t)) {
+            const g = new Graphics();
+            drawTall(g, t, x, y, cx, cy);
+            sorted.push({ obj: g, z });
+          }
         }
         continue;
       }
@@ -177,12 +241,13 @@ export function buildTerrain(stage: StageDef, tex: (t: TerrainId) => Texture | n
       if (own) {
         const g = new Graphics();
         drawWalls(g, cx, cy, hl, hr, baseCol);
-        g.poly(diamond(cx, cy)).fill(baseCol).stroke({ width: 1, color: RULE, alpha: 0.7 });
+        g.poly(diamond(cx, cy)).fill(baseCol);
+        rim(g);
         drawFlat(g, t, x, y, cx, cy);
         if (TALL.has(t)) drawTall(g, t, x, y, cx, cy);
         sorted.push({ obj: g, z });
       } else {
-        flat.poly(diamond(cx, cy)).fill(baseCol).stroke({ width: 1, color: RULE, alpha: 0.55 });
+        flat.poly(diamond(cx, cy)).fill(baseCol).stroke({ width: 1, color: RULE, alpha: 0.5 });
         drawFlat(flat, t, x, y, cx, cy);
         if (TALL.has(t)) {
           const g = new Graphics();
@@ -193,5 +258,5 @@ export function buildTerrain(stage: StageDef, tex: (t: TerrainId) => Texture | n
     }
   }
   if (!Number.isFinite(x0)) { x0 = 0; y0 = 0; x1 = 1; y1 = 1; }
-  return { ground, sorted, bounds: { x0, y0, x1, y1 } };
+  return { ground, sorted, bounds: { x0, y0, x1, y1 }, water };
 }

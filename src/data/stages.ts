@@ -206,7 +206,7 @@ const EP3: StageDef = {
   lose: { kind: 'unitDown', unit: 'longwake' },
   objectiveText: 'Reach the shrine in the caldera. Stop the seventh Titan.',
   loseText: 'The Longwake is destroyed.',
-  ace: { text: 'Bring down Drago-Volcanus before turn 10.', cond: not({ kind: 'turnReached', turn: 10 }) },
+  ace: { text: 'Bring down Drago-Volcanus before turn 8.', cond: not({ kind: 'turnReached', turn: 8 }) },
   events: [
     {
       id: 'ep3-wave', when: { kind: 'turnReached', turn: 4 }, atPhaseStart: 'enemy',
@@ -216,6 +216,8 @@ const EP3: StageDef = {
           foe('e3-s8', 'shard', 10, 0, 7, 'target-carrier'),
           foe('e3-s9', 'shard', 9, 13, 7, 'target-carrier'),
           foe('e3-s10', 'shard', 10, 13, 7, 'target-carrier'),
+          foe('e3-s13', 'shard', 11, 0, 7, 'target-carrier'),
+          foe('e3-s14', 'shard', 11, 13, 7, 'target-carrier'),
         ] },
         { kind: 'story', scene: 'ep3-wave' },
       ],

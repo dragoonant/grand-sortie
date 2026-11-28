@@ -132,18 +132,18 @@ export const MACHINES: Record<string, MachineDef> = Object.fromEntries([
   // ---------- hired and worse ----------
   machine({
     id: 'quake', name: 'Titan-Quake', series: 'X', size: 'L', heightM: 44, art: 'quake',
-    hp: 22000, en: 200, armor: 1650, mobility: 50, targeting: 35, move: 4, adapt: A('C', 'S', 'C', 'B'),
+    hp: 23500, en: 200, armor: 1650, mobility: 50, targeting: 35, move: 4, adapt: A('C', 'S', 'C', 'B'),
     abilities: [{ kind: 'regenEn', pct: 10 }],
     blurb: 'A stolen Titan frame rebuilt for demolition work. Its bearer rents it out by the hour.',
     weapons: [
-      weapon({ id: 'qk-drill', name: 'Shoulder Drill', kind: 'melee', power: 2800, range: [1, 1], postMove: true, hit: 10, tags: ['fist', 'drill'], seq: 'tpl-melee-rush' }),
+      weapon({ id: 'qk-drill', name: 'Shoulder Drill', kind: 'melee', power: 2600, range: [1, 1], postMove: true, hit: 10, tags: ['fist', 'drill'], seq: 'tpl-melee-rush' }),
       weapon({ id: 'qk-rocks', name: 'Rockfall Volley', kind: 'ranged', power: 3000, range: [2, 5], postMove: false, hit: 5, ammo: 6, tags: ['solid'], seq: 'tpl-heavy-cannon', tier: 'heavy' }),
-      weapon({ id: 'qk-hammer', name: 'Bedrock Hammer', kind: 'melee', power: 3600, range: [1, 2], postMove: true, hit: 10, crit: 10, en: 20, fervor: 105, tags: ['fist', 'hammer'], seq: 'tpl-heavy-smash', tier: 'heavy' }),
+      weapon({ id: 'qk-hammer', name: 'Bedrock Hammer', kind: 'melee', power: 3300, range: [1, 2], postMove: true, hit: 10, crit: 10, en: 20, fervor: 105, tags: ['fist', 'hammer'], seq: 'tpl-heavy-smash', tier: 'heavy' }),
     ],
   }),
   machine({
     id: 'phantom', name: 'Astral-Phantom', series: 'C', size: 'M', heightM: 23, art: 'phantom',
-    hp: 24000, en: 220, armor: 1150, mobility: 90, targeting: 50, move: 7, flying: true, adapt: A('S', 'A', 'C', 'A'),
+    hp: 30000, en: 220, armor: 1150, mobility: 90, targeting: 50, move: 7, flying: true, adapt: A('S', 'A', 'C', 'A'),
     abilities: [{ kind: 'barrier', name: 'Umbral Veil', threshold: 1300, en: 15 }, { kind: 'regenEn', pct: 10 }],
     blurb: 'The Chimera\'s shadow. Two blades, two crescent rings, and a bearer who left the Astral world first.',
     weapons: [
@@ -163,14 +163,14 @@ export const MACHINES: Record<string, MachineDef> = Object.fromEntries([
   }),
   machine({
     id: 'drago', name: 'Drago-Volcanus', series: 'B', size: 'L', heightM: 52, art: 'drago',
-    hp: 27000, en: 300, armor: 1300, mobility: 60, targeting: 42, move: 5, adapt: A('B', 'S', 'B', 'A'),
+    hp: 22000, en: 300, armor: 1300, mobility: 60, targeting: 42, move: 5, adapt: A('B', 'S', 'B', 'A'),
     abilities: [{ kind: 'regenEn', pct: 10 }, { kind: 'regenHp', pct: 2 }],
     blurb: 'The seventh Titan, the one the others do not name. It woke when the signal was answered, and it woke wrong.',
     weapons: [
-      weapon({ id: 'dr-claw', name: 'Magma Claw', kind: 'melee', power: 3400, range: [1, 1], postMove: true, hit: 20, tags: ['fist', 'fire'], seq: 'tpl-melee-rush' }),
-      weapon({ id: 'dr-breath', name: 'Caldera Breath', kind: 'ranged', power: 3600, range: [1, 5], postMove: true, hit: 15, en: 20, tags: ['beam', 'fire'], seq: 'tpl-beam', tier: 'heavy', adapt: BEAM }),
-      weapon({ id: 'dr-mace', name: 'Meteor Mace', kind: 'melee', power: 4600, range: [1, 2], postMove: true, hit: 15, crit: 15, en: 30, fervor: 110, tags: ['fist', 'hammer', 'fire'], seq: 'tpl-heavy-smash', tier: 'heavy' }),
-      weapon({ id: 'dr-nova', name: 'Eruption Nova', kind: 'ranged', power: 3800, range: [1, 3], postMove: false, hit: 25, en: 60, fervor: 125, tags: ['fire'], area: { shape: 'burst', size: 1, width: 1, friendlyFire: false }, seq: 'tpl-area-barrage', tier: 'heavy', adapt: ALL_A }),
+      weapon({ id: 'dr-claw', name: 'Magma Claw', kind: 'melee', power: 2800, range: [1, 1], postMove: true, hit: 20, tags: ['fist', 'fire'], seq: 'tpl-melee-rush' }),
+      weapon({ id: 'dr-breath', name: 'Caldera Breath', kind: 'ranged', power: 3000, range: [1, 5], postMove: true, hit: 15, en: 20, tags: ['beam', 'fire'], seq: 'tpl-beam', tier: 'heavy', adapt: BEAM }),
+      weapon({ id: 'dr-mace', name: 'Meteor Mace', kind: 'melee', power: 3700, range: [1, 2], postMove: true, hit: 15, crit: 15, en: 30, fervor: 110, tags: ['fist', 'hammer', 'fire'], seq: 'tpl-heavy-smash', tier: 'heavy' }),
+      weapon({ id: 'dr-nova', name: 'Eruption Nova', kind: 'ranged', power: 3100, range: [1, 3], postMove: false, hit: 25, en: 60, fervor: 125, tags: ['fire'], area: { shape: 'burst', size: 1, width: 1, friendlyFire: false }, seq: 'tpl-area-barrage', tier: 'heavy', adapt: ALL_A }),
     ],
   }),
 ].map((m) => [m.id, m]));

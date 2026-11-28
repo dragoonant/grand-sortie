@@ -12,6 +12,15 @@ import { tplHeavySmash } from './tpl-heavy-smash';
 import { tplBladeDash } from './tpl-blade-dash';
 import { tplCarrierTurrets } from './tpl-carrier-turrets';
 import { tplAreaBarrage } from './tpl-area-barrage';
+import { halyardLash } from './halyard-lash';
+import { pendulumBreak } from './pendulum-break';
+import { crucibleFall } from './crucible-fall';
+import { thousandVoltRush } from './thousand-volt-rush';
+import { constellationRend } from './constellation-rend';
+import { fullBurst } from './full-burst';
+import { anvilCross } from './anvil-cross';
+import { keelCannon } from './keel-cannon';
+import { eclipseWaltz } from './eclipse-waltz';
 
 export type { SequenceDef };
 
@@ -20,6 +29,10 @@ export function registerSequence(def: SequenceDef): void { SEQUENCES[def.id] = d
 for (const s of [tplRifle, tplBurst, tplBeam, tplHeavyCannon, tplMissileSwarm, tplMeleeRush, tplHeavySmash, tplBladeDash, tplCarrierTurrets, tplAreaBarrage]) registerSequence(s);
 
 export const TEMPLATE_IDS = Object.keys(SEQUENCES);
+/** The bespoke sequences (signatures, combinations, carrier guns) named by the data. */
+export const BESPOKE = [halyardLash, pendulumBreak, crucibleFall, thousandVoltRush, constellationRend, fullBurst, anvilCross, keelCannon, eclipseWaltz];
+for (const s of BESPOKE) registerSequence(s);
+export const BESPOKE_IDS = BESPOKE.map((s) => s.id);
 
 const warned = new Set<string>();
 /** The template a weapon falls back to when its own sequence is not written yet. */

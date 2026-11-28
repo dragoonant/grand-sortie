@@ -27,6 +27,8 @@ export class Stage {
   /** Backdrop content per layer (cleared when the backdrop changes). */
   private readonly content = {} as Record<'sky' | 'far' | 'mid' | 'ground' | 'fore', Container>;
   readonly darken = new Sprite(Texture.WHITE);
+  /** Eclipse blackout: above the actors, under the front effects. */
+  readonly black = new Sprite(Texture.WHITE);
   private airDrop = 0;
   private space = false;
   private cache = new Map<string, BackdropArt>();
@@ -49,6 +51,11 @@ export class Stage {
         this.darken.tint = 0x000000; this.darken.alpha = 0;
         this.darken.position.set(-400, -400); this.darken.width = VIEW_W + 800; this.darken.height = VIEW_H + 800;
         this.world.addChild(this.darken);
+      }
+      if (n === 'actors') {
+        this.black.tint = 0x000000; this.black.alpha = 0;
+        this.black.position.set(-400, -400); this.black.width = VIEW_W + 800; this.black.height = VIEW_H + 800;
+        this.world.addChild(this.black);
       }
     }
     for (const n of ['sky', 'far', 'mid', 'ground', 'fore'] as const) {
@@ -160,7 +167,9 @@ export class Stage {
   }
 
   /** Writes the camera into every layer: screen = centre + (world - cam * p) * (1 + (zoom - 1) * p). */
-  applyCamera(cam: CamState, darken: number): void {
+  applyCamera(cam: CamState, darken: number, black = 0): void {
+    this.black.alpha = black;
+    this.black.visible = black > 0.002;
     this.world.rotation = cam.rot + cam.srot;
     for (const n of ORDER) {
       layerTransform(cam, PARALLAX[n], this.lt);

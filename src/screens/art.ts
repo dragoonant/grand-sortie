@@ -16,6 +16,7 @@ export function machinePicUrl(manifest: Manifest, machine: MachineDef | undefine
   return file ? assetUrl(file) : undefined;
 }
 
+/** `pilot` may be a pilot id; pass the pilot's `portrait` key when it has one (it wins over the id). */
 export function pilotPicUrl(manifest: Manifest, pilot: Id, expr = 'neutral'): string | undefined {
   const art = manifest.pilots[pilot];
   const file = art?.exprs[expr] ?? art?.exprs['neutral'];

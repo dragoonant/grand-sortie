@@ -17,6 +17,7 @@ declare global {
     __cut: {
       ready: boolean; duration: number; marks: Record<string, number>; t: number;
       apply(t: number): void; strip(n?: number): Promise<string>; params(): Record<string, string>;
+      fireCues(): string[]; audioKind: string;
       set(p: Record<string, string>): Promise<void>;
     };
   }
@@ -40,10 +41,11 @@ async function loadData(): Promise<GameData> {
   } catch (e) { console.warn('cutting room: src/data/index.ts not usable, using the dev roster', e); }
   return DEV_DATA;
 }
+let audioSource = 'stub';
 async function loadAudio(manifest: Manifest): Promise<AudioApi> {
   try {
     const mod = (await import('../audio/index')) as { createAudio?: () => AudioApi };
-    if (mod.createAudio) { const a = mod.createAudio(); await a.load(manifest.audio); return a; }
+    if (mod.createAudio) { const a = mod.createAudio(); await a.load(manifest.audio); audioSource = 'src/audio'; return a; }
   } catch (e) { console.warn('cutting room: src/audio/index.ts not usable, audio is silent', e); }
   return createStubAudio();
 }
@@ -58,7 +60,7 @@ async function main(): Promise<void> {
   const first = machines[0]?.id ?? '';
   const second = machines.find((m) => m.size !== 'XL' && m.id !== first)?.id ?? first;
   const st: State = {
-    seq: q.get('seq') ?? 'tpl-beam', weapon: q.get('weapon') ?? '', att: q.get('att') ?? first, def: q.get('def') ?? second,
+    seq: q.get('seq') ?? (q.has('weapon') ? '' : 'tpl-beam'), weapon: q.get('weapon') ?? '', att: q.get('att') ?? first, def: q.get('def') ?? second,
     outcome: (q.get('outcome') as State['outcome']) ?? 'hit', kill: b('kill', false), crit: b('crit', false),
     env: (q.get('env') as State['env']) ?? 'ground', backdrop: q.get('backdrop') ?? 'plains', length: (q.get('length') as State['length']) ?? 'full',
     rf: b('rf', false), side: (q.get('side') as State['side']) ?? 'player', seed: Number(q.get('seed') ?? 1), take: q.get('take') ?? '',
@@ -140,7 +142,7 @@ async function main(): Promise<void> {
   const writeUrl = () => {
     const p = new URLSearchParams();
     const put = (k: string, v: string | number | boolean, d: string | number | boolean) => { if (v !== d) p.set(k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v)); };
-    p.set('seq', st.seq); put('weapon', st.weapon, ''); p.set('att', st.att); p.set('def', st.def); p.set('outcome', st.outcome);
+    put('seq', st.seq, ''); put('weapon', st.weapon, ''); p.set('att', st.att); p.set('def', st.def); p.set('outcome', st.outcome);
     p.set('kill', st.kill ? '1' : '0'); put('crit', st.crit, false); put('side', st.side, 'player'); put('env', st.env, 'ground');
     put('backdrop', st.backdrop, 'plains'); put('length', st.length, 'full'); put('rf', st.rf, false); put('seed', st.seed, 1);
     put('take', st.take, ''); put('counter', st.counter, false); put('sup', st.sup, ''); put('cover', st.cover, ''); put('stepped', st.stepped, false);
@@ -172,7 +174,7 @@ async function main(): Promise<void> {
         shake: st.shake, seed: st.seed, counter: st.counter, support: st.sup || undefined, cover: st.cover || undefined,
       });
       const ids = Object.values(req.units);
-      await scene.preload(ids.map((u) => data.machines[u.machine]?.art ?? ''), ids.map((u) => u.pilot), [st.backdrop]);
+      await scene.preload(ids.map((u) => data.machines[u.machine]?.art ?? ''), ids.flatMap((u) => [u.pilot, ...u.subPilots]), [st.backdrop]);
       if (my !== building) return;
       scene.renderer.warmMachines(ids.map((u) => data.machines[u.machine]).filter((m) => !!m) as never);
       clip = scene.buildWith(req, { seqOverride: st.seq || undefined, ...(st.take !== '' ? { take: Number(st.take) } : {}), stepped: st.stepped });
@@ -245,17 +247,19 @@ async function main(): Promise<void> {
     if (!clip) return '';
     const was = st.t;
     const times = new Map<number, string>();
-    for (let i = 0; i < n; i++) times.set(Number(((clip.duration * i) / (n - 1)).toFixed(3)), '');
-    for (const [k, t] of Object.entries(clip.marks)) times.set(Number(t.toFixed(3)), k);
+    // the sequence span (first beat to its end) when known, else the whole clip
+    const from = clip.marks.beat0 ?? 0, to = clip.marks['beat0.end'] ?? clip.duration;
+    for (let i = 0; i < n; i++) times.set(Number((from + ((to - from) * (i + 0.5)) / n).toFixed(3)), '');
+    for (const [k, t] of Object.entries(clip.marks)) if (t >= from && t <= to && /release|impact/.test(k)) times.set(t + 0.001, k.replace(/^beat0\./, ''));
     const list = [...times.entries()].sort((a, c) => a[0] - c[0]);
-    const cols = 6, tw = 384, th = 216, pad = 6, lab = 22;
+    const cols = 5, tw = 480, th = 270, pad = 6, lab = 22;
     const rows = Math.ceil(list.length / cols);
     const sheet = document.createElement('canvas');
     sheet.width = cols * (tw + pad) + pad; sheet.height = rows * (th + lab + pad) + pad + 30;
     const g = sheet.getContext('2d') as CanvasRenderingContext2D;
     g.fillStyle = '#0b0d11'; g.fillRect(0, 0, sheet.width, sheet.height);
     g.fillStyle = '#5fe0d8'; g.font = 'bold 16px Arial';
-    g.fillText(`${st.seq || 'weapon seq'}  ${st.att} > ${st.def}  ${st.outcome}${st.kill ? ' kill' : ''}  ${st.length}${st.rf ? ' reduced-flash' : ''}  seed ${st.seed}`, pad, 21);
+    g.fillText(`${st.seq || (data.machines[st.att]?.weapons.find((w) => w.id === st.weapon)?.seq ?? 'weapon')}  ${st.weapon}  ${st.att} > ${st.def}  ${st.outcome}${st.kill ? ' kill' : ''}  ${st.length}${st.rf ? ' reduced-flash' : ''}  seed ${st.seed}`, pad, 21);
     const cw = app.canvas.width, ch = app.canvas.height;
     // the logical 16:9 frame inside the canvas
     const fh = Math.min(ch, (cw * 9) / 16), fy = (ch - fh) / 2;
@@ -281,6 +285,15 @@ async function main(): Promise<void> {
     ready: false, duration: 0, marks: {}, t: 0,
     apply: (t: number) => { st.paused = true; syncPlay(); showFrame(t); app.renderer.render(app.stage); },
     strip,
+    /** Fires every cue of the clip through the audio module (as playback would) and returns any errors. */
+    fireCues: () => {
+      const errs: string[] = [];
+      if (!clip) return errs;
+      audio.unlock();
+      for (const c of clip.data.cues) { try { fireCue(audio, c); } catch (e) { errs.push(`${c.kind}:${c.name}: ${(e as Error).message}`); } }
+      return errs;
+    },
+    audioKind: audioSource,
     params: () => Object.fromEntries(new URLSearchParams(location.search)),
     set: async (p) => {
       for (const [k, v] of Object.entries(p)) {

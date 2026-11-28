@@ -1,5 +1,5 @@
 // BRD-3: unit standees and sprites. Unit views never take pointer events (rule 25).
-import { Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
+import { ColorMatrixFilter, Container, Graphics, Sprite, Text, type Texture } from 'pixi.js';
 import type { MachineDef, Side } from '../engine/types';
 
 export const PLAYER_COL = 0x2fd1c5;
@@ -101,6 +101,8 @@ export class UnitView {
   private grey: Container | null = null;
   private bar = new Graphics();
   private crown: Graphics | null = null;
+  private chip = new Graphics();
+  private doneFilter: ColorMatrixFilter | null = null;
   private lab: Text | null = null;
   private hpShown: number;
   hpTarget: number;
@@ -137,14 +139,7 @@ export class UnitView {
       const k = Math.min(H / init.tex.height, this.kind === 'carrier' ? (TILE * 4.6) / init.tex.width : Infinity);
       s.scale.set(k);
       this.art.addChild(s);
-      const gs = new Sprite(init.tex);
-      gs.anchor.set(init.feet[0], init.feet[1]);
-      gs.scale.set(k);
-      gs.tint = 0x777777;
-      gs.alpha = 0.7;
-      gs.visible = false;
-      this.grey = gs;
-      this.body.addChild(s, gs);
+      this.body.addChild(s);
     } else {
       const wide = this.kind === 'carrier' ? 1 : 1;
       const g = new Graphics();
@@ -164,7 +159,7 @@ export class UnitView {
       this.lab = lab;
       this.body.addChild(lab);
     }
-    this.root.addChild(this.shadow, this.ring, this.body, this.bar);
+    this.root.addChild(this.shadow, this.ring, this.body, this.bar, this.chip);
     if (init.boss) {
       const c = new Graphics();
       const top = -H - (this.kind === 'flyer' ? 8 : 4);
@@ -175,6 +170,16 @@ export class UnitView {
     this.drawShadow();
     this.redrawBar();
     this.setFacing(1);
+  }
+
+  /** A small check chip beside the unit once it has acted. */
+  private drawChip(on: boolean): void {
+    const c = this.chip;
+    c.clear();
+    if (!on) return;
+    const x = 40, y = -Math.min(this.H * 0.5, 80) - this.lift;
+    c.circle(x, y, 11).fill(0x14161d).stroke({ width: 2, color: 0xf1e9d2 });
+    c.moveTo(x - 5, y).lineTo(x - 1.5, y + 4).lineTo(x + 5.5, y - 4).stroke({ width: 2.5, color: 0x2fd1c5, cap: 'round', join: 'round' });
   }
 
   private drawRing(col: number): void {
@@ -199,9 +204,23 @@ export class UnitView {
   setDone(done: boolean): void {
     if (this.done === done) return;
     this.done = done;
-    const first = this.body.children[0];
-    if (first) first.visible = !done;
-    if (this.grey) this.grey.visible = done;
+    if (this.grey) {
+      // standee: swap to the grey silhouette
+      const first = this.body.children[0];
+      if (first) first.visible = !done;
+      this.grey.visible = done;
+    } else if (done) {
+      // art: drained of colour and a step darker
+      const f = new ColorMatrixFilter();
+      f.desaturate();
+      f.brightness(0.78, true);
+      this.doneFilter = f;
+      this.body.filters = [f];
+    } else {
+      this.body.filters = [];
+      this.doneFilter = null;
+    }
+    this.drawChip(done);
     if (this.lab) this.lab.alpha = done ? 0.55 : 1;
     this.drawRing(done ? 0x7d7f86 : this.side === 'player' ? PLAYER_COL : ENEMY_COL);
   }

@@ -56,6 +56,7 @@ export interface AppState {
   captions: Caption[];
   confirm: Confirm | null;
   settingsOpen: boolean;
+  hint: { id: string; text: string; sticky: boolean } | null;
   creditsOpen: boolean;
   threat: boolean;
   hover: Pos | null;
@@ -82,6 +83,7 @@ export const useStore = create<AppState>(() => ({
   captions: [],
   confirm: null,
   settingsOpen: false,
+  hint: null,
   creditsOpen: false,
   threat: false,
   hover: null,

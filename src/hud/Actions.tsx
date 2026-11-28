@@ -1,4 +1,5 @@
 // ACT-2..4: the action menu, weapon list, area aim, command menu and target prompts.
+import { useRef } from 'react';
 import { DATA, engine, machineOf, onMap, unitById } from '../app/runtime';
 import { S, useStore } from '../app/store';
 import {
@@ -7,7 +8,9 @@ import {
 } from '../app/ui';
 import type { Unit } from '../engine/types';
 import { audio } from '../app/runtime';
-import { Anchored, KeyHint } from './common';
+import { Anchored, KeyHint, useDock } from './common';
+
+const DIR_LABEL = ['Up-right', 'Down-right', 'Down-left', 'Up-left'] as const;
 
 interface Entry { id: string; label: string; enabled: boolean; reason?: string; run(): void }
 
@@ -113,6 +116,8 @@ export function WeaponList({ unit }: { unit: string }) {
 export function AimPanel({ unit, weapon, dir, at }: { unit: string; weapon: string; dir: 0 | 1 | 2 | 3 | null; at: { x: number; y: number } | null }) {
   const g = useStore((s) => s.game);
   const u = unitById(g, unit);
+  const dock = useRef<HTMLDivElement>(null);
+  useDock(dock, null, null);
   if (!g || !u) return null;
   const def = machineOf(u).weapons.find((w) => w.id === weapon);
   const choices = areaChoices(unit, weapon);
@@ -123,7 +128,7 @@ export function AimPanel({ unit, weapon, dir, at }: { unit: string; weapon: stri
   const friends = inArea.filter((x) => x.side === u.side);
   const ready = dir !== null || !!at;
   return (
-    <div className="panel bottom-panel bracket aim">
+    <div ref={dock} className="panel bottom-panel bracket aim">
       <div className="panel-title">{def?.name ?? weapon}</div>
       <p className="dim">{ready ? '' : isLine ? 'Tap a direction on the board.' : 'Tap a tile in range to place the blast.'}</p>
       {ready && (
@@ -131,6 +136,14 @@ export function AimPanel({ unit, weapon, dir, at }: { unit: string; weapon: stri
           {foes.length > 0 ? <>Hits <b className="num">{foes.length}</b>: {foes.map((f) => machineOf(f).name).join(', ')}.</> : 'No enemy in the area.'}
           {friends.length > 0 && <span className="warn"> Friendly fire: {friends.map((f) => machineOf(f).name).join(', ')}.</span>}
         </p>
+      )}
+      {isLine && (
+        <div className="row dirs" role="group" aria-label="Direction">
+          {choices.map((c) => c.dir !== undefined && (
+            <button key={c.dir} type="button" className={`btn small ${dir === c.dir ? 'primary' : ''}`} aria-pressed={dir === c.dir}
+              onClick={() => { audio.sfx('ui-select'); setStep({ k: 'aim', unit, weapon, dir: c.dir ?? null, at: null }); }}>{DIR_LABEL[c.dir]}</button>
+          ))}
+        </div>
       )}
       <div className="row">
         <button type="button" className="btn primary" data-primary="true" disabled={!ready || foes.length === 0} onClick={() => fireArea()}>Fire <KeyHint k="Enter" /></button>
@@ -156,9 +169,9 @@ export function CommandMenu({ unit }: { unit: string }) {
             {list.filter((c) => c.pilot === p).map((c) => {
               const def = DATA.commands[c.command];
               return (
-                <button key={c.command} type="button" className={`menu-btn cmd ${c.usable ? '' : 'off'}`} aria-disabled={!c.usable}
+                <button key={c.command} type="button" className={`menu-btn hcmd ${c.usable ? '' : 'off'}`} aria-disabled={!c.usable}
                   onClick={() => { if (c.usable) useCommand(unit, { pilot: p, command: c.command, target: def?.target ?? 'self', targets: c.targets }); else audio.sfx('ui-error'); }}>
-                  <span className="w-name">{def?.name ?? c.command}<i className="cost num">{c.cost}</i></span>
+                  <span className="w-name">{def?.name ?? c.command}<i className="cost num">{c.cost}</i>{def && def.target !== 'self' && <i className="tag">{def.target === 'ally' ? 'PICK ALLY' : 'PICK ENEMY'}</i>}</span>
                   <span className="w-stats">{def?.text ?? ''}</span>
                   {!c.usable && c.reason && <small>{c.reason}</small>}
                 </button>
@@ -176,6 +189,8 @@ export function CommandMenu({ unit }: { unit: string }) {
 export function TargetBar() {
   const g = useStore((s) => s.game);
   const step = useStore((s) => s.step);
+  const dock = useRef<HTMLDivElement>(null);
+  useDock(dock, null, null);
   if (!g) return null;
   let text = '';
   let chips: { id: string; label: string; run(): void }[] = [];
@@ -196,7 +211,7 @@ export function TargetBar() {
     default: return null;
   }
   return (
-    <div className="panel bottom-panel bracket targetbar">
+    <div ref={dock} className="panel bottom-panel bracket targetbar">
       <div className="panel-title">{text}</div>
       {chips.length > 0 && <div className="chips">{chips.map((c) => <button key={c.id} type="button" className="chip-btn plain" onClick={c.run}>{c.label}</button>)}</div>}
       <button type="button" className="btn small" onClick={back}>Back <KeyHint k="Esc" /></button>
@@ -218,7 +233,7 @@ export function LaunchList({ unit }: { unit: string }) {
             <button key={d.id} type="button" className={`menu-btn ${ok ? '' : 'off'}`} aria-disabled={!ok}
               onClick={() => { if (ok) { audio.sfx('ui-confirm'); setStep({ k: 'launchTile', unit, docked: d.id }); } else audio.sfx('ui-error'); }}>
               <span>{machineOf(d).name}</span>
-              <small>{ok ? `${DATA.pilots[d.pilot]?.name ?? d.pilot}, HP ${Math.round(d.hp)}` : 'Cannot launch now'}</small>
+              <small className={ok ? 'info' : ''}>{ok ? `${DATA.pilots[d.pilot]?.name ?? d.pilot}, HP ${Math.round(d.hp)}` : 'Cannot launch now'}</small>
             </button>
           );
         })}

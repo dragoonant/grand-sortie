@@ -144,3 +144,22 @@ STORY = {
     "caldera-night": PAINT + "The floor of a volcanic crater at night: a ring of ancient broken stone pillars around seven empty stone pedestals, lava glowing in cracks, embers in the air.",
     "title": "gsf1 style, a dramatic wide illustration: a huge armoured fighting machine in dark rust-brown and black iron with glowing orange furnace grilles and a two-headed hammer stands on the left, a lean slate grey and orange machine with cable winch forearms stands on the right, both seen from behind looking up at an impossibly tall thin cable rising into a dawn sky, a carrier ship hovering in the distance, no text.",
 }
+
+# Map tile textures: square, top-down, seamless, drawn in the same flat painted look as the backdrops.
+TILE = ("A top-down orthographic view of one square patch of {what}, filling the whole frame edge to edge, uniform and evenly "
+        "distributed across the whole frame with no central feature, no border, no vignette and no path, flat even lighting with no "
+        "cast shadows and no perspective, painted with flat colours and clean shapes like a background for an animated series, "
+        "a square seamless game texture, no text.")
+TILES = {
+    "plain": "short green grass with small patches of bare earth",
+    "road": "dark grey asphalt with fine cracks and faint tyre marks",
+    "forest": "dense dark green tree canopy seen from above",
+    "city": "grey concrete rooftops with small vents and roof hatches",
+    "ruin": "broken concrete rubble and twisted rebar on scorched ground",
+    "mountain": "rough grey-brown bare rock with sharp ridges",
+    "water": "calm blue sea water with small soft ripples",
+    "base": "a steel deck plate landing pad with painted yellow hazard lines",
+    "wall": "a solid slab of dark basalt blocks",
+    "space": "deep black space with a few faint stars",
+    "debris": "scattered scrap metal fragments on dark ground",
+}

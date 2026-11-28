@@ -61,9 +61,9 @@ export const PROP_DEFAULTS: Omit<ActorProps, 'x' | 'y' | 'z'> = {
 export type FxName =
   | 'muzzle' | 'tracer' | 'beam' | 'missile' | 'slash' | 'thrust' | 'explosion' | 'spark' | 'dust'
   | 'shockwave' | 'charge' | 'barrier' | 'thruster' | 'lightning' | 'ring' | 'cable' | 'ink' | 'smoke'
-  | 'debris' | 'glitch';
+  | 'debris' | 'glitch' | 'crescent';
 export const FX_NAMES: FxName[] = ['muzzle', 'tracer', 'beam', 'missile', 'slash', 'thrust', 'explosion', 'spark', 'dust', 'shockwave',
-  'charge', 'barrier', 'thruster', 'lightning', 'ring', 'cable', 'ink', 'smoke', 'debris', 'glitch'];
+  'charge', 'barrier', 'thruster', 'lightning', 'ring', 'cable', 'ink', 'smoke', 'debris', 'glitch', 'crescent'];
 
 export interface FxOpts {
   at?: Where;
@@ -105,6 +105,14 @@ export interface FxOpts {
   ground?: boolean;
   /** Strength 0..1 for screen-space or distortion effects. */
   strength?: number;
+  /** Values over the effect's local time, as [tLocal, value] keys (linear between keys):
+   *  cable: slack 0..1 (droop), vib px (vibration amplitude), retract 0..1 (reeled back to the source);
+   *  crescent: rad (radius multiplier), alpha; beam: width multiplier. */
+  curve?: Record<string, [number, number][]>;
+  /** Run on output time instead of world time (hit-stop and slow motion do not touch it). */
+  clock?: 'output';
+  /** Ink: world seconds the stroke hangs before it bursts. */
+  hang?: number;
 }
 
 export interface NumKey { t0: number; t1: number; from: number; to: number; ease: Ease }
@@ -123,7 +131,7 @@ export interface CamFollow { t0: number; t1: number; actor: Id; lag: number; dx:
 export interface ShakeEv { t0: number; dur: number; amp: number; freq: number; decay: boolean; seed: number }
 export interface FxInst { id: number; name: FxName; t0: number; /** fx-world time of t0 */ w0: number; dur: number; /** output time when it ends */ t1: number; opts: FxOpts; seed: number; layer: 'back' | 'front' }
 
-export type OverlayKind = 'cutin' | 'title' | 'speed' | 'focus' | 'bubble' | 'caption' | 'number' | 'card' | 'plate';
+export type OverlayKind = 'cutin' | 'title' | 'speed' | 'focus' | 'bubble' | 'caption' | 'number' | 'card' | 'plate' | 'counter';
 export interface CutinData { pilot: Id; name: string; series: string; side: Side; expr: string; from: 'left' | 'right'; text: string | null; big: boolean; slot: number; slots: number }
 export interface OverlayInst {
   kind: OverlayKind; t0: number; dur: number; seed: number;
@@ -134,6 +142,7 @@ export interface OverlayInst {
   number?: { actor: Id; text: string; crit: boolean; label: boolean; color: string };
   card?: { lines: string[] };
   plate?: { side: Side; text: string };
+  counter?: { value: number; label: string };
 }
 
 export interface FlashEv { t0: number; dur: number; color: string; peak: number }
@@ -163,7 +172,7 @@ export interface ClipData {
   shakes: ShakeEv[];
   fx: FxInst[];
   overlays: OverlayInst[];
-  screen: { letterbox: NumTrack; darken: NumTrack; fade: NumTrack; flashes: FlashEv[]; impacts: ImpactEv[]; blur: PulseEv[] };
+  screen: { letterbox: NumTrack; darken: NumTrack; fade: NumTrack; black: NumTrack; flashes: FlashEv[]; impacts: ImpactEv[]; blur: PulseEv[] };
   hud: HudTracks;
   cues: AudioCueT[];
   /** Actors (hit-stop freezes them completely). */
@@ -187,6 +196,8 @@ export interface SeqCtx {
   rand(): number;
   line(kind: LineKind): string | null;
   defLine(kind: LineKind): string | null;
+  /** A line for any pilot in the scene (partners, crew), with this weapon and matchup. */
+  lineOf(pilot: PilotDef, kind: LineKind): string | null;
   /** beat.damage / beat.maxHp, 0..1 */
   ratio: number;
   /** Alternate camera take chosen for this run (0-based). */
@@ -197,11 +208,13 @@ export interface SeqCtx {
   /** Extra struck units of an area attack (the director stages their cuts after the sequence). */
   area: ActorRef[];
 }
-export type SeqTier = 'standard' | 'heavy' | 'signature' | 'partner' | 'combination';
+export type SeqTier = 'standard' | 'heavy' | 'signature' | 'partner' | 'combination' | 'carrier';
 export const TIER_BOUNDS: Record<SeqTier, { full: [number, number]; short: [number, number] }> = {
   standard: { full: [5, 8], short: [1.5, 3] },
   heavy: { full: [9, 14], short: [2.2, 4.2] },
   signature: { full: [16, 26], short: [4, 6.5] },
   partner: { full: [14, 20], short: [4, 6.5] },
   combination: { full: [24, 40], short: [6, 9] },
+  /** The firing part of a carrier area weapon, before the director's cuts to struck units. */
+  carrier: { full: [12, 17], short: [3, 6.5] },
 };

@@ -1,11 +1,12 @@
 // HUD-1..6: the broadcast graphics laid over the board.
 import { useEffect, useState } from 'react';
 import { FLAGS } from '../app/flags';
-import { audio, board, machineOf, onMap, stageOf, statsOf } from '../app/runtime';
-import { set, useStore } from '../app/store';
-import { canAct, endPhaseFlow, selectUnit, toggleThreat } from '../app/ui';
+import { dismissHint } from '../app/hints';
+import { audio, board, machineOf, onMap, stageOf, statsOf, unitById } from '../app/runtime';
+import { caption, set, useStore } from '../app/store';
+import { canAct, endPhaseFlow, legalOf, selectUnit, setStep, toggleThreat } from '../app/ui';
 import { ActionMenu, AimPanel, CommandMenu, LaunchList, TargetBar, WeaponList } from './Actions';
-import { KeyHint, Meter, useNarrow } from './common';
+import { KeyHint, Meter, Tip, useNarrow } from './common';
 import { ForecastPanel } from './Forecast';
 import { ResponsePrompt } from './Response';
 import { UnitCard } from './UnitCard';
@@ -62,17 +63,34 @@ function Roster() {
       <ul>
         {mine.map((u) => {
           const st = statsOf(g, u.id);
+          const docked = u.dockedIn !== null;
+          const carrier = docked ? unitById(g, u.dockedIn) : undefined;
+          const click = (): void => {
+            if (docked) {
+              // A docked machine launches from its carrier: open the carrier's Launch list.
+              if (!carrier || !onMap(carrier)) return;
+              board().focus(carrier.pos);
+              if (!canAct()) { audio.sfx('ui-select'); return; }
+              selectUnit(carrier.id);
+              if (carrier.done) caption(`${machineOf(carrier).name} has already acted.`, 'error');
+              else if (legalOf('launch', carrier.id).length === 0) caption('No free tile beside the carrier to launch onto.', 'error');
+              else setStep({ k: 'launch', unit: carrier.id });
+              return;
+            }
+            if (!onMap(u)) return;
+            board().focus(u.pos);
+            if (canAct()) selectUnit(u.id); else audio.sfx('ui-select');
+          };
+          const row = (
+            <button type="button" className={`roster-row ${u.done && g.phase === 'player' ? 'done' : ''} ${docked ? 'docked' : ''}`} onClick={click}>
+              <span className="r-name">{machineOf(u).name}</span>
+              <span className="r-hp"><Meter value={u.hp} max={st.maxHp} kind="hp" /></span>
+              <span className="r-tick" aria-label={docked ? 'docked' : u.done ? 'done' : 'ready'}>{docked ? 'D' : u.done ? '✓' : ''}</span>
+            </button>
+          );
           return (
             <li key={u.id}>
-              <button type="button" className={`roster-row ${u.done && g.phase === 'player' ? 'done' : ''}`} onClick={() => {
-                if (!onMap(u)) return;
-                board().focus(u.pos);
-                if (canAct()) selectUnit(u.id); else audio.sfx('ui-select');
-              }}>
-                <span className="r-name">{machineOf(u).name}</span>
-                <span className="r-hp"><Meter value={u.hp} max={st.maxHp} kind="hp" /></span>
-                <span className="r-tick" aria-label={u.dockedIn ? 'docked' : u.done ? 'done' : 'ready'}>{u.dockedIn ? 'D' : u.done ? '✓' : ''}</span>
-              </button>
+              {docked ? <Tip passive className="row-tip" tip={<><b>Docked</b>{carrier ? <> in the {machineOf(carrier).name}.</> : '.'}<br />Click to open its Launch list.</>}>{row}</Tip> : row}
             </li>
           );
         })}
@@ -83,10 +101,18 @@ function Roster() {
 
 function CaptionFeed() {
   const caps = useStore((s) => s.captions);
+  const hint = useStore((s) => s.hint);
   const last = caps.slice(-3);
   return (
     <div className="captions" aria-live="polite">
       {last.map((c) => <div key={c.id} className={`lower-third cap ${c.tone}`}>{c.text}</div>)}
+      {hint && (
+        <div className="lower-third cap hint-bar" role="status" data-hint={hint.id}>
+          <span className="hint-tag">TIP</span>
+          <span className="hint-text">{hint.text}</span>
+          <button type="button" className="hint-x" aria-label="Dismiss tip" onClick={dismissHint}>×</button>
+        </div>
+      )}
     </div>
   );
 }

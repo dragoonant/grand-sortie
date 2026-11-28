@@ -1,13 +1,13 @@
 // FC-1..5: the forecast panel, a split caption with both pilots.
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { DATA, audio, engine, legal, machineOf, unitById } from '../app/runtime';
 import { setStep, back, confirmForecast } from '../app/ui';
 import { useStore } from '../app/store';
 import type { Action, BeatForecast, Unit } from '../engine/types';
-import { Dropdown, KeyHint, Portrait, useNarrow } from './common';
+import { Dropdown, KeyHint, Portrait, useDock, useNarrow } from './common';
 
-function Side({ u, title, weapon, fc, hpAfter, lethal, cost, tone, note }: {
-  u: Unit; title: string; weapon: string | null; fc: BeatForecast | null; hpAfter: number; lethal: boolean; cost: string; tone: 'player' | 'enemy'; note?: string;
+function Side({ u, title, weapon, fc, hpAfter, lethal, cost, tone, note, expr }: {
+  u: Unit; title: string; weapon: string | null; fc: BeatForecast | null; hpAfter: number; lethal: boolean; cost: string; tone: 'player' | 'enemy'; note?: string; expr: 'neutral' | 'shout' | 'hurt';
 }) {
   const m = machineOf(u);
   const pilot = DATA.pilots[u.pilot];
@@ -15,7 +15,7 @@ function Side({ u, title, weapon, fc, hpAfter, lethal, cost, tone, note }: {
   return (
     <div className={`fc-side ${tone}`}>
       <div className="fc-who">
-        <Portrait pilot={u.pilot} name={pilot?.name ?? u.pilot} size={narrow ? 40 : 64} tone={tone} />
+        <Portrait pilot={u.pilot} name={pilot?.name ?? u.pilot} size={narrow ? 44 : 76} tone={tone} expr={expr} />
         <div>
           <div className="fc-role dim">{title}</div>
           <div className="fc-machine">{m.name}</div>
@@ -29,12 +29,11 @@ function Side({ u, title, weapon, fc, hpAfter, lethal, cost, tone, note }: {
       {fc && weapon ? (
         <div className="fc-nums">
           <div className="fc-weapon">{weapon}</div>
-          <div className="fc-grid">
-            <span>HIT</span><b className="num">{fc.hit}%</b>
-            <span>DMG</span><b className="num">{fc.damage}</b>
-            <span>CRIT</span><b className="num">{fc.crit}%</b>
-            <span>COST</span><b className="num">{cost}</b>
+          <div className="fc-key">
+            <div><small>HIT</small><b className="num hit">{fc.hit}%</b></div>
+            <div><small>DAMAGE</small><b className="num dmg">{fc.damage}</b></div>
           </div>
+          <div className="fc-minor"><span>CRIT<b className="num">{fc.crit}%</b></span><span>COST<b className="num">{cost}</b></span></div>
           {fc.barrier && <div className="dim">Barrier may absorb this.</div>}
         </div>
       ) : (
@@ -48,6 +47,7 @@ export function ForecastPanel() {
   const g = useStore((s) => s.game);
   const step = useStore((s) => s.step);
   const [why, setWhy] = useState(false);
+  const dock = useRef<HTMLDivElement>(null);
   const st = step.k === 'forecast' ? step : null;
 
   const data = useMemo(() => {
@@ -65,9 +65,9 @@ export function ForecastPanel() {
     }
   }, [g, st?.unit, st?.weapon, st?.target, st?.support]);
 
-  if (!g || !st || !data) return null;
-  const a = unitById(g, st.unit), d = unitById(g, st.target);
-  if (!a || !d) return null;
+  const a = g && st ? unitById(g, st.unit) : undefined, d = g && st ? unitById(g, st.target) : undefined;
+  useDock(dock, a?.pos, d?.pos);
+  if (!g || !st || !data || !a || !d) return null;
   const { fc, sups } = data;
   const wDef = machineOf(a).weapons.find((w) => w.id === st.weapon);
   const cDef = fc.counter ? machineOf(d).weapons.find((w) => w.id === fc.counter!.weapon) : undefined;
@@ -83,11 +83,11 @@ export function ForecastPanel() {
   const supW = supUnit ? machineOf(supUnit).weapons.find((w) => w.id === fc.support!.weapon) : undefined;
 
   return (
-    <div className="panel bottom-panel bracket forecast">
+    <div ref={dock} className="panel bottom-panel bracket forecast">
       <div className="fc-split">
-        <Side u={a} title="ATTACKER" weapon={wDef?.name ?? st.weapon} fc={fc.attack} hpAfter={aAfter} lethal={fc.counter ? a.hp - fc.counter.damage <= 0 : false} cost={cost} tone={a.side} />
+        <Side u={a} title="ATTACKER" weapon={wDef?.name ?? st.weapon} fc={fc.attack} hpAfter={aAfter} lethal={fc.counter ? a.hp - fc.counter.damage <= 0 : false} cost={cost} tone={a.side} expr={fc.counter && a.hp - fc.counter.damage <= 0 ? 'hurt' : 'shout'} />
         <div className="fc-vs">VS</div>
-        <Side u={d} title={fc.counter ? 'CAN COUNTER WITH' : 'DEFENDER'} weapon={cDef?.name ?? null} fc={fc.counter} hpAfter={dAfter} lethal={lethal} cost={cDef ? `${cDef.en} EN` : ''} tone={d.side}
+        <Side u={d} title={fc.counter ? 'CAN COUNTER WITH' : 'DEFENDER'} weapon={cDef?.name ?? null} fc={fc.counter} hpAfter={dAfter} lethal={lethal} cost={cDef ? `${cDef.en} EN` : ''} tone={d.side} expr={lethal ? 'hurt' : 'neutral'}
           note={`${fc.response === 'none' ? 'Cannot counter' : 'No counter'}`} />
       </div>
       <div className="fc-support">

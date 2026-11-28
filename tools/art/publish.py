@@ -164,8 +164,27 @@ def publish_story(manifest):
         print("story", sid)
 
 
+def publish_tiles(manifest):
+    """Square tile textures: flattened (uneven lighting divided out), made seamless, 256 px."""
+    os.makedirs(f"{OUT}/tiles", exist_ok=True)
+    for f in sorted(glob.glob(f"{SRC}/tiles/*.png")):
+        tid = os.path.splitext(os.path.basename(f))[0]
+        if "-s" in tid:
+            continue
+        a = np.asarray(Image.open(f).convert("RGB").resize((512, 512), Image.LANCZOS)).astype(np.float32)
+        low = ndimage.gaussian_filter(a, (90, 90, 0))
+        a = np.clip(a / np.maximum(low, 1) * low.mean(axis=(0, 1)), 0, 255)       # flatten
+        half = np.roll(a, (256, 256), axis=(0, 1))                                 # blend with the half-offset copy toward the edges
+        yy, xx = np.mgrid[0:512, 0:512]
+        w = np.clip(np.maximum(np.abs(yy - 255.5), np.abs(xx - 255.5)) / 255.5 * 2.2 - 1.0, 0, 1)[..., None]
+        a = a * (1 - w) + half * w
+        Image.fromarray(a.astype(np.uint8)).resize((256, 256), Image.LANCZOS).save(f"{OUT}/tiles/{tid}.webp", quality=88, method=6)
+        manifest["tiles"][tid] = f"tiles/{tid}.webp"
+        print("tile", tid)
+
+
 def main():
-    what = set(sys.argv[1:]) or {"units", "pilots", "backdrops", "story"}
+    what = set(sys.argv[1:]) or {"units", "pilots", "backdrops", "story", "tiles"}
     mp = f"{OUT}/manifest.json"
     manifest = {"units": {}, "pilots": {}, "backdrops": {}, "tiles": {}, "ui": {}, "story": {}, "audio": {"music": {}, "sfx": {}, "voice": {}}}
     if os.path.exists(mp):
@@ -179,6 +198,8 @@ def main():
         publish_backdrops(manifest)
     if "story" in what:
         publish_story(manifest)
+    if "tiles" in what:
+        publish_tiles(manifest)
     ap = "tools/audio/audio-manifest.json"
     if os.path.exists(ap):
         manifest["audio"] = json.load(open(ap, encoding="utf-8"))

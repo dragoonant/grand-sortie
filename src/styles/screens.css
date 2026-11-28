@@ -212,7 +212,7 @@
 
 /* ======================= story ======================= */
 .sty { cursor: pointer; z-index: 8; }
-.sty-shake { position: absolute; inset: 0; }
+.sty-shake { position: absolute; inset: 0; display: flex; flex-direction: column; }
 .sty-shake.go { animation: sty-shake .38s linear; }
 @keyframes sty-shake { 0%, 100% { transform: none; } 15% { transform: translate(-1.2%, .8%); } 35% { transform: translate(1%, -.9%); } 55% { transform: translate(-.7%, .5%); } 75% { transform: translate(.5%, -.3%); } }
 .sty-bg { position: absolute; inset: 0; background: var(--panel-2); }
@@ -221,12 +221,12 @@
 .sty-bgfill span { font-family: var(--display); font-weight: 900; font-size: 3em; letter-spacing: .1em; text-transform: uppercase; color: var(--rule); line-height: 1.1; padding-bottom: 20%; }
 .sty-bgfill small { font-weight: 500; font-size: .45em; letter-spacing: .3em; }
 .sty-vignette { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 12, 16, .85), rgba(11, 12, 16, 0) 55%); }
-.sty-cast { position: absolute; inset: 0 0 0 0; pointer-events: none; }
-.sty-who { position: absolute; bottom: 0; height: 66%; aspect-ratio: 3 / 4; max-width: 44%; opacity: .45; transform: translateY(1.2%); transition: opacity .25s, transform .25s; }
-.sty-who.lit { opacity: 1; transform: none; }
-.sty-who:has(.portrait:not(.has-art)) { bottom: 16%; height: 54%; }
-.sty-who.left { left: 5%; } .sty-who.right { right: 5%; }
-.sty-box { position: absolute; left: 4%; right: 4%; bottom: 5%; min-height: 7.2em; max-height: 46%; overflow: visible; padding: 1.3em 1.8em 1.1em; background: rgba(11, 12, 16, .93); border-top: 2px solid var(--rule); }
+.sty-cast { position: relative; flex: 1; min-height: 0; margin-top: 7%; padding: 0 5%; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 1; }
+.sty-who { position: relative; height: min(62vh, 100%); aspect-ratio: 7 / 8; max-width: 46%; flex: none; filter: brightness(.45) saturate(.6); transform-origin: 50% 100%; transition: filter .25s, transform .25s; z-index: 1; }
+.sty-who.lit { filter: none; transform: scale(1.06); z-index: 2; }
+.sty-who:has(.portrait:not(.has-art)) { height: min(40vh, 100%); }
+.sty-who.right { margin-left: auto; }
+.sty-box { position: relative; flex: none; margin: 2.4em 4% 4%; min-height: 7.2em; max-height: 46%; z-index: 3; overflow: visible; padding: 1.3em 1.8em 1.1em; background: rgba(11, 12, 16, .93); border-top: 2px solid var(--rule); }
 .sty-plate { position: absolute; top: -2.2em; height: 2.2em; padding: 0 1.2em; font-size: 1.2em; max-width: 70%; background: var(--panel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 2.2em; }
 .sty-plate.left { left: 0; } .sty-plate.right { right: 0; border-left: 0; border-right: 6px solid var(--teal); }
 .sty-plate.enemy.right { border-right-color: var(--red); }

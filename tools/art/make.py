@@ -139,6 +139,15 @@ def story(ids):
             print(out, flush=True)
 
 
+def tiles(ids):
+    for tid in ids or list(jobs.TILES):
+        for s in seeds([1, 2]):
+            out = f"{W}/tiles/{tid}-s{s}.png"
+            if not os.path.exists(out):
+                comfy.render(jobs.TILE.format(what=jobs.TILES[tid]), out, width=768, height=768, seed=s)
+                print(out, flush=True)
+
+
 def main():
     cmd = sys.argv[1]
     rest = args_after(2)
@@ -163,6 +172,8 @@ def main():
         backdrops(rest)
     elif cmd == "story":
         story(rest)
+    elif cmd == "tiles":
+        tiles(rest)
     else:
         raise SystemExit(__doc__)
 

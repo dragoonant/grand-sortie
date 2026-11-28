@@ -61,7 +61,7 @@ export function Pilots({ campaign, data, engine, manifest, run }: InterProps) {
                   if (ev.key === 'ArrowDown') { ev.preventDefault(); list.current[Math.min(i + 1, entries.length - 1)]?.focus(); }
                   else if (ev.key === 'ArrowUp') { ev.preventDefault(); list.current[Math.max(i - 1, 0)]?.focus(); }
                 }}>
-                <Portrait variant="chip" name={d?.name ?? e.id} src={pilotPicUrl(manifest, e.id)} />
+                <Portrait variant="chip" name={d?.name ?? e.id} src={pilotPicUrl(manifest, d?.portrait ?? e.id)} />
                 <span className="int-item-t"><b>{d?.name ?? e.id}</b><small>{e.main ? 'Pilot' : 'Sub-pilot'}{r ? ` - Lv ${r.level}` : ''}</small></span>
               </button>
             </li>
@@ -71,7 +71,7 @@ export function Pilots({ campaign, data, engine, manifest, run }: InterProps) {
 
       <div className="int-detail">
         <header className="int-dh">
-          <Portrait variant="card" name={def.name} src={pilotPicUrl(manifest, entry.id)} />
+          <Portrait variant="card" name={def.name} src={pilotPicUrl(manifest, def.portrait ?? entry.id)} />
           <div>
             <h2>{def.name} <small className="callsign">"{def.callsign}"</small></h2>
             <p className="int-sub num">Level {rec.level} - Series {def.series}</p>

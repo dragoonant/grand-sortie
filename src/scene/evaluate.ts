@@ -20,7 +20,7 @@ export interface FrameState {
   t: number; wa: number; wf: number;
   cam: CamState;
   actors: ActorFrame[];
-  letterbox: number; darken: number; fade: number;
+  letterbox: number; darken: number; fade: number; black: number;
   flash: number; flashColor: string;
   impact: number; impactAccent: string; impactInvert: boolean; impactDesat: boolean;
   blur: number; blurAt: Point;
@@ -43,7 +43,7 @@ export class Evaluator {
       t: 0, wa: 0, wf: 0,
       cam: { x: 0, y: 0, zoom: 1, rot: 0, sx: 0, sy: 0, srot: 0 },
       actors,
-      letterbox: 0, darken: 0, fade: 0, flash: 0, flashColor: '#ffffff',
+      letterbox: 0, darken: 0, fade: 0, black: 0, flash: 0, flashColor: '#ffffff',
       impact: 0, impactAccent: '#ff3020', impactInvert: false, impactDesat: false,
       blur: 0, blurAt: { x: 0, y: 0 }, hudAlpha: 1,
     };
@@ -95,6 +95,7 @@ export class Evaluator {
     f.letterbox = evalNum(d.screen.letterbox, t);
     f.darken = evalNum(d.screen.darken, t);
     f.fade = evalNum(d.screen.fade, t);
+    f.black = evalNum(d.screen.black, t);
     let fl = 0, flc = '#ffffff';
     for (const e of d.screen.flashes) {
       const u = t - e.t0;

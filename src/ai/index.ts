@@ -302,7 +302,7 @@ export function enemyPolicy(data: GameData, state: GameState): Action {
 // hurt units fall back and dock, fire is focused on kills, signature attacks get Resolve behind them, nobody walks into
 // a boss blow that would one-shot them. Every choice is a fixed rule, so a seed replays exactly.
 
-export const PLAYER_TUNING = { retreatPct: 0.3, relaunchPct: 0.8, repairPct: 0.6, terrainDiv: 200, leash: 99 };
+export const PLAYER_TUNING = { retreatPct: 0.3, relaunchPct: 0.8, repairPct: 0.6, terrainDiv: 200, leash: 9 };
 
 interface PCtx {
   data: GameData;
@@ -423,10 +423,12 @@ function endCommand(P: PCtx, u: Unit): Action | null {
   if (exposure >= u.hp * 0.5) {
     const slip = cmdOf(legal, 'slip');
     const brace = cmdOf(legal, 'brace');
+    // Slip only against a blow that would finish the unit, and never on the carrier: a slipped carrier makes the
+    // enemy AI decline every attack, which freezes the stage.
+    const slipOk = slip && !isCarrier(data, u) && worst >= u.hp * 0.5;
     if (attackers >= 2 && brace) return brace;
-    if (slip && worst >= u.hp * 0.35) return slip;
+    if (slipOk) return slip;
     if (brace) return brace;
-    if (slip) return slip;
   }
   // Heal and rally allies.
   let pick: Extract<Action, { t: 'command' }> | null = null;
@@ -504,7 +506,7 @@ function playerOpts(P: PCtx, u: Unit, carrier: boolean): PlanOpts {
     terrainDiv: PLAYER_TUNING.terrainDiv,
     finish: true,
     noMove: carrier,
-    avoid: (to, T, lethal) => !(T.boss && lethal) && bossOneShot(P, u, to),
+    avoid: (to, T, lethal) => (!(T.boss && lethal) && bossOneShot(P, u, to)) || (!lethal && !!P.carrier && !carrier && dist(to, P.carrier.pos) > PLAYER_TUNING.leash),
   };
   if (carrier) {
     po.areaOk = (a) => {
@@ -560,6 +562,13 @@ function playerUnitAct(P: PCtx, u: Unit, legal: Action[], plan: Opt | null): Act
   if (plan) {
     if (plan.move) return plan.move;
     return preAttackCommand(P, u, legal, plan.action) ?? plan.action;
+  }
+  // Nothing to shoot: top up in the hangar before the next push.
+  if (pct < PLAYER_TUNING.relaunchPct && P.carrier) {
+    const dock = legal.find((a) => a.t === 'dock');
+    if (dock) return dock;
+    const mv = retreatMove(P, u, legal);
+    if (mv) return mv;
   }
   return playerStance(P, u, legal) ?? wait;
 }

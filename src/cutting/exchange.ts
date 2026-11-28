@@ -48,17 +48,29 @@ export function makeRequest(s: CutSpec): { req: SceneRequest; weapon: WeaponDef;
   if (!am || !dm) throw new Error('cutting room: unknown machine');
   const attSide: Side = s.side ?? 'player';
   const defSide: Side = attSide === 'player' ? 'enemy' : 'player';
-  const pilotOf = (m: MachineDef): Id => {
+  // machine -> pilot (and sub-pilots) from the roster, the stage placements and spawn effects
+  const crewOf = new Map<Id, { pilot: Id; subPilots: Id[] }>();
+  for (const r of D.startRoster) crewOf.set(r.machine, { pilot: r.pilot, subPilots: r.subPilots ?? [] });
+  for (const st of D.stages) {
+    const pls = [...st.placements, ...st.events.flatMap((e) => e.effects.flatMap((f) => (f.kind === 'spawn' ? f.units : [])))];
+    for (const pl of pls) if (!crewOf.has(pl.machine) && D.pilots[pl.pilot]) crewOf.set(pl.machine, { pilot: pl.pilot, subPilots: pl.subPilots ?? [] });
+  }
+  const KNOWN: Record<string, string> = {
+    halyard: 'ines', goliath: 'dov', longwake: 'odile', volcanic: 'kell', galvan: 'vivi', chimera: 'seren', quake: 'gorr',
+    phantom: 'noct', drago: 'seventh', lancet: 'regular', ballast: 'regular', wasp: 'regular', shard: 'unsung',
+    'dev-tensor': 'dev-ines', 'dev-bellwether': 'dev-tomo', 'dev-reedspear': 'dev-sel', 'dev-kestrel': 'dev-grunt', 'dev-hollow': 'dev-null', 'dev-meridian': 'dev-cap',
+  };
+  const pilotOf = (m: MachineDef): { pilot: Id; subPilots: Id[] } => {
+    const k = KNOWN[m.id];
+    if (k && D.pilots[k]) return { pilot: k, subPilots: crewOf.get(m.id)?.subPilots ?? (m.id === 'longwake' ? ['tam', 'sorrel'].filter((x) => D.pilots[x]) : []) };
+    const c = crewOf.get(m.id);
+    if (c) return c;
     const ps = Object.values(D.pilots);
-    const bySeries = ps.find((p) => p.series === m.series && p.id.includes(m.id.replace(/^dev-/, '').slice(0, 3)));
-    const dev: Record<string, string> = { 'dev-tensor': 'dev-ines', 'dev-bellwether': 'dev-tomo', 'dev-reedspear': 'dev-sel', 'dev-kestrel': 'dev-grunt', 'dev-hollow': 'dev-null', 'dev-meridian': 'dev-cap' };
-    const startRoster = D.startRoster.find((r) => r.machine === m.id)?.pilot
-      ?? D.stages.flatMap((st) => [...st.placements, ...st.events.flatMap((e) => e.effects.flatMap((f) => (f.kind === 'spawn' ? f.units : [])))]).find((pl) => pl.machine === m.id)?.pilot;
-    return dev[m.id] ?? startRoster ?? bySeries?.id ?? ps.find((p) => p.series === m.series)?.id ?? ps[0]?.id ?? 'pilot';
+    return { pilot: ps.find((p) => p.series === m.series)?.id ?? ps[0]?.id ?? 'pilot', subPilots: [] };
   };
   const env: Env = s.space ? 'space' : (s.env ?? 'ground');
   const unit = (id: Id, m: MachineDef, side: Side, hpFrac = 1): SceneUnit => ({
-    id, side, machine: m.id, pilot: pilotOf(m), subPilots: [], hp: Math.round(m.hp * hpFrac), maxHp: m.hp, en: m.en, maxEn: m.en,
+    id, side, machine: m.id, pilot: pilotOf(m).pilot, subPilots: pilotOf(m).subPilots, hp: Math.round(m.hp * hpFrac), maxHp: m.hp, en: m.en, maxEn: m.en,
     fervor: 110, level: 10, env: m.flying && env === 'ground' ? 'air' : env, terrain: 'plain',
   });
   const units: Record<Id, SceneUnit> = { A: unit('A', am, attSide), D: unit('D', dm, defSide, 0.82) };
@@ -83,6 +95,16 @@ export function makeRequest(s: CutSpec): { req: SceneRequest; weapon: WeaponDef;
     const cb = mkBeat('A', 'C', 'attack', weapon, s.outcome === 'miss' ? 'miss' : s.outcome, false, s.crit, cm.hp, cm.hp);
     beats.push({ ...cb, coverFor: 'D' });
   } else beats.push(first);
+  // combination partners stand on the attacker's side
+  if (weapon.combo && beats[0]) {
+    weapon.combo.partners.forEach((mid, i) => {
+      const pm = D.machines[mid];
+      if (!pm || mid === am.id) return;
+      const id = `P${i}`;
+      units[id] = unit(id, pm, attSide);
+      beats[0]?.partners.push(id);
+    });
+  }
   if (s.support && D.machines[s.support] && !weapon.area) {
     const sm = D.machines[s.support] as MachineDef;
     units.S = unit('S', sm, attSide);

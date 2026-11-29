@@ -81,8 +81,8 @@ def publish_units(manifest):
         poses = {}
         for f in sorted(glob.glob(f"{d}/*.png")):
             pose = os.path.splitext(os.path.basename(f))[0]
-            if "-s" in pose:
-                continue                                   # unpicked candidates
+            if "-s" in pose or pose == "map":
+                continue                                   # unpicked candidates; map.png is the map icon, not a pose
             im = idle if pose == "idle" else cutout(Image.open(f))
             if pose in ucfg.get("flip", []):
                 im = im.transpose(Image.FLIP_LEFT_RIGHT)
@@ -96,8 +96,14 @@ def publish_units(manifest):
             if socks:                                        # given as fractions of the pose box
                 entry["sockets"] = {n: [round(v[0] * im.width), round(v[1] * im.height)] for n, v in socks.items()}
             poses[pose] = entry
-        icon = Image.open(f"{OUT}/units/{unit}/idle.webp")
-        s = 256 / icon.height if unit != "longwake" else 420 / icon.width
+        # The map icon: a compact drawing when the unit has one (map.png), else the idle pose. It must fit one tile.
+        if os.path.exists(f"{d}/map.png"):
+            icon = cutout(Image.open(f"{d}/map.png"))
+            ix0, iy0, ix1, iy1 = bbox(icon)
+            icon = icon.crop((ix0, iy0, ix1, iy1))
+        else:
+            icon = Image.open(f"{OUT}/units/{unit}/idle.webp")
+        s = min(256 / icon.height, 320 / icon.width)
         icon = icon.resize((max(1, round(icon.width * s)), max(1, round(icon.height * s))), Image.LANCZOS)
         icon.save(f"{OUT}/units/{unit}/icon.webp", quality=90, method=6)
         manifest["units"][unit] = {"faces": ucfg.get("faces", "left"), "poses": poses, "icon": f"units/{unit}/icon.webp"}

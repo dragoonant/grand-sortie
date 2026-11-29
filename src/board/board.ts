@@ -310,10 +310,21 @@ export class Board {
   fitCamera(snap: boolean): void {
     const { w, h } = this.freeArea;
     const bw = this.bounds.x1 - this.bounds.x0, bh = this.bounds.y1 - this.bounds.y0;
-    const z = Math.max(0.55, Math.min(1.35, Math.min(w / (bw + 170), h / (bh + 190))));
-    this.target.zoom = z;
-    this.target.x = (this.bounds.x0 + this.bounds.x1) / 2;
-    this.target.y = (this.bounds.y0 + this.bounds.y1) / 2;
+    const fit = Math.max(0.55, Math.min(1.35, Math.min(w / (bw + 170), h / (bh + 190))));
+    const cx = (this.bounds.x0 + this.bounds.x1) / 2, cy = (this.bounds.y0 + this.bounds.y1) / 2;
+    // Units stand inside one tile each, so the stage opens close on the player's own machines (about eight tiles
+    // across) instead of showing the whole map; the wheel zooms out to the full view.
+    const mine = [...this.views.values()].filter((v) => v.side === 'player' && v.root.visible);
+    if (mine.length) {
+      const mx = mine.reduce((t, v) => t + v.root.x, 0) / mine.length, my = mine.reduce((t, v) => t + v.root.y, 0) / mine.length;
+      this.target.zoom = Math.max(fit, Math.min(1.25, w / (128 * 8.5)));
+      this.target.x = mx + (cx - mx) * 0.3;
+      this.target.y = my + (cy - my) * 0.3;
+    } else {
+      this.target.zoom = fit;
+      this.target.x = cx;
+      this.target.y = cy;
+    }
     if (snap) { this.inset = { ...this.insetTo }; this.cam = { ...this.target }; this.applyCam(); }
   }
 

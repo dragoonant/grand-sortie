@@ -5,7 +5,7 @@ date; every open question has its default written here and work continues on it 
 refer to the knowledge base `rules.md` (`C:/Claude Code Projects/3d-game-generation`, upstream
 `tabletop-kb`). The folder name `srwog-ss` is a codename and never appears in the game or a public repo.
 
-**Status:** overnight build of the three-stage playtest, started 2026-11-28 on the owner's go ("Start building ... Work without any intervention from my side").
+**Status:** the three-episode playtest is live (2026-11-28). The owner's first verdict: "Not a bad first try, but not a magnum opus yet." Working through the owner's notes, starting with the map (D23).
 
 ## 1. Decisions
 | # | Topic | Decision | Who / when | Source |
@@ -31,6 +31,7 @@ refer to the knowledge base `rules.md` (`C:/Claude Code Projects/3d-game-generat
 | D20 | The playtest | Three episodes with the full loop: story scenes, the isometric map, a battle scene for every attack, Resolve commands, support and combination attacks, a carrier with docking and a keel gun, levels, credits, an intermission with upgrades, save and Continue | owner, 2026-11-28 | "develop a three stage playtest that is fully featured with map view and battle scenes like in the srwog games" |
 | D21 | Roster for the playtest | The owner's sheet designs appear as the Titans and bosses (Titan-Volcanic, Galvan-Rush, Astral-Chimera, Grand-Goliath, Titan-Quake, Astral-Phantom, Drago-Volcanus), with new LoRA designs for the lead test frame, the carrier, the League line units and the outsiders. Asked on 2026-11-28 with this as the default | default, 2026-11-28 | `src/data/machines.ts` |
 | D22 | Not in tonight's build | Paired units sharing a tile. Support attacks, support defence and named combination attacks are in; pairing is the next system | default | `docs/spec/10-rules.md` section 5 |
+| D23 | Map units fit one tile | On the map every machine is drawn small enough to stand inside its own tile, the carrier included, as in the games that inspired this. The carrier gets a compact three-quarter drawing for the map; true scale is shown in the battle scene. The stage opens zoomed on the player's units | owner, 2026-11-28 | "Notice on the map screen ... the mechs are all very [compact] sized and fit inside of one hex, even the carrier? Our games needs to be the same." (with a reference screenshot) |
 | D18 | Privacy and credit | Credit "evilgouki". No real name, email or home path in anything that can become public. Search before every commit | owner, standing | rule 11 |
 
 ## 2. Open questions (each with a default; none blocks work)

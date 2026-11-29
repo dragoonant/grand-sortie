@@ -63,14 +63,17 @@ Ownership: **app agent** owns `index.html`, `src/main.tsx`, `src/app/**`, `src/b
   `manifest.tiles[terrain]` textures when present, else flat token-palette colours with a simple motif
   (trees for forest, blocks for city and ruin, peaks for mountain, ripples for water, a pad for base,
   stars for space, rocks for debris). A subtle grid; map edge fades into the ground colour.
-- **BRD-3** Units: the unit set's `icon` (or `poses.idle`) scaled so an 18 m machine stands about 1.25
-  tiles tall (taller machines larger, capped at 2.6 tiles; XL carriers span visually but occupy one
-  tile), anchored at the tile centre, mirrored to face its last move or target, with a ground shadow, a
-  side-colour base ring (teal player, red enemy), a thin HP bar, a "done" grey-out, a small crown on
-  bosses, and a hover bob with a lifted shadow for flyers. With no art, a clean two-tone standee
-  silhouette with the machine's initials. Depth-sorted by `x + y` then elevation. Rule 26: all unit
-  textures for the stage are loaded before the stage screen appears; the loading card says so
-  ("Loading machines 5/13").
+- **BRD-3** Units: **every unit stands inside its own tile, the carrier included** (owner, 2026-11-28; `PLAN.md` D23).
+  The map sprite is the unit set's `icon` (a compact drawing made for the map where the idle art would not fit,
+  as for the carrier; otherwise the idle pose), scaled to a height by size class (S 70, M 82, L 96, XL 84 px at
+  zoom 1 on a 128 px tile) and never wider than 110 px, so wings and weapons do not cover the neighbours. True
+  scale belongs to the battle scene. The sprite is anchored at the tile centre and mirrored to face its last move
+  or target, with a ground shadow, a side-colour base ring (teal player, red enemy), a thin HP bar, a "done"
+  grey-out with a check chip, a small crown on bosses, and a hover bob with a lifted shadow for flyers. With no
+  art, a clean two-tone standee silhouette with the machine's initials. Depth-sorted by `x + y` then elevation.
+  The stage opens with the camera close on the player's units (about eight tiles across); the wheel zooms out to
+  the whole map. Rule 26: all unit textures for the stage are loaded before the stage screen appears; the
+  loading card says so ("Loading machines 5/13").
 - **BRD-4** Picking is by tile only (rule 25): pointer handlers resolve a screen point to the topmost
   tile whose diamond contains it; unit sprites never take pointer events. Hovering a tile shows the
   card of the unit on it.

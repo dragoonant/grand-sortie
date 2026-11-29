@@ -6,13 +6,13 @@ export const PLAYER_COL = 0x2fd1c5;
 export const ENEMY_COL = 0xff4a3d;
 export const CREAM = 0xf1e9d2;
 
-const TILE = 128;
-
-/** Display height in pixels for a machine: an 18 m machine is about 1.25 tiles tall (BRD-3). */
+/** Every unit, the carrier included, stands inside its own tile on the map (BRD-3): the battle scene shows true scale. */
+const MAP_HEIGHT: Record<MachineDef['size'], number> = { S: 70, M: 82, L: 96, XL: 84 };
+/** The widest a map sprite may be, so wings and weapons do not cover the neighbouring tiles. */
+export const MAP_MAX_WIDTH = 110;
+/** Display height in pixels for a machine on the map, before the width cap. */
 export function machineHeightPx(m: MachineDef): number {
-  // Tall machines are capped at 1.8 tiles so a cluster stays readable (the battle scene shows true scale).
-  const tiles = Math.min(1.8, Math.max(0.9, 1.25 * Math.pow(m.heightM / 18, 0.38)));
-  return tiles * TILE;
+  return MAP_HEIGHT[m.size];
 }
 
 export function initialsOf(name: string): string {
@@ -128,7 +128,7 @@ export class UnitView {
     const H = machineHeightPx(init.machine);
     this.H = H;
     this.kind = init.machine.size === 'XL' ? 'carrier' : init.machine.flying ? 'flyer' : 'biped';
-    this.lift = init.machine.flying ? 26 : 0;
+    this.lift = init.machine.flying ? 14 : 0;
 
     const col = init.side === 'player' ? PLAYER_COL : ENEMY_COL;
     this.drawRing(col);
@@ -136,9 +136,10 @@ export class UnitView {
     if (init.tex) {
       const s = new Sprite(init.tex);
       s.anchor.set(init.feet[0], init.feet[1]);
-      // XL carriers span several tiles but never swamp the map: cap their width
-      const k = Math.min(H / init.tex.height, this.kind === 'carrier' ? (TILE * 4.6) / init.tex.width : Infinity);
+      // fit the tile: the class height, unless the art is so wide that it would spill onto the neighbours
+      const k = Math.min(H / init.tex.height, MAP_MAX_WIDTH / init.tex.width);
       s.scale.set(k);
+      this.H = init.tex.height * k;
       this.art.addChild(s);
       this.body.addChild(s);
     } else {
@@ -163,7 +164,7 @@ export class UnitView {
     this.root.addChild(this.shadow, this.ring, this.body, this.bar, this.chip);
     if (init.boss) {
       const c = new Graphics();
-      const top = -H - (this.kind === 'flyer' ? 8 : 4);
+      const top = -this.H - (this.kind === 'flyer' ? 8 : 4);
       c.poly([-10, top, -10, top - 10, -5, top - 5, 0, top - 14, 5, top - 5, 10, top - 10, 10, top]).fill(0xffc23d).stroke({ width: 1.5, color: 0x0b0c10 });
       this.crown = c;
       this.root.addChild(c);

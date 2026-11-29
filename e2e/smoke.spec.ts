@@ -74,10 +74,19 @@ test('save round trip: two actions, reload, Continue, same board', async ({ page
 test('a tap on the tile behind a tall unit reaches that tile (rule 25)', async ({ page }) => {
   await page.goto('/?stage=1&fast');
   await page.waitForFunction(() => window.__gs?.store.getState().screen === 'stage');
+  // the stage opens with the camera easing onto the player's units: wait until it has settled
+  let last = '';
+  for (let i = 0; i < 60; i++) {
+    const now = await page.evaluate(() => { const c = window.__gs.board.tileToClient(3, 3); return `${c.x.toFixed(1)},${c.y.toFixed(1)},${window.__gs.board.zoom.toFixed(3)}`; });
+    if (now === last) break;
+    last = now;
+    await page.waitForTimeout(500);
+  }
   const r = await page.evaluate(() => {
     const gs = window.__gs;
     const g = gs.store.getState().game!;
-    const foe = g.units.find((u) => u.side === 'enemy' && u.gone === 'no')!;
+    // the carrier is in view when the stage opens (the camera starts on the player's units); its sprite covers the tile behind it
+    const foe = g.units.find((u) => u.id === 'longwake')!;
     const c = gs.board.tileToClient(foe.pos.x, foe.pos.y);
     // a point on the machine's body, well above its feet, lies over the tile behind it
     const bodyY = c.y - 70 * gs.board.zoom;

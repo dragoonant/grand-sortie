@@ -44,11 +44,12 @@ CAPTIONS = {
 # ---------- second LoRA (gsf2): the owner's 3 x 3 sheet of military machines, sent 2026-11-28 ----------
 TRIGGER_V2 = "gsf2 style"
 FRAME_V2 = "a full-body illustration of one armoured fighting machine, front three-quarter view, plain white background."
-# e02 is left out: a white, blue and red machine with a forked forehead crest, a red chin and wing binders, the
-# closest of the nine to a published design (PLAN D1, the same practice as c03)
-EXCLUDED_V2 = {"e02"}
+# e02 was first left out as the closest of the nine to a published design; the owner put it back (2026-11-28).
+# Its crest, chin and wing panels are named in the caption so they stay tied to those words.
+EXCLUDED_V2 = set()
 CAPTIONS_V2 = {
     "e01": "A four-legged walker in olive green with a low rounded hull, a cluster of round teal sensor lenses on the front, four jointed legs with wide clawed feet, and a long twin-barrelled grey cannon on a turret on its back.",
+    "e02": "A slim, agile machine in white, royal blue and red, flying, with a helmet head with a white and gold forked forehead crest, a red chin, a faceplate and teal eye lenses, blue and red wing panels spread from the back, a thruster flame behind it, a long twin-barrelled rifle in the right hand and a second rifle in the left hand.",
     "e03": "A bulky machine in green and tan blotch camouflage, standing, with a rounded helmet head with a dark visor slit and two short antennas, thick block shoulders, a pack with a rod antenna on the back, heavy wide feet, and a very large grey launcher tube carried on the right shoulder.",
     "e04": "A heavy, rounded machine in rust brown with worn, scratched plates, a smooth dome head with a dark slit and one glowing pink round eye lens, ribbed power cables running from the head to the chest, round shoulder armour, a grey rifle held in both hands, a tall dented steel slab shield with a view slit on the left arm, and tank tracks in place of feet.",
     "e05": "A hovering machine in teal and navy with gold trim, a rounded helmet head with two glowing yellow eye lenses, a round chin guard and two tall thin gold antennas, wide curved shoulder plates, a bell-shaped armoured skirt in place of legs with four glowing thruster nozzles underneath, and a grey submachine gun in each hand.",

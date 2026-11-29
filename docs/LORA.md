@@ -82,13 +82,14 @@ an action scene. Then:
 - **Why:** the owner found v1's machines too human-like and sent one new sheet (2026-11-28): nine military machines in
   a 3 x 3 grid with no labels. They are heavier and more mechanical than the first four sheets: weathered, scratched
   plates, visor slits and single lenses in place of faces, tracks, claws and walker legs, about two head-heights tall.
-- **Sources:** sheet e in `lora/SOURCES.csv`. Eight machines are used. **Left out: e02**, a white, blue and red machine
-  with a forked forehead crest, a red chin and wing binders, the closest of the nine to a published design. The owner
-  can put it back with a word.
+- **Sources:** sheet e in `lora/SOURCES.csv`. All nine machines are used. e02, a white, blue and red machine with a
+  forked forehead crest, a red chin and wing binders, is the closest of the nine to a published design; it was first
+  left out and the owner put it back. Its crest, chin and wing panels are named in its caption so they stay tied to
+  those words. The game's own machines still take no known design's crest, colours or outline (`PLAN.md` D1).
 - **Preparation:** the same four steps as section 3; `tools/lora/cut.py` knows the 3 x 3 sheet. Work files are in
   `lora/work/crops-v2`, `big-v2` and `dataset-v2`.
 - **Captions:** `lora/captions-v2/`, trigger **`gsf2 style`**, written by the same `tools/lora/captions.py`. The stance
-  (standing, hovering, crouching) is in each caption because the eight are not all standing.
+  (standing, hovering, crouching, flying) is in each caption because the nine are not all standing.
 - **Settings:** `lora/gsf2_v1.yaml`, the same as v1 with 1500 steps.
 - **Judging:** section 6, plus one more test: are the machines read as machines, with no human face or anatomy?
-- **Limit:** eight images. If it repeats the eight silhouettes, the next run needs more of the owner's sheets.
+- **Limit:** nine images. If it repeats the nine silhouettes, the next run needs more of the owner's sheets.

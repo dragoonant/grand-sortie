@@ -714,13 +714,16 @@
    "exprs": {
     "hurt": "pilots/dov/hurt.webp",
     "neutral": "pilots/dov/neutral.webp",
-    "shout": "pilots/dov/shout.webp"
+    "shock": "pilots/dov/shock.webp",
+    "shout": "pilots/dov/shout.webp",
+    "smile": "pilots/dov/smile.webp"
    }
   },
   "gorr": {
    "exprs": {
     "hurt": "pilots/gorr/hurt.webp",
     "neutral": "pilots/gorr/neutral.webp",
+    "shock": "pilots/gorr/shock.webp",
     "shout": "pilots/gorr/shout.webp",
     "smile": "pilots/gorr/smile.webp"
    }
@@ -729,22 +732,27 @@
    "exprs": {
     "hurt": "pilots/ines/hurt.webp",
     "neutral": "pilots/ines/neutral.webp",
+    "shock": "pilots/ines/shock.webp",
     "shout": "pilots/ines/shout.webp",
-    "smile": "pilots/ines/smile.webp"
+    "smile": "pilots/ines/smile.webp",
+    "worry": "pilots/ines/worry.webp"
    }
   },
   "kell": {
    "exprs": {
     "hurt": "pilots/kell/hurt.webp",
     "neutral": "pilots/kell/neutral.webp",
+    "shock": "pilots/kell/shock.webp",
     "shout": "pilots/kell/shout.webp",
-    "smile": "pilots/kell/smile.webp"
+    "smile": "pilots/kell/smile.webp",
+    "worry": "pilots/kell/worry.webp"
    }
   },
   "noct": {
    "exprs": {
     "hurt": "pilots/noct/hurt.webp",
     "neutral": "pilots/noct/neutral.webp",
+    "shock": "pilots/noct/shock.webp",
     "shout": "pilots/noct/shout.webp",
     "smile": "pilots/noct/smile.webp"
    }
@@ -753,6 +761,7 @@
    "exprs": {
     "hurt": "pilots/odile/hurt.webp",
     "neutral": "pilots/odile/neutral.webp",
+    "shock": "pilots/odile/shock.webp",
     "shout": "pilots/odile/shout.webp"
    }
   },
@@ -770,7 +779,9 @@
    "exprs": {
     "hurt": "pilots/seren/hurt.webp",
     "neutral": "pilots/seren/neutral.webp",
-    "shout": "pilots/seren/shout.webp"
+    "shock": "pilots/seren/shock.webp",
+    "shout": "pilots/seren/shout.webp",
+    "worry": "pilots/seren/worry.webp"
    }
   },
   "seventh": {
@@ -782,6 +793,7 @@
    "exprs": {
     "hurt": "pilots/sorrel/hurt.webp",
     "neutral": "pilots/sorrel/neutral.webp",
+    "shock": "pilots/sorrel/shock.webp",
     "shout": "pilots/sorrel/shout.webp"
    }
   },
@@ -789,7 +801,9 @@
    "exprs": {
     "hurt": "pilots/tam/hurt.webp",
     "neutral": "pilots/tam/neutral.webp",
-    "smile": "pilots/tam/smile.webp"
+    "shock": "pilots/tam/shock.webp",
+    "smile": "pilots/tam/smile.webp",
+    "worry": "pilots/tam/worry.webp"
    }
   },
   "unsung": {
@@ -801,8 +815,10 @@
    "exprs": {
     "hurt": "pilots/vivi/hurt.webp",
     "neutral": "pilots/vivi/neutral.webp",
+    "shock": "pilots/vivi/shock.webp",
     "shout": "pilots/vivi/shout.webp",
-    "smile": "pilots/vivi/smile.webp"
+    "smile": "pilots/vivi/smile.webp",
+    "worry": "pilots/vivi/worry.webp"
    }
   }
  },

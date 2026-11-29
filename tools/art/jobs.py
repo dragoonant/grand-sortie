@@ -82,34 +82,47 @@ POSE_OVERRIDES = {
 }
 
 # Pilot portraits. No machine LoRA. Faces are adult and drawn plainly; described by features and clothing.
-PORTRAIT_HEAD = ("A head-and-shoulders portrait illustration in a clean cel-shaded animation style with dark ink outlines and flat colours, "
-                 "an adult with realistic adult facial proportions and narrow eyes, facing slightly to the right, plain white background, no text. ")
+# Portraits (PLAN D25): Japanese animation style busts; everyone is dressed for the job they do. The Longwake's crew
+# wear one uniform, pilots wear pilot suits. All face right; the client mirrors the one standing on the right.
+PORTRAIT_HEAD = ("A bust portrait of a character from a Japanese science-fiction animation series, drawn as a dialogue portrait for a "
+                 "strategy game: thin clean black line art, cel shading with two flat tones per colour, sharp white highlights in the "
+                 "hair and eyes, a sharp angular face, large expressive eyes, a small nose and mouth. Shown from the chest up, the body "
+                 "and face turned three-quarters to the right, plain white background, no text. ")
+PORTRAIT_HEAD_THING = ("A bust portrait drawn as a dialogue portrait for a strategy game, in the style of a Japanese science-fiction "
+                       "animation series: thin clean black line art, cel shading with two flat tones per colour and sharp highlights. "
+                       "Turned three-quarters to the right, plain white background, no text. ")
+THINGS = ("seventh", "unsung")
+UNIFORM = "a navy blue double-breasted uniform jacket with a stand collar, teal piping and a silver insignia pin on the collar"
 PILOTS = {
-    "ines": "A woman in her late twenties with short black hair cut blunt at the jaw, brown skin, calm grey eyes and a level, unreadable expression, wearing a slate grey and orange flight suit with a high collar and a cable-reel patch on the shoulder.",
-    "dov": "A broad man in his fifties with cropped grey hair, a grey beard, a broken nose and tired dark eyes, wearing a faded olive flight jacket over a tan flight suit.",
-    "odile": "A composed woman in her forties with silver-streaked dark hair pinned up, light brown skin and steady hazel eyes, wearing a navy captain's coat with teal piping and a white collar.",
-    "tam": "A slight young man in his early twenties with messy sandy hair, freckles and worried blue eyes, wearing a teal crew jumpsuit and a headset with a microphone.",
-    "sorrel": "A sturdy young woman in her twenties with a red-brown braid over one shoulder, pale skin and sharp green eyes, wearing a teal crew jumpsuit with rolled sleeves and a thick manual tucked under one arm.",
-    "kell": "A broad-shouldered young man of about twenty with wild spiky red-orange hair, tan skin, thick eyebrows and fierce amber eyes, wearing a black and orange armoured vest with a hammer emblem and a red scarf.",
-    "vivi": "A wiry young woman of about nineteen with short electric-blue hair swept to one side, a yellow streak in it, light skin and bright yellow-green eyes with a cocky grin, wearing a blue and yellow jacket with coil-shaped earrings.",
-    "seren": "A tall young woman with very long pale lilac hair, pale skin and solemn violet eyes, a thin gold circlet on her brow, wearing dark purple robes with gold trim and teal gems.",
-    "noct": "A tall young man with shoulder-length black hair with a violet sheen, pale skin and half-lidded magenta eyes with a faint polite smile, wearing a high-collared black coat with magenta edging.",
-    "gorr": "A huge heavy-set man in his forties with a shaved head, a thick brown moustache, a scar through one eyebrow and small shrewd eyes, wearing a brown leather work vest over a hazard-striped shirt, chewing a toothpick.",
-    "regular": "A soldier whose whole head is covered by a sand-yellow flight helmet with a dark visor and a single red sensor light on the brow, wearing a dark grey flight suit.",
+    "ines": "A young woman of twenty-two with chin-length dark brown hair with a side-swept fringe, warm brown skin and large earnest amber eyes, serious and determined, wearing a fitted grey and orange pilot suit with a hard collar ring, shoulder plates and a cable-reel emblem on the chest.",
+    "dov": "A broad-shouldered man in his fifties with short swept-back grey hair, a short grey beard, a scar across the bridge of his nose and narrow dark eyes with a wry look, wearing a worn olive green pilot suit with a hard collar ring under an open faded brown leather flight jacket.",
+    "odile": f"A dignified woman in her forties with silver-streaked dark hair in a low bun under a navy captain's cap with a gold badge, light brown skin and sharp hazel eyes, calm and stern, wearing a navy blue captain's long coat with a stand collar, teal piping, gold shoulder boards and a white cravat.",
+    "tam": f"A slight young man of twenty with messy sandy blond hair, freckles and nervous blue eyes, wearing {UNIFORM} and a slim headset with a microphone.",
+    "sorrel": f"A woman of twenty-four with auburn hair tied back in a high ponytail, fair skin and sharp green eyes, brisk and alert, wearing {UNIFORM} and a slim operator's headset with a microphone.",
+    "kell": "A young man of eighteen with wild spiky red-orange hair held back by a red headband, tan skin, thick eyebrows and fierce amber eyes with a confident grin, wearing a black and orange pilot suit with a hard collar ring under a short sleeveless white jacket with a hammer crest on the shoulder.",
+    "vivi": "A young woman of eighteen with short blue hair swept to one side with one yellow streak, light skin and bright yellow-green eyes with a spirited confident look, wearing a blue and yellow pilot suit with a hard collar ring under a short cropped white jacket, and small coil-shaped earrings.",
+    "seren": "A tall young woman with very long straight pale lilac hair, pale skin and solemn violet eyes, a thin gold circlet with a teal gem on her brow, wearing a high-collared white and deep purple ceremonial pilot garment with gold trim, layered shoulder pieces and a teal gem at the throat.",
+    "noct": "A tall young man with shoulder-length black hair with a violet sheen, pale skin and cold half-lidded magenta eyes, composed and distant, wearing a high-collared black ceremonial pilot coat with magenta lining, silver trim and a layered silver shoulder piece.",
+    "gorr": "A huge heavy-set man in his forties with a shaved head, a thick brown moustache, a scar through one eyebrow and small shrewd eyes with a wide toothy grin, wearing a rust red pilot suit with a hard collar ring under a heavy brown armoured vest with a fur collar.",
+    "regular": "A soldier wearing a sand-yellow pilot helmet with a dark visor that hides the eyes and a chin guard, only the mouth visible, wearing a dark grey pilot suit with a hard collar ring, sand-yellow shoulder plates and a small four-pointed star emblem on the chest.",
     "seventh": "A hollow suit of ancient scorched red and black armour with a horned dragon helm, nothing visible inside the helmet but a dim orange glow and drifting embers.",
-    "unsung": "A featureless oval mask of smooth black glass with hairline cracks leaking pale violet light, no eyes and no mouth, floating in darkness.",
-    "port": "A harried middle-aged man with thinning hair and round glasses, wearing an orange high-visibility vest over a shirt and tie and a headset.",
+    "unsung": "A featureless oval mask of smooth black glass with hairline cracks leaking pale violet light, no eyes and no mouth.",
+    "port": "A worried middle-aged man with thinning dark hair and round glasses, wearing a grey port authority uniform jacket with a stand collar and an orange armband, and a headset with a microphone.",
 }
 EXPR_HEAD = "Exactly the same character as in the reference image: the same face, hair, clothing and drawing style. Only the expression changes. "
 EXPRS = {
     "shout": "Shouting with the mouth wide open, eyebrows drawn down, fierce and intense.",
     "hurt": "Wincing in alarm, teeth clenched, one eye narrowed, eyebrows raised, tense.",
     "smile": "A confident small smile, relaxed eyebrows.",
+    "shock": "Startled, eyes wide open with small pupils, eyebrows raised high, mouth open a little, one bead of sweat on the cheek.",
+    "worry": "Troubled and downcast, eyebrows drawn together and tilted up, eyes lowered, mouth closed.",
 }
 PILOT_EXPRS = {
-    "ines": ["shout", "hurt", "smile"], "dov": ["shout", "hurt"], "odile": ["shout", "hurt"], "tam": ["hurt", "smile"],
-    "sorrel": ["shout", "hurt"], "kell": ["shout", "hurt", "smile"], "vivi": ["shout", "hurt", "smile"],
-    "seren": ["shout", "hurt"], "noct": ["shout", "hurt", "smile"], "gorr": ["shout", "hurt", "smile"],
+    "ines": ["shout", "hurt", "smile", "shock", "worry"], "dov": ["shout", "hurt", "smile", "shock"],
+    "odile": ["shout", "hurt", "shock"], "tam": ["hurt", "smile", "shock", "worry"], "sorrel": ["shout", "hurt", "shock"],
+    "kell": ["shout", "hurt", "smile", "shock", "worry"], "vivi": ["shout", "hurt", "smile", "shock", "worry"],
+    "seren": ["shout", "hurt", "shock", "worry"], "noct": ["shout", "hurt", "smile", "shock"],
+    "gorr": ["shout", "hurt", "smile", "shock"],
 }
 
 # Battle backdrops: each layer is rendered on its own so the scene can move them at different speeds.

@@ -16,7 +16,7 @@ Rewrite this file at the end of every milestone; do not append.
 | Screens | Title, episode card, story player, deploy, eyecatch, results, next-episode preview, intermission (hangar, pilots, briefing, library), ending, settings | `docs/screenshots/screens/` |
 | Save and Continue (rule 22) | Autosave after every action, Continue names what it reopens, discard asks, corrupt saves say why | e2e save round trip; intermission purchase survives a reload |
 | Whole campaign | Episode 1 through the ending and back to the title, upgrades bought through the hangar | `node tools/playthrough.mjs --seed=2` and `--seed=5`: complete, no console errors |
-| Art | 13 machines with battle poses (7 from the owner's sheets, 6 new designs), 14 portraits with expressions, 3 layered backdrops, 5 story backgrounds, title art, 10 tile textures | `public/assets/manifest.json`; `tools/art/` |
+| Art | 13 machines with battle poses (7 from the owner's sheets, 6 new designs), 14 portraits redrawn in animation style with uniforms and pilot suits and six expressions (PLAN D25, the owner has not seen them in the game yet), 3 layered backdrops, 5 story backgrounds, title art, 10 tile textures | `public/assets/manifest.json`; `tools/art/` |
 | Audio | 19 music tracks, 71 effect sets, battle voice lines for the new script (272, re-recording in progress), all from the local Audio Studio. **Not verified by ear** | `sounds.html` |
 | Style LoRA | `gsf1_v1` trained on the owner's sheets; the playtest's art used the step-750 checkpoint | `lora/RUNS.md`, `lora/runs/v1-compare.jpg` |
 
@@ -37,7 +37,7 @@ build, then deploys to Pages.
 ## Known weak spots
 - **Machine art is wrong and not yet redone.** The owner: proportions "all wrong", then of a test drawn from a sheet
   figure as reference "a little better. Still too human like". The recipe that holds the sheets' proportions is in
-  `docs/LORA.md`; all 13 machines wait on the owner's go-ahead or new reference sheets.
+  `docs/LORA.md`; all 13 machines wait for new reference sheets from the owner (PLAN D26).
 - Episode 3 is hard without upgrades: the stand-in player loses it on some seeds, and Retry replays the
   same seed, so the same plan loses the same way.
 - Paired units sharing a tile are not built (PLAN D22). Support, cover and combination attacks are.
@@ -60,8 +60,8 @@ build, then deploys to Pages.
 | LoRA verdict | `lora/runs/v1-compare.jpg` |
 
 ## Next
-1. The owner reads the new script (episode 1's opening is enough to judge the voice) and answers the art question.
-2. Redo the machine art once that answer is in.
+1. The owner reads the new script and looks at the new portraits (episode 1's opening shows both).
+2. Redo the machine art when the owner's new reference sheets arrive.
 3. The owner listens on `sounds.html`; notes by episode, scene id and beat.
 4. A second LoRA run with our own picked renders added, if v1 repeats silhouettes.
 5. Paired units, a second route, and chapter 1's remaining episodes (PLAN M7).

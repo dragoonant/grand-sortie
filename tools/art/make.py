@@ -98,7 +98,7 @@ def portraits(ids, seed_list):
         for s in seed_list:
             out = f"{W}/pilots/{pid}/neutral-s{s}.png"
             if not os.path.exists(out):
-                comfy.render(jobs.PORTRAIT_HEAD + jobs.PILOTS[pid], out, width=896, height=1024, seed=s)
+                comfy.render((jobs.PORTRAIT_HEAD_THING if pid in jobs.THINGS else jobs.PORTRAIT_HEAD) + jobs.PILOTS[pid], out, width=896, height=1024, seed=s)
                 print(out, flush=True)
 
 

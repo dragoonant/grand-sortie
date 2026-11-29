@@ -82,14 +82,16 @@ POSE_OVERRIDES = {
 }
 
 # Pilot portraits. No machine LoRA. Faces are adult and drawn plainly; described by features and clothing.
-# Portraits (PLAN D25): Japanese animation style busts; everyone is dressed for the job they do. The Longwake's crew
-# wear one uniform, pilots wear pilot suits. All face right; the client mirrors the one standing on the right.
-PORTRAIT_HEAD = ("A bust portrait of a character in modern Japanese animation style, painted as a high-resolution dialogue portrait for "
-                 "a strategy game: fine dark line art, soft gradient shading with a crisp shadow edge, detailed glossy hair with rim "
-                 "light, detailed eyes with layered highlights, a slim face with a small nose and mouth. Shown from the chest up, the "
-                 "body and face turned three-quarters to the right, plain white background, no text. ")
-PORTRAIT_HEAD_THING = ("A bust portrait painted as a high-resolution dialogue portrait for a strategy game, in modern Japanese animation "
-                       "style: fine dark line art, soft gradient shading with a crisp shadow edge and rim light. "
+# Portraits (PLAN D25): Korean manhwa style busts, the owner's pick; everyone is dressed for the job they do. The
+# Longwake's crew wear one uniform, pilots wear pilot suits. All face right; the client mirrors the one standing on the right.
+# The published set is seed 3 of each prompt below.
+PORTRAIT_HEAD = ("A bust portrait of a character in the style of a modern Korean manhwa, the full-colour illustration style of a Korean "
+                 "action webtoon, painted as a high-resolution dialogue portrait for a strategy game: fine sharp line art, smooth painted "
+                 "gradient shading with strong contrast and a cool rim light, sharp elegant facial features with a defined jawline, "
+                 "narrow intense eyes with detailed glowing irises, long eyelashes, layered hair drawn in fine glossy strands. Shown from "
+                 "the chest up, the body and face turned three-quarters to the right, plain white background, no text. ")
+PORTRAIT_HEAD_THING = ("A bust portrait in the style of a modern Korean manhwa, the full-colour illustration style of a Korean action webtoon: "
+                       "fine sharp line art, smooth painted gradient shading with strong contrast and a cool rim light. "
                        "Turned three-quarters to the right, plain white background, no text. ")
 THINGS = ("seventh", "unsung")
 UNIFORM = "a navy blue double-breasted uniform jacket with a stand collar, teal piping and a silver insignia pin on the collar"

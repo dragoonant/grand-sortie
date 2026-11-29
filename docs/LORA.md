@@ -90,6 +90,9 @@ an action scene. Then:
   `lora/work/crops-v2`, `big-v2` and `dataset-v2`.
 - **Captions:** `lora/captions-v2/`, trigger **`gsf2 style`**, written by the same `tools/lora/captions.py`. The stance
   (standing, hovering, crouching, flying) is in each caption because the nine are not all standing.
+- **Vivid repaints:** the sheet is mostly muted military paint and the owner wants striking colours (`PLAN.md` D28), so
+  `tools/lora/recolour.py` repaints each figure in a saturated livery by image edit, and eight of the repaints train
+  beside the originals with their colours in the caption. Check a checkpoint with vivid-livery prompts before use.
 - **Settings:** `lora/gsf2_v1.yaml`, the same as v1 with 1500 steps.
 - **Judging:** section 6, plus one more test: are the machines read as machines, with no human face or anatomy?
 - **Limit:** nine images. If it repeats the nine silhouettes, the next run needs more of the owner's sheets.

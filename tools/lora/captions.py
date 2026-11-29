@@ -60,6 +60,31 @@ CAPTIONS_V2 = {
 }
 
 
+# Vivid repaints of the same figures (tools/lora/recolour.py, PLAN D28): the caption is the original with its colour
+# words swapped, so the livery stays tied to the words. e02's repaint came out rough and is not used.
+REPAINTS = {
+    "e01": [("in olive green", "in bright crimson red with white panels and gold trim"), ("round teal sensor lenses", "round glowing cyan sensor lenses")],
+    "e03": [("in green and tan blotch camouflage", "in cobalt blue and white with yellow markings"), ("a dark visor slit", "a glowing orange visor")],
+    "e04": [("in rust brown with worn, scratched plates", "in glossy scarlet red with black trim and gold edges"), ("one glowing pink round eye lens", "one glowing green round eye lens"),
+            ("a tall dented steel slab shield", "a tall scarlet slab shield with a gold edge")],
+    "e05": [("in teal and navy with gold trim", "in royal purple and white with gold trim"), ("two glowing yellow eye lenses", "two glowing cyan eye lenses"),
+            ("two tall thin gold antennas", "two tall thin dark antennas")],
+    "e06": [("in maroon red and grey with orange hazard markings", "in sunflower yellow with black hazard stripes"), ("a dark visor", "a glowing cyan visor")],
+    "e07": [("in desert tan with dark grey joints", "in white and sky blue with dark grey joints"),
+            ("one large teal camera lens and a small pink sensor", "one large glowing green camera lens and a small green sensor")],
+    "e08": [("in charcoal black with orange stripe markings and glowing orange vents", "in deep violet with gold stripe markings and glowing magenta vents"),
+            ("an orange visor slit", "a magenta visor slit")],
+    "e09": [("in teal green with cream lower legs and copper pipes", "in bright orange with cream lower legs and brass pipes"),
+            ("one large round copper-rimmed eye lens with an amber glow", "one large round brass-rimmed eye lens with a teal glow"), ("ribbed copper hoses", "ribbed brass hoses")],
+}
+for _name, _swaps in REPAINTS.items():
+    _text = CAPTIONS_V2[_name]
+    for _old, _new in _swaps:
+        assert _old in _text, (_name, _old)
+        _text = _text.replace(_old, _new)
+    CAPTIONS_V2[_name + "r"] = _text
+
+
 def write(folder, trigger, frame, captions):
     out = os.path.join("lora", folder)
     os.makedirs(out, exist_ok=True)

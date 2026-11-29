@@ -34,8 +34,8 @@ Read its `rules.md` first and `gotchas.md` for the area you touch.
 - **Art:** machines are drawn with the style LoRA `gsf1` trained on the owner's own sheets
   (`docs/LORA.md`); poses are image edits from each machine's base image; `tools/art/make.py` renders,
   `review.py` picks, `publish.py` writes `public/assets/` and `manifest.json`. People are drawn as Korean manhwa style
-  busts, dressed for the job they do (PLAN D25, `PORTRAIT_HEAD` in `tools/art/jobs.py`). Machine art is on hold until the
-  owner sends new reference sheets (PLAN D26). Image prompts describe
+  busts, dressed for the job they do (PLAN D25, `PORTRAIT_HEAD` in `tools/art/jobs.py`). Machines are being redrawn from the owner's second
+  sheet with the LoRA `gsf2` (PLAN D26, D27), in striking, saturated liveries (D28). Image prompts describe
   machines and people in parts, measurements and materials only. The banned word list is KB rule 23 and
   is not copied into this repo. No known design's crest, colours or outline.
 - **Audio:** `tools/audio/gen.py` (local Audio Studio) then `publish`. Everything is "not verified by

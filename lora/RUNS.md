@@ -5,13 +5,19 @@ Every run is kept here, including the ones that are not used.
 ## v2, `gsf2_v1` (2026-11-28)
 - **Why:** the owner found v1's machines "too human like" and sent a new reference sheet: nine military machines,
   heavier and more mechanical, with weathered plates, visors and single lenses in place of faces (PLAN D26, D27).
-- **Data:** all 9 machines cut from that one 3 x 3 sheet (`SOURCES.csv`, sheet e), each restored to 1024 x 1024 with the owner's colours kept, horizontal flip. Captions in
+- **Data:** 17 images: all 9 machines cut from that one 3 x 3 sheet (`SOURCES.csv`, sheet e), plus 8 vivid repaints of
+  them (below), each restored to 1024 x 1024 with the owner's colours kept, horizontal flip. Captions in
   `captions-v2/`, trigger `gsf2 style`. This LoRA is trained on the new sheet only; none of v1's images are in it.
 - **Settings:** `gsf2_v1.yaml`: the same as v1 except 1500 steps. A checkpoint every 250 steps.
 - **e02:** the white, blue and red machine with a forked crest was first left out as the closest of the nine to a
   published design. The owner: "Put it in." Its crest, chin and wing panels are named in its caption. An eight-image
   run had reached step 770 by then; its checkpoints are kept in `work/output/gsf2_v0_8img` for comparison.
-- **Risk:** nine images is a very small set. Expect it to hold the look but lean on the nine silhouettes; pick the
+- **Vivid repaints (PLAN D28):** the owner asked for striking colours before training went further. The sheet is
+  mostly olive, camouflage, brown, tan and charcoal, so each figure was repainted by image edit in a saturated livery
+  (`tools/lora/recolour.py`: crimson, cobalt, scarlet, royal purple, sunflower yellow, sky blue, violet, orange) and
+  captioned with its new colours. e02's repaint came out rough and is not used. The repaints are a little flatter
+  and more scratched than the originals.
+- **Risk:** nine designs is a very small set. Expect it to hold the look but lean on the nine silhouettes; pick the
   earliest checkpoint that holds the style, and add more of the owner's sheets or our own picked renders for a v2 run.
 - **Status:** training started 2026-11-28. Results and the owner's verdict go here.
 

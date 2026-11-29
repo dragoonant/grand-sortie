@@ -1,0 +1,69 @@
+job: extension
+config:
+  name: "gsf2_v1"
+  process:
+    - type: "sd_trainer"
+      training_folder: "C:/Claude Code Projects/srwog-ss/lora/work/output"
+      device: cuda:0
+      trigger_word: "gsf2"
+      network:
+        type: "lora"
+        linear: 16
+        linear_alpha: 16
+      save:
+        dtype: float16
+        save_every: 250
+        max_step_saves_to_keep: 8
+        push_to_hub: false
+      datasets:
+        - folder_path: "C:/Claude Code Projects/srwog-ss/lora/work/dataset-v2/train"
+          caption_ext: "txt"
+          caption_dropout_rate: 0.05
+          shuffle_tokens: false
+          cache_latents_to_disk: true
+          flip_x: true
+          resolution: [768, 1024]
+      train:
+        batch_size: 1
+        steps: 1500
+        gradient_accumulation_steps: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: "flowmatch"
+        timestep_type: "weighted"
+        optimizer: "adamw8bit"
+        lr: 1e-4
+        unload_text_encoder: false
+        ema_config:
+          use_ema: true
+          ema_decay: 0.99
+        dtype: bf16
+      model:
+        arch: "flux2_klein_4b"
+        name_or_path: "black-forest-labs/FLUX.2-klein-base-4B"
+        quantize: true
+        quantize_te: true
+        qtype: "qfloat8"
+        low_vram: true
+        model_kwargs:
+          match_target_res: false
+      sample:
+        sampler: "flowmatch"
+        sample_every: 500
+        sample_start_step: 0
+        width: 1024
+        height: 1024
+        prompts:
+          - "gsf2 style, a full-body illustration of one armoured fighting machine, front three-quarter view, plain white background. A lean utility machine in slate grey and signal orange with white stencil stripes, standing, with a flat wedge-shaped sensor head with one wide amber visor band and a short antenna, a cable winch drum on each forearm with a steel anchor head, and exposed hydraulic pistons at the knees."
+          - "gsf2 style, a full-body illustration of one armoured fighting machine, front three-quarter view, plain white background. A mass-produced soldier machine in sand yellow and dark grey, standing, with a smooth dome head with one round red eye lens, a boxy rifle in the right hand, a short blade sheathed on the left hip and a round shield plate on the left shoulder."
+          - "gsf2 style, a full-body illustration of one armoured fighting machine, front three-quarter view, plain white background. A massive machine in dark iron and rust red with glowing orange furnace grilles in the chest, standing, with a bucket-shaped head with a slatted visor, a small smoking chimney on each shoulder, and a giant two-handed sledgehammer resting on the right shoulder."
+          - "gsf2 style, a full-body illustration of one armoured fighting machine, front three-quarter view, plain white background. A small flying attack machine in pale grey and red with a narrow hull and no legs, hovering, with two swept wings, a twin-barrelled gun under the nose, one round blue sensor lens, and a missile pod under each wing."
+        neg: ""
+        seed: 42
+        walk_seed: true
+        guidance_scale: 4
+        sample_steps: 28
+meta:
+  name: "gsf2_v1"
+  version: "1.0"

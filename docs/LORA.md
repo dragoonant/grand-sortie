@@ -77,3 +77,18 @@ an action scene. Then:
   views, action poses, ships and scenes are outside what it has seen.
 - 23 images is a small set. If v1 holds the style but repeats the same few silhouettes, v2 adds our own
   picked renders, as the 16-bit card game's v2 and v3 did.
+
+## 9. The second LoRA, `gsf2` (PLAN D27)
+- **Why:** the owner found v1's machines too human-like and sent one new sheet (2026-11-28): nine military machines in
+  a 3 x 3 grid with no labels. They are heavier and more mechanical than the first four sheets: weathered, scratched
+  plates, visor slits and single lenses in place of faces, tracks, claws and walker legs, about two head-heights tall.
+- **Sources:** sheet e in `lora/SOURCES.csv`. Eight machines are used. **Left out: e02**, a white, blue and red machine
+  with a forked forehead crest, a red chin and wing binders, the closest of the nine to a published design. The owner
+  can put it back with a word.
+- **Preparation:** the same four steps as section 3; `tools/lora/cut.py` knows the 3 x 3 sheet. Work files are in
+  `lora/work/crops-v2`, `big-v2` and `dataset-v2`.
+- **Captions:** `lora/captions-v2/`, trigger **`gsf2 style`**, written by the same `tools/lora/captions.py`. The stance
+  (standing, hovering, crouching) is in each caption because the eight are not all standing.
+- **Settings:** `lora/gsf2_v1.yaml`, the same as v1 with 1500 steps.
+- **Judging:** section 6, plus one more test: are the machines read as machines, with no human face or anatomy?
+- **Limit:** eight images. If it repeats the eight silhouettes, the next run needs more of the owner's sheets.

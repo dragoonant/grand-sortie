@@ -2,6 +2,17 @@
 
 Every run is kept here, including the ones that are not used.
 
+## v2, `gsf2_v1` (2026-11-28)
+- **Why:** the owner found v1's machines "too human like" and sent a new reference sheet: nine military machines,
+  heavier and more mechanical, with weathered plates, visors and single lenses in place of faces (PLAN D26, D27).
+- **Data:** 8 machines cut from that one 3 x 3 sheet (`SOURCES.csv`, sheet e; e02 left out as the closest to a
+  published design), each restored to 1024 x 1024 with the owner's colours kept, horizontal flip. Captions in
+  `captions-v2/`, trigger `gsf2 style`. This LoRA is trained on the new sheet only; none of v1's images are in it.
+- **Settings:** `gsf2_v1.yaml`: the same as v1 except 1500 steps. A checkpoint every 250 steps.
+- **Risk:** eight images is a very small set. Expect it to hold the look but lean on the eight silhouettes; pick the
+  earliest checkpoint that holds the style, and add more of the owner's sheets or our own picked renders for a v2 run.
+- **Status:** training started 2026-11-28. Results and the owner's verdict go here.
+
 ## v1, `gsf1_v1` (2026-11-28)
 - **Data:** 23 machines cut from the owner's four Gemini sheets (`SOURCES.csv`; c03 left out), each
   restored to 1024 x 1024 with the owner's colours kept (`docs/LORA.md` section 3), horizontal flip

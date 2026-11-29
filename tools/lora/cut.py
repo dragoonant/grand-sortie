@@ -2,9 +2,10 @@
 
 usage: python tools/lora/cut.py <sheets dir> <out dir>
 
-Each sheet is a 3 x 2 grid of machines on white with a text label under each. A machine is every
-ink blob whose centre falls in its cell, so wings that cross a cell border stay with their owner.
-Label text (short, wide blobs) is dropped. Each machine is saved on a white square at native size.
+Each sheet is a grid of machines on white: the first four are 3 x 2 with a text label under each, the
+fifth (the second LoRA's sheet) is 3 x 3 with no labels. A machine is every ink blob whose centre falls
+in its cell, so wings that cross a cell border stay with their owner. Label text (short, wide blobs) is
+dropped on the sheets that have it. Each machine is saved on a white square at native size.
 """
 import sys
 import os
@@ -14,12 +15,13 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-COLS, ROWS = 3, 2
-# sheet id by file name prefix, in the order the owner sent them
-SHEETS = {"80cd00f3": "a", "df0d8fa0": "b", "ef287018": "c", "c5cf7118": "d"}
+# sheet id by file name prefix, in the order the owner sent them: (id, columns, rows, has labels)
+SHEETS = {"80cd00f3": ("a", 3, 2, True), "df0d8fa0": ("b", 3, 2, True), "ef287018": ("c", 3, 2, True),
+          "c5cf7118": ("d", 3, 2, True), "0c6b0eaa": ("e", 3, 3, False)}
 
 
-def cut(path, sid, out):
+def cut(path, sheet, out):
+    sid, COLS, ROWS, labels = sheet
     im = Image.open(path).convert("RGB")
     a = np.asarray(im).astype(np.int16)
     h, w = a.shape[:2]
@@ -33,7 +35,7 @@ def cut(path, sid, out):
         bh = ys.stop - ys.start
         cy = (ys.start + ys.stop) / 2
         in_band = (cy % row_h) > 0.80 * row_h
-        if not in_band or bh > 0.04 * h:
+        if not labels or not in_band or bh > 0.04 * h:
             continue
         m = raw[sl] == i
         if chroma[sl][m].mean() < 40 and a[sl][m].max(axis=1).mean() < 170:
@@ -73,12 +75,12 @@ def main():
     os.makedirs(out, exist_ok=True)
     for path in sorted(glob.glob(os.path.join(src, "*"))):
         base = os.path.basename(path)
-        sid = next((v for k, v in SHEETS.items() if base.startswith(k)), None)
-        if sid is None:
+        sheet = next((v for k, v in SHEETS.items() if base.startswith(k)), None)
+        if sheet is None:
             continue
         sha = hashlib.sha256(open(path, "rb").read()).hexdigest()
-        made = cut(path, sid, out)
-        print(sid, base, sha[:16], [f"{n}:{w}x{h}" for n, w, h in made])
+        made = cut(path, sheet, out)
+        print(sheet[0], base, sha[:16], [f"{n}:{w}x{h}" for n, w, h in made])
 
 
 if __name__ == "__main__":

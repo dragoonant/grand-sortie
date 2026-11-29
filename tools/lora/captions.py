@@ -41,13 +41,36 @@ CAPTIONS = {
 }
 
 
-def main():
-    out = os.path.join("lora", "captions")
+# ---------- second LoRA (gsf2): the owner's 3 x 3 sheet of military machines, sent 2026-11-28 ----------
+TRIGGER_V2 = "gsf2 style"
+FRAME_V2 = "a full-body illustration of one armoured fighting machine, front three-quarter view, plain white background."
+# e02 is left out: a white, blue and red machine with a forked forehead crest, a red chin and wing binders, the
+# closest of the nine to a published design (PLAN D1, the same practice as c03)
+EXCLUDED_V2 = {"e02"}
+CAPTIONS_V2 = {
+    "e01": "A four-legged walker in olive green with a low rounded hull, a cluster of round teal sensor lenses on the front, four jointed legs with wide clawed feet, and a long twin-barrelled grey cannon on a turret on its back.",
+    "e03": "A bulky machine in green and tan blotch camouflage, standing, with a rounded helmet head with a dark visor slit and two short antennas, thick block shoulders, a pack with a rod antenna on the back, heavy wide feet, and a very large grey launcher tube carried on the right shoulder.",
+    "e04": "A heavy, rounded machine in rust brown with worn, scratched plates, a smooth dome head with a dark slit and one glowing pink round eye lens, ribbed power cables running from the head to the chest, round shoulder armour, a grey rifle held in both hands, a tall dented steel slab shield with a view slit on the left arm, and tank tracks in place of feet.",
+    "e05": "A hovering machine in teal and navy with gold trim, a rounded helmet head with two glowing yellow eye lenses, a round chin guard and two tall thin gold antennas, wide curved shoulder plates, a bell-shaped armoured skirt in place of legs with four glowing thruster nozzles underneath, and a grey submachine gun in each hand.",
+    "e06": "A blocky machine in maroon red and grey with orange hazard markings, standing, with a square helmet head with a dark visor and two antennas, a large boxy pack on the back with a hose, a three-fingered steel grabbing claw in place of the right hand, a six-barrelled rotary cannon on the left forearm, and wide flat feet.",
+    "e07": "A machine in desert tan with dark grey joints, crouching slightly and aiming a very long grey rifle with a scope and a muzzle brake held in both hands, with a rounded helmet head with one large teal camera lens and a small pink sensor, a thin antenna, and a square ammunition box on the back.",
+    "e08": "A massive, square machine in charcoal black with orange stripe markings and glowing orange vents, standing with both fists forward, with a low angular head sunk between the shoulders and an orange visor slit, two short wide cannon barrels on the shoulders, huge boxy forearms with clenched fists, and thick block legs.",
+    "e09": "A round, bulbous machine in teal green with cream lower legs and copper pipes, standing, with an egg-shaped body and no separate head, one large round copper-rimmed eye lens with an amber glow, ribbed copper hoses, a ducted fan on each shoulder, a thin antenna, a three-pronged steel claw in place of the right hand, and a finned torpedo with an orange nose held in the left hand.",
+}
+
+
+def write(folder, trigger, frame, captions):
+    out = os.path.join("lora", folder)
     os.makedirs(out, exist_ok=True)
-    for name, text in CAPTIONS.items():
+    for name, text in captions.items():
         with open(os.path.join(out, name + ".txt"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(f"{TRIGGER}, {FRAME} {text}\n")
-    print(len(CAPTIONS), "captions written;", "excluded:", sorted(EXCLUDED))
+            f.write(f"{trigger}, {frame} {text}\n")
+
+
+def main():
+    write("captions", TRIGGER, FRAME, CAPTIONS)
+    write("captions-v2", TRIGGER_V2, FRAME_V2, CAPTIONS_V2)
+    print(len(CAPTIONS), "+", len(CAPTIONS_V2), "captions written;", "excluded:", sorted(EXCLUDED | EXCLUDED_V2))
 
 
 if __name__ == "__main__":

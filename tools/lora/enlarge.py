@@ -18,7 +18,7 @@ from PIL import Image
 STUDIO = "http://127.0.0.1:7880"
 PROMPT = (
     "Restore this exact illustration at high resolution: remove the blur and compression noise and nothing else. "
-    "Keep the original drawing style exactly: the same thin dark outlines, the same soft painted gradient shading, "
+    "Keep the original drawing style exactly: the same outlines and line weight, the same shading, weathering and scratches, "
     "the same glows and highlights, the same colours, and every small part, panel line and rivet in the same place. "
     "Do not simplify, flatten or redesign anything. One figure on a plain pure white background, with no text."
 )

@@ -130,14 +130,15 @@ export function Meter({ value, max, kind, label }: { value: number; max: number;
 }
 
 /** A pilot's picture. `pilot` is the pilot id; the pilot's `portrait` key wins when it has one. Initials only when the manifest has no art. */
-export function Portrait({ pilot, name, size = 56, tone, expr = 'neutral' }: { pilot: Id; name: string; size?: number; tone?: 'player' | 'enemy'; expr?: 'neutral' | 'shout' | 'hurt' | 'smile' }) {
+/** Portrait art is drawn facing right; `flip` mirrors it for the pilot on the right of a panel, so the two face each other. */
+export function Portrait({ pilot, name, size = 56, tone, expr = 'neutral', flip = false }: { pilot: Id; name: string; size?: number; tone?: 'player' | 'enemy'; expr?: 'neutral' | 'shout' | 'hurt' | 'smile'; flip?: boolean }) {
   const manifest = useStore((s) => s.manifest);
   const art = manifest.pilots[DATA.pilots[pilot]?.portrait ?? pilot] ?? manifest.pilots[pilot];
   const file = art?.exprs[expr] ?? art?.exprs['neutral'] ?? Object.values(art?.exprs ?? {})[0];
   const style: CSSProperties = { width: size, height: size };
   return (
     <div className={`hportrait ${tone ?? ''}`} style={style}>
-      {file ? <img src={assetUrl(file)} alt="" draggable={false} /> : <span className="num" style={{ fontSize: size * 0.4 }}>{initials(name)}</span>}
+      {file ? <img src={assetUrl(file)} alt="" draggable={false} style={flip ? { transform: 'scaleX(-1)' } : undefined} /> : <span className="num" style={{ fontSize: size * 0.4 }}>{initials(name)}</span>}
     </div>
   );
 }

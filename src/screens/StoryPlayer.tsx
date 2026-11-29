@@ -200,7 +200,7 @@ export function StoryPlayer({ scene, data, manifest, audio, onDone, textSpeed = 
     const sp = resolveSpeaker(data, f.who);
     return (
       <div className={`sty-who ${side}${speaking === side ? ' lit' : ''}`} key={side}>
-        <Portrait variant="stage" name={sp.name} tone={sp.tone} src={pilotPicUrl(manifest, data.pilots[f.who]?.portrait ?? f.who, f.expr)} dim={speaking !== null && speaking !== side} />
+        <Portrait variant="stage" name={sp.name} tone={sp.tone} src={pilotPicUrl(manifest, data.pilots[f.who]?.portrait ?? f.who, f.expr)} dim={speaking !== null && speaking !== side} flip={side === 'right'} />
       </div>
     );
   };

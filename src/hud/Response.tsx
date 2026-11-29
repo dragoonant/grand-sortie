@@ -76,7 +76,7 @@ export function ResponsePrompt() {
           {head && <div className="resp-nums num">Incoming <span>HIT <b>{head.hit}%</b></span><span>DMG <b>{head.damage}</b></span>{head.lethal && <em className="lethal">LETHAL</em>}</div>}
           <div className="dim">{machineOf(def).name} HP <span className="num">{Math.round(def.hp)}</span></div>
         </div>
-        <Portrait pilot={def.pilot} name={DATA.pilots[def.pilot]?.name ?? def.pilot} size={narrow ? 40 : 72} tone={def.side} expr={head?.lethal ? 'hurt' : 'neutral'} />
+        <Portrait pilot={def.pilot} name={DATA.pilots[def.pilot]?.name ?? def.pilot} size={narrow ? 40 : 72} tone={def.side} expr={head?.lethal ? 'hurt' : 'neutral'} flip />
       </div>
       <div className="resp-opts">
         {opts.map((o) => (

@@ -177,6 +177,7 @@ type StoryLine =
   turn 3, player phase - saved 01:14` / `NEW GAME` / `SETTINGS` / `CREDITS`. Background:
   `manifest.ui.title` if present, else an animated abstract (slow diagonal scanlines over broadcast
   black with a teal horizon glow).
+- **SCR-2a Portraits face each other** (owner, 2026-11-28). Portrait art is drawn facing right. Wherever two pilots are shown side by side (story player, forecast panel, response prompt, split cut-ins), the one on the right is mirrored so they face inward.
 - **SCR-2 Story player:** background image (`manifest.story[bg]`, else a tinted panel with the scene
   name), up to two speakers with portraits (`manifest.pilots[who].exprs[expr]`; the speaker bright, the
   other dimmed), a name plate as a lower-third in the speaker's side colour, typewriter text at

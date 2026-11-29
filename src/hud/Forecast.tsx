@@ -6,8 +6,8 @@ import { useStore } from '../app/store';
 import type { Action, BeatForecast, Unit } from '../engine/types';
 import { Dropdown, KeyHint, Portrait, useDock, useNarrow } from './common';
 
-function Side({ u, title, weapon, fc, hpAfter, lethal, cost, tone, note, expr }: {
-  u: Unit; title: string; weapon: string | null; fc: BeatForecast | null; hpAfter: number; lethal: boolean; cost: string; tone: 'player' | 'enemy'; note?: string; expr: 'neutral' | 'shout' | 'hurt';
+function Side({ u, title, weapon, fc, hpAfter, lethal, cost, tone, note, expr, flip = false }: {
+  flip?: boolean; u: Unit; title: string; weapon: string | null; fc: BeatForecast | null; hpAfter: number; lethal: boolean; cost: string; tone: 'player' | 'enemy'; note?: string; expr: 'neutral' | 'shout' | 'hurt';
 }) {
   const m = machineOf(u);
   const pilot = DATA.pilots[u.pilot];
@@ -15,7 +15,7 @@ function Side({ u, title, weapon, fc, hpAfter, lethal, cost, tone, note, expr }:
   return (
     <div className={`fc-side ${tone}`}>
       <div className="fc-who">
-        <Portrait pilot={u.pilot} name={pilot?.name ?? u.pilot} size={narrow ? 44 : 76} tone={tone} expr={expr} />
+        <Portrait pilot={u.pilot} name={pilot?.name ?? u.pilot} size={narrow ? 44 : 76} tone={tone} expr={expr} flip={flip} />
         <div>
           <div className="fc-role dim">{title}</div>
           <div className="fc-machine">{m.name}</div>
@@ -88,7 +88,7 @@ export function ForecastPanel() {
       <div className="fc-split">
         <Side u={a} title="ATTACKER" weapon={wDef?.name ?? st.weapon} fc={fc.attack} hpAfter={aAfter} lethal={fc.counter ? a.hp - fc.counter.damage <= 0 : false} cost={cost} tone={a.side} expr={fc.counter && a.hp - fc.counter.damage <= 0 ? 'hurt' : 'shout'} />
         <div className="fc-vs">VS</div>
-        <Side u={d} title={fc.counter ? 'CAN COUNTER WITH' : 'DEFENDER'} weapon={cDef?.name ?? null} fc={fc.counter} hpAfter={dAfter} lethal={lethal} cost={cDef ? `${cDef.en} EN` : ''} tone={d.side} expr={lethal ? 'hurt' : 'neutral'}
+        <Side flip u={d} title={fc.counter ? 'CAN COUNTER WITH' : 'DEFENDER'} weapon={cDef?.name ?? null} fc={fc.counter} hpAfter={dAfter} lethal={lethal} cost={cDef ? `${cDef.en} EN` : ''} tone={d.side} expr={lethal ? 'hurt' : 'neutral'}
           note={`${fc.response === 'none' ? 'Cannot counter' : 'No counter'}`} />
       </div>
       <div className="fc-support">

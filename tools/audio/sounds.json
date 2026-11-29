@@ -502,28 +502,28 @@
  ],
  "voices": {
   "ines": {
-   "instruct": "A woman in her late twenties with a low, dry, level voice. Precise and unhurried, almost deadpan, like someone reading a checklist under fire. Calm even when shouting an attack name."
+   "instruct": "A young woman of twenty-two with a clear, earnest, slightly nervous voice. Polite and serious, a rookie pilot in her first real battle who is finding her courage. She speaks with open feeling and shouts her attack names with full commitment."
   },
   "dov": {
-   "instruct": "A gruff man in his fifties with a deep gravelly voice, tired and wry, a veteran who has seen it all. Speaks plainly with a slight growl."
+   "instruct": "A gruff man in his fifties with a deep gravelly voice. A tough veteran pilot, rough and loud in a fight, warm underneath. Speaks plainly with a growl and barks his lines in combat."
   },
   "odile": {
-   "instruct": "A composed woman in her forties with a clear, calm, authoritative voice. A ship's captain who never raises her voice; quiet commands carry weight."
+   "instruct": "A composed woman in her forties with a clear, firm, commanding voice. A ship's captain giving orders on the bridge in battle: strong and decisive, raising her voice to be heard, never panicking."
   },
   "kell": {
-   "instruct": "A young man of twenty with a loud, bright, passionate voice. He shouts every line with total sincerity and burning enthusiasm, like the hero of an action series calling out his attacks."
+   "instruct": "A young man of eighteen with a loud, bright, passionate voice. He shouts every line with total sincerity and burning enthusiasm, like the hero of an action series calling out his attacks."
   },
   "vivi": {
-   "instruct": "A young woman of nineteen with a fast, bright, cocky voice. Energetic and playful, talks quickly, grinning while she speaks."
+   "instruct": "A young woman of eighteen with a fast, bright, spirited voice. Energetic and competitive, a little bossy, quick to shout and quick to laugh."
   },
   "seren": {
-   "instruct": "A young woman with a soft, low, solemn voice. Slow, exact and otherworldly, with a faint melancholy. She never hurries a word."
+   "instruct": "A young woman with a soft, clear, dignified voice. Formal, calm and otherworldly, with a faint sadness. She speaks with quiet resolve and raises her voice only for her strongest attacks."
   },
   "gorr": {
-   "instruct": "A huge middle-aged man with a booming, rough, jovial voice. A greedy contractor enjoying his work, loud and sneering."
+   "instruct": "A huge middle-aged man with a booming, rough voice. A loud, greedy, boastful mercenary who laughs heartily at his enemies and bellows when he is angry."
   },
   "noct": {
-   "instruct": "A young man with a smooth, quiet, impeccably polite voice. Unhurried and faintly amused, with cold menace underneath the courtesy."
+   "instruct": "A young man with a smooth, cold, composed voice. Polite and unhurried, looking down on his opponents, with quiet menace. He does not shout except for his strongest attack."
   },
   "seventh": {
    "instruct": "An inhuman, very deep, slow, hollow voice, like a furnace speaking. Each word separate, monotone, ancient and distant."

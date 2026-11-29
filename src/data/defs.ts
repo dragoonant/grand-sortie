@@ -52,7 +52,7 @@ export const PARTS: Record<string, PartDef> = {
   scope: { id: 'scope', name: 'Long Scope', text: 'Targeting +10 and ranged reach +1.', mods: { targeting: 10, range: 1 } },
   cell: { id: 'cell', name: 'Reserve Cell', text: 'EN +40.', mods: { en: 40 } },
   frame: { id: 'frame', name: 'Braced Frame', text: 'HP +800.', mods: { hp: 800 } },
-  umbral: { id: 'umbral', name: 'Umbral Fragment', text: 'Mobility +15. It hums when the Phantom is near.', mods: { mobility: 15 } },
+  umbral: { id: 'umbral', name: 'Umbral Fragment', text: 'Mobility +15. A fragment of the veil that hides the Astral-Phantom.', mods: { mobility: 15 } },
 };
 
 export const TUNING: Tuning = {

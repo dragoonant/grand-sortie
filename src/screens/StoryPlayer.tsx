@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import type { AudioApi } from '../audio/api';
 import type { StoryScene } from '../data/story';
 import type { GameData } from '../engine/types';
@@ -19,8 +19,35 @@ export interface StoryPlayerProps {
 }
 
 type Face = { who: string; expr: string };
+type Span = [from: number, to: number];
+/** A term the cast is hearing for the first time is written <Like This> in the data: shown without the marks, in the accent colour. */
+function splitTerms(raw: string): { text: string; terms: Span[] } {
+  const terms: Span[] = [];
+  let text = '';
+  let open = -1;
+  for (const ch of raw) {
+    if (ch === '<' && open < 0) open = text.length;
+    else if (ch === '>' && open >= 0) { terms.push([open, text.length]); open = -1; }
+    else text += ch;
+  }
+  return { text, terms };
+}
+/** The characters from..to of a line, with the parts that fall inside a term wrapped. */
+function rich(text: string, terms: Span[], from: number, to: number): ReactNode[] {
+  const out: ReactNode[] = [];
+  let at = from;
+  for (const [a, b] of terms) {
+    const lo = Math.max(a, from), hi = Math.min(b, to);
+    if (lo >= hi) continue;
+    if (lo > at) out.push(text.slice(at, lo));
+    out.push(<em className="sty-term" key={lo}>{text.slice(lo, hi)}</em>);
+    at = hi;
+  }
+  if (to > at) out.push(text.slice(at, to));
+  return out;
+}
 type Shown =
-  | { kind: 'say'; who: string; name: string; tone: 'player' | 'enemy' | 'neutral'; text: string; narrator: boolean; side: 'left' | 'right' }
+  | { kind: 'say'; who: string; name: string; tone: 'player' | 'enemy' | 'neutral'; text: string; terms: Span[]; narrator: boolean; side: 'left' | 'right' }
   | { kind: 'card'; text: string };
 
 export function StoryPlayer({ scene, data, manifest, audio, onDone, textSpeed = 40 }: StoryPlayerProps) {
@@ -98,9 +125,10 @@ export function StoryPlayer({ scene, data, manifest, audio, onDone, textSpeed = 
         setFaces(next);
         if (line.voice && sp.isPilot) au.voice(line.who, line.voice);
       }
-      setShown({ kind: 'say', who: line.who, name: sp.name, tone: sp.tone, text: line.text, narrator, side });
+      const { text, terms } = splitTerms(line.text);
+      setShown({ kind: 'say', who: line.who, name: sp.name, tone: sp.tone, text, terms, narrator, side });
       setTyped(0);
-      setLog((l) => [...l, { name: sp.name, text: line.text }]);
+      setLog((l) => [...l, { name: sp.name, text }]);
       return;
     }
   }, [finish]);
@@ -222,7 +250,7 @@ export function StoryPlayer({ scene, data, manifest, audio, onDone, textSpeed = 
               <div className={`sty-plate lower-third ${shown.tone === 'enemy' ? 'enemy' : shown.tone === 'neutral' ? 'neutral' : ''} ${shown.side}`}>{shown.name}</div>
             )}
             <p className="sty-text">
-              <span>{shown.text.slice(0, typed)}</span><span className="sty-ghost">{shown.text.slice(typed)}</span>
+              <span>{rich(shown.text, shown.terms, 0, typed)}</span><span className="sty-ghost">{shown.text.slice(typed)}</span>
             </p>
             {complete && <span className="sty-more" aria-hidden>{'▼'}</span>}
           </div>

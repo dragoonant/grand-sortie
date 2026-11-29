@@ -16,7 +16,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'supportAttack', rank: 1 }, { id: 'prevail', rank: 1 }],
     temper: { hit: 2, miss: 1, damaged: 1, evade: 3, allyDown: 2, kill: 5 },
     ace: { text: 'Critical chance +15', effect: { kind: 'crit', add: 15 } },
-    blurb: 'Test pilot for the Tether authority. Measures everything twice, including people. Dry as a filed report.',
+    blurb: "A test pilot with the Tether Authority, assigned to the Halyard-07. Serious and hardworking, she knows her machine better than anyone, but she had never seen combat before the attack on the port.",
   }),
   pilot({
     id: 'dov', name: 'Dov Brannik', callsign: 'Ballast', series: 'A', portrait: 'dov', theme: 'theme-longwake',
@@ -25,7 +25,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'supportAttack', rank: 2 }, { id: 'supportDefend', rank: 1 }, { id: 'gunfight', rank: 1 }],
     temper: { hit: 2, miss: 0, damaged: 2, evade: 1, allyDown: 3, kill: 4 },
     ace: { text: 'Damage dealt +10%', effect: { kind: 'damage', pct: 10 } },
-    blurb: 'Twenty years of escort work and one pension he keeps not collecting. Covers the kids. Complains about it.',
+    blurb: "A veteran escort pilot with twenty years of experience, known to the crew as the Chief. He is gruff and likes to tease the younger pilots, but he always puts himself between them and danger.",
   }),
   pilot({
     id: 'odile', name: 'Odile Verhane', callsign: 'Longwake Actual', series: 'A', portrait: 'odile', theme: 'theme-longwake',
@@ -34,7 +34,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'supportDefend', rank: 1 }, { id: 'resolveSaver', rank: 1 }],
     temper: { hit: 2, miss: 1, damaged: 2, evade: 1, allyDown: 4, kill: 3 },
     ace: { text: 'Resolve costs -20%', effect: { kind: 'resolveCost', pct: 20 } },
-    blurb: 'Captain of a tug that became a carrier in one afternoon. Has not raised her voice yet. The crew dreads the day.',
+    blurb: "Captain of the Longwake. She stays calm under any circumstances and has the complete trust of her crew. She took command of the defense when the port had no one else to turn to.",
   }),
   pilot({
     id: 'tam', name: 'Tam Quill', callsign: 'Helm', series: 'A', portrait: 'tam', theme: 'theme-longwake',
@@ -42,7 +42,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     commands: [{ id: 'hustle', level: 1 }, { id: 'slip', level: 1 }, { id: 'secondWind', level: 6 }],
     temper: { hit: 1, miss: 1, damaged: 1, evade: 2, allyDown: 2, kill: 2 },
     ace: { text: 'Resolve costs -10%', effect: { kind: 'resolveCost', pct: 10 } },
-    blurb: 'Flies four hundred metres of hull like a courier skiff. Apologises to the ship when it scrapes.',
+    blurb: "Helmsman of the Longwake. A nervous young man who is quick to panic, but his hands stay steady on the controls when it counts.",
   }),
   pilot({
     id: 'sorrel', name: 'Sorrel Pike', callsign: 'Guns', series: 'A', portrait: 'sorrel', theme: 'theme-longwake',
@@ -50,7 +50,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     commands: [{ id: 'lock', level: 1 }, { id: 'read', level: 1 }, { id: 'surge', level: 5 }],
     temper: { hit: 2, miss: 1, damaged: 1, evade: 1, allyDown: 2, kill: 3 },
     ace: { text: 'Critical chance +10', effect: { kind: 'crit', add: 10 } },
-    blurb: 'Gunnery. Was a cargo loader last month. Reads the keel gun manual aloud while aiming it.',
+    blurb: "The Longwake's operator and gunnery officer. Quick and precise, she is always the first to report a new contact.",
   }),
   // ---------- the Titans ----------
   pilot({
@@ -60,7 +60,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'infight', rank: 1 }, { id: 'prevail', rank: 1 }],
     temper: { hit: 3, miss: 1, damaged: 3, evade: 1, allyDown: 5, kill: 6 },
     ace: { text: 'Starting Fervor +10', effect: { kind: 'fervorStart', add: 10 } },
-    blurb: 'Bearer of Titan-Volcanic. Announces every attack by name because, he says, the hammer deserves to know.',
+    blurb: "The Bearer of Titan-Volcanic, raised at the Shrine of the Seven. Hot-blooded and straightforward, he acts before he thinks and calls out the name of every attack. He cannot forgive anyone who misuses a Titan.",
   }),
   pilot({
     id: 'vivi', name: 'Vivi Sparrow', callsign: 'Coil', series: 'B', portrait: 'vivi', theme: 'theme-vivi',
@@ -69,7 +69,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'infight', rank: 1 }, { id: 'counter', rank: 1 }, { id: 'supportAttack', rank: 1 }],
     temper: { hit: 3, miss: 2, damaged: 1, evade: 2, allyDown: 3, kill: 5 },
     ace: { text: 'Critical chance +15', effect: { kind: 'crit', add: 15 } },
-    blurb: 'Bearer of Galvan-Rush. Talks faster than she punches, which is saying something. Keeps score. Out loud.',
+    blurb: "The Bearer of Galvan-Rush and Kell's childhood friend. She is always scolding him for rushing in, though she hates to lose just as much as he does.",
   }),
   // ---------- the Astral world ----------
   pilot({
@@ -79,7 +79,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'prevail', rank: 1 }, { id: 'counter', rank: 1 }],
     temper: { hit: 2, miss: 1, damaged: 2, evade: 2, allyDown: 4, kill: 4 },
     ace: { text: 'Resolve costs -15%', effect: { kind: 'resolveCost', pct: 15 } },
-    blurb: 'Came through a door in the sky after her brother. Speaks rarely and exactly. Has never seen rain before this week.',
+    blurb: "A young woman who came through the gate from the Astral world in pursuit of her brother, Noct. She is calm and courteous, and determined to stop him no matter the cost.",
   }),
   // ---------- the other side ----------
   pilot({
@@ -88,7 +88,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     commands: [{ id: 'lock', level: 6 }],
     temper: { hit: 1, miss: 0, damaged: 1, evade: 1, allyDown: 1, kill: 2 },
     ace: { text: 'None', effect: { kind: 'crit', add: 0 } },
-    blurb: 'A line pilot of the Vesper League. Paid on time, which is more than the surface ever managed.',
+    blurb: "A regular pilot of the Vesper League's forces.",
   }),
   pilot({
     id: 'gorr', name: 'Gorr Maddock', callsign: 'Quake', series: 'X', portrait: 'gorr', theme: 'theme-boss',
@@ -97,7 +97,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'infight', rank: 1 }, { id: 'prevail', rank: 1 }],
     temper: { hit: 3, miss: 1, damaged: 2, evade: 1, allyDown: 1, kill: 5 },
     ace: { text: 'None', effect: { kind: 'crit', add: 0 } },
-    blurb: 'Demolition contractor. Took a Titan frame as payment once and never gave it back. Bills by the building.',
+    blurb: "A mercenary who stole Titan-Quake from the Shrine of the Seven and hired himself out to the Vesper League. Loud and greedy, he loves to boast about his machine's power.",
   }),
   pilot({
     id: 'noct', name: 'Noct Vael', callsign: 'Phantom', series: 'C', portrait: 'noct', theme: 'theme-noct',
@@ -106,7 +106,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'counter', rank: 1 }, { id: 'prevail', rank: 1 }],
     temper: { hit: 3, miss: 1, damaged: 2, evade: 3, allyDown: 0, kill: 5 },
     ace: { text: 'None', effect: { kind: 'crit', add: 0 } },
-    blurb: 'Seren\'s brother. Left the Astral world first and found the League waiting. Polite, patient, and done explaining.',
+    blurb: "Seren's elder brother, who came through the gate before her. Cold and composed, he seeks to open the gate that the signal has reached. His true goal is unknown.",
   }),
   pilot({
     id: 'unsung', name: 'Unsung', callsign: '', series: 'D', portrait: 'unsung', theme: 'theme-unsung',
@@ -114,7 +114,7 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     commands: [],
     temper: { hit: 1, miss: 1, damaged: 1, evade: 1, allyDown: 0, kill: 1 },
     ace: { text: 'None', effect: { kind: 'crit', add: 0 } },
-    blurb: 'No pilot has been found in any wreck. The name comes from the sound they make on the radio: a choir, missing its tune.',
+    blurb: "Unmanned machines that appeared when the signal was answered. The name comes from the sound they give off over the radio, like singing without a melody.",
   }),
   pilot({
     id: 'seventh', name: 'The Seventh', callsign: '', series: 'B', portrait: 'seventh', theme: 'theme-boss',
@@ -123,6 +123,6 @@ export const PILOTS: Record<string, PilotDef> = Object.fromEntries([
     skills: [{ id: 'infight', rank: 1 }, { id: 'prevail', rank: 1 }, { id: 'limitBreak', rank: 1 }],
     temper: { hit: 3, miss: 1, damaged: 3, evade: 1, allyDown: 0, kill: 6 },
     ace: { text: 'None', effect: { kind: 'crit', add: 0 } },
-    blurb: 'Whoever bore Drago-Volcanus is long gone. Something else answers when it is hailed.',
+    blurb: "The will that has taken hold of Drago-Volcanus. It came from beyond the gate, and speaks only in fragments.",
   }),
 ].map((p) => [p.id, p]));

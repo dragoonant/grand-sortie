@@ -233,6 +233,7 @@
 .sty-plate.neutral { border-left-color: var(--cream-dim); } .sty-plate.neutral.right { border-right-color: var(--cream-dim); }
 .sty-text { font-size: 1.5em; line-height: 1.38; max-height: calc(46vh - 3em); overflow: hidden; overflow-wrap: anywhere; }
 .sty-ghost { color: transparent; }
+.sty-term { font-style: normal; color: var(--gold); }
 .sty-box.narr { text-align: center; }
 .sty-box.narr .sty-text { font-style: italic; color: var(--cream); }
 .sty-more { position: absolute; right: 1em; bottom: .5em; color: var(--gold); animation: blink 1s steps(2) infinite; }

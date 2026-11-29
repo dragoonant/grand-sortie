@@ -16,7 +16,7 @@ Rewrite this file at the end of every milestone; do not append.
 | Screens | Title, episode card, story player, deploy, eyecatch, results, next-episode preview, intermission (hangar, pilots, briefing, library), ending, settings | `docs/screenshots/screens/` |
 | Save and Continue (rule 22) | Autosave after every action, Continue names what it reopens, discard asks, corrupt saves say why | e2e save round trip; intermission purchase survives a reload |
 | Whole campaign | Episode 1 through the ending and back to the title, upgrades bought through the hangar | `node tools/playthrough.mjs --seed=2` and `--seed=5`: complete, no console errors |
-| Art | 13 machines with battle poses (7 from the owner's sheets, 6 new designs), 14 portraits redrawn in animation style with uniforms and pilot suits and six expressions (PLAN D25, the owner has not seen them in the game yet), 3 layered backdrops, 5 story backgrounds, title art, 10 tile textures | `public/assets/manifest.json`; `tools/art/` |
+| Art | 13 machines with battle poses (7 from the owner's sheets, 6 new designs), 14 portraits redrawn in animation style with uniforms and pilot suits and six expressions (PLAN D25; the owner chose the softer style from an audition; a manhwa style run is with the owner for comparison), 3 layered backdrops, 5 story backgrounds, title art, 10 tile textures | `public/assets/manifest.json`; `tools/art/` |
 | Audio | 19 music tracks, 71 effect sets, battle voice lines for the new script (272, re-recording in progress), all from the local Audio Studio. **Not verified by ear** | `sounds.html` |
 | Style LoRA | `gsf1_v1` trained on the owner's sheets; the playtest's art used the step-750 checkpoint | `lora/RUNS.md`, `lora/runs/v1-compare.jpg` |
 

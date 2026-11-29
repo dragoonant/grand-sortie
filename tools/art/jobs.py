@@ -84,12 +84,12 @@ POSE_OVERRIDES = {
 # Pilot portraits. No machine LoRA. Faces are adult and drawn plainly; described by features and clothing.
 # Portraits (PLAN D25): Japanese animation style busts; everyone is dressed for the job they do. The Longwake's crew
 # wear one uniform, pilots wear pilot suits. All face right; the client mirrors the one standing on the right.
-PORTRAIT_HEAD = ("A bust portrait of a character from a Japanese science-fiction animation series, drawn as a dialogue portrait for a "
-                 "strategy game: thin clean black line art, cel shading with two flat tones per colour, sharp white highlights in the "
-                 "hair and eyes, a sharp angular face, large expressive eyes, a small nose and mouth. Shown from the chest up, the body "
-                 "and face turned three-quarters to the right, plain white background, no text. ")
-PORTRAIT_HEAD_THING = ("A bust portrait drawn as a dialogue portrait for a strategy game, in the style of a Japanese science-fiction "
-                       "animation series: thin clean black line art, cel shading with two flat tones per colour and sharp highlights. "
+PORTRAIT_HEAD = ("A bust portrait of a character in modern Japanese animation style, painted as a high-resolution dialogue portrait for "
+                 "a strategy game: fine dark line art, soft gradient shading with a crisp shadow edge, detailed glossy hair with rim "
+                 "light, detailed eyes with layered highlights, a slim face with a small nose and mouth. Shown from the chest up, the "
+                 "body and face turned three-quarters to the right, plain white background, no text. ")
+PORTRAIT_HEAD_THING = ("A bust portrait painted as a high-resolution dialogue portrait for a strategy game, in modern Japanese animation "
+                       "style: fine dark line art, soft gradient shading with a crisp shadow edge and rim light. "
                        "Turned three-quarters to the right, plain white background, no text. ")
 THINGS = ("seventh", "unsung")
 UNIFORM = "a navy blue double-breasted uniform jacket with a stand collar, teal piping and a silver insignia pin on the collar"
